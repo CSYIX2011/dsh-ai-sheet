@@ -4,7 +4,7 @@
 // 2. 中央面板注册同 id 的启动页（main key = ai-sheet）：显示实际地址、
 //    在浏览器中打开、复制地址、地址覆盖设置、表格列表与「开启 AI 表格会话」。
 window.__ModuleLoader__.load({
-  id: '@local/dsh-ai-sheet',
+  id: 'dsh-ai-sheet', // 必须与 package.json 的 name 一致
   factory: (require) => {
     const module = { exports: {} };
     const exports = module.exports;
