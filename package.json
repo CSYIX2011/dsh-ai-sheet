@@ -1,0 +1,64 @@
+{
+  "name": "@local/dsh-ai-sheet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI 表格的 DeepSeek Harness 插件版：左侧入口打开本地表格应用，表格读写与 xlsx/docx/pdf 表格导入注册为 DSH 工具，并提供 AI表格模式预设。",
+  "license": "MIT",
+  "author": "CSYIX2011",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CSYIX2011/dsh-ai-sheet.git"
+  },
+  "homepage": "https://github.com/CSYIX2011/dsh-ai-sheet#readme",
+  "bugs": {
+    "url": "https://github.com/CSYIX2011/dsh-ai-sheet/issues"
+  },
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./tools": "./tools.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "icon": "./icon.svg",
+  "files": [
+    "index.js",
+    "tools.js",
+    "client.js",
+    "lib/**",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "docs",
+    "web/**",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "dependencies": {
+    "mammoth": "^1.12.0",
+    "node-html-parser": "^7.0.1",
+    "pdfjs-dist": "^6.2.108",
+    "xlsx": "^0.18.5"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "^3.19.0"
+  },
+  "keywords": [
+    "dsh",
+    "cordis",
+    "plugin",
+    "spreadsheet",
+    "ai-sheet"
+  ]
+}

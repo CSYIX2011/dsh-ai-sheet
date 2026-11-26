@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "AI Sheet",
+    "description": "Opens the local AI Sheet app from the DSH sidebar and exposes spreadsheet read/write and xlsx/docx/pdf table import as tools, with an AI Sheet agent preset.",
+    "detail": "docs/DETAIL.md"
+  }
+}

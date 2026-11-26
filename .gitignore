@@ -1,0 +1,10 @@
+# 依赖与安装产物
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# 本地数据（插件运行时写在 DSH_HOME，不会出现在仓库里）
+*.db
+*.db-wal
+*.db-shm
