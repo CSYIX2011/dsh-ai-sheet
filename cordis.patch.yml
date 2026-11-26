@@ -3,7 +3,7 @@
 #   preset-ai-sheet 预设「AI表格模式」：标准模式全部插件 + AI 表格工具
 - insert:
     - id: ai-sheet
-      name: '@local/dsh-ai-sheet'
+      name: 'dsh-ai-sheet'
       config:
         openInBrowser: true
     - id: preset-ai-sheet
@@ -146,4 +146,4 @@
             name: '@deepseek-ai/dsh-plugin-market/tools'
             disabled: true
           - id: ai-sheet-tools
-            name: '@local/dsh-ai-sheet/tools'
+            name: 'dsh-ai-sheet/tools'

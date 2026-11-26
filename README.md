@@ -18,6 +18,16 @@
 
 ## 安装
 
+### 从 npm 安装（发布后）
+
+```bash
+dsh plugin add dsh-ai-sheet
+```
+
+或在 DSH 的 **Plugins → Add plugin** 中填 `dsh-ai-sheet`。安装后重启 DSH，左侧出现「AI 表格」入口，新会话可选「AI表格模式」。
+
+### 从源码安装
+
 ```bash
 git clone https://github.com/CSYIX2011/dsh-ai-sheet.git
 cd dsh-ai-sheet
@@ -28,7 +38,7 @@ npm install
 
 安装后刷新 DSH 页面，左侧会出现「AI 表格」图标。建议重启一次 DSH，确保 Host 路由与预设全部加载。
 
-> **必须执行 `npm install`**：DSH 以本地目录方式链接插件，不会自动安装本包依赖；缺少依赖时插件激活会失败。
+> **从源码安装必须执行 `npm install`**：DSH 以本地目录方式链接插件，不会自动安装本包依赖；缺少依赖时插件激活会失败。从 npm 安装时依赖由包管理器处理。
 
 ## 使用
 
