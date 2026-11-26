@@ -271,7 +271,10 @@ export function apply(ctx, rawConfig = {}) {
 
   router.add('PUT', '/sheets/:id', async (req, res, params, readBody) => {
     const body = await readBody();
-    const sheet = await store.updateSheet(params.id, body || {});
+    // baseRev：网页保存时的乐观并发校验。不匹配返回 409，避免覆盖 AI/其他标签页的写入。
+    const sheet = await store.updateSheet(params.id, body || {}, {
+      baseRev: body && body.baseRev !== undefined ? body.baseRev : undefined
+    });
     sendJson(res, 200, sheet);
   });
 
@@ -372,7 +375,10 @@ export function apply(ctx, rawConfig = {}) {
               const status = error && Number.isInteger(error.status) ? error.status : 400;
               if (status >= 500) ctx.logger?.warn?.(error instanceof Error ? error : new Error(String(error)));
               if (!res.headersSent) {
-                sendJson(res, status, { error: error instanceof Error ? error.message : String(error) });
+                const payload = { error: error instanceof Error ? error.message : String(error) };
+                if (error && error.code) payload.code = error.code;
+                if (error && error.currentRev !== undefined) payload.currentRev = error.currentRev;
+                sendJson(res, status, payload);
               } else {
                 res.destroy();
               }

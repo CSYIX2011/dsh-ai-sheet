@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import * as S from '../lib/sheet.js';
+import { parseAddr, parseRange } from '../lib/cells.js';
 import { SheetStore, normalizePublicUrl } from '../lib/store.js';
 
 function tmpDir(prefix = 'ai-sheet-test-') {
@@ -97,7 +98,7 @@ test('行列边界与上限校验', () => {
   assert.throws(() => S.insertRowsBefore(sheet, 'Sheet1', -1, 1), /行号/);
   assert.throws(() => S.deleteRows(sheet, 'Sheet1', sheet.rows + 10, 1), /越界/);
   assert.throws(() => S.columnIndex('1A'), /列/);
-  assert.throws(() => S.setCells(sheet, { worksheet: 'Sheet1', cells: [{ addr: 'ZZZ1', value: 'x' }] }), /列号越界/);
+  assert.throws(() => S.setCells(sheet, { worksheet: 'Sheet1', cells: [{ addr: 'ZZZ1', value: 'x' }] }), /无效的单元格地址|列号越界/);
 });
 
 test('工作表增删：重名拒绝、禁止删最后一个', () => {
@@ -197,4 +198,33 @@ test('设置：地址覆盖校验与持久化', async () => {
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('地址与区域校验：拒绝 A0、越界地址与多余分段', () => {
+  assert.equal(parseAddr('A1').r, 0);
+  assert.equal(parseAddr('A0'), null);
+  assert.equal(parseAddr('A1048577'), null);
+  assert.equal(parseAddr('XFE1'), null);
+  assert.equal(parseAddr('???'), null);
+  assert.equal(parseRange('A0:B0'), null);
+  assert.equal(parseRange('A1:B2:C3'), null);
+  assert.equal(parseRange('A1:'), null);
+  assert.equal(parseRange(':B2'), null);
+  assert.deepEqual(parseRange('B2:A1'), { r1: 0, r2: 1, c1: 0, c2: 1 });
+});
+
+test('非法区域在 clearRange / readCells 里直接报错，不再静默返回 0', () => {
+  const sheet = makeSheet();
+  assert.throws(() => S.clearRange(sheet, { worksheet: 'Sheet1', range: 'A0:B0' }), /无效的区域/);
+  assert.throws(() => S.readCells(sheet, { worksheet: 'Sheet1', range: 'A1:B2:C3' }), /无效的区域/);
+});
+
+test('插入/删除行列：count 越界或非整数直接报错，不静默截断', () => {
+  const sheet = makeSheet();
+  assert.throws(() => S.insertRowsBefore(sheet, 'Sheet1', 0, 51), /1–50/);
+  assert.throws(() => S.insertRowsBefore(sheet, 'Sheet1', 0, 0), /1–50/);
+  assert.throws(() => S.insertRowsBefore(sheet, 'Sheet1', 0, 1.5), /1–50/);
+  assert.throws(() => S.deleteColumns(sheet, 'Sheet1', 0, 51), /1–50/);
+  const inserted = S.insertRowsBefore(sheet, 'Sheet1', 0, 2);
+  assert.equal(inserted.count, 2);
 });

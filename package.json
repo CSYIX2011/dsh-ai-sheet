@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-ai-sheet",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "AI 表格的 DeepSeek Harness 插件版：左侧入口打开本地表格应用，表格读写与 xlsx/docx/pdf 表格导入注册为 DSH 工具，并提供 AI表格模式预设。",
   "license": "MIT",
@@ -56,6 +56,9 @@
   },
   "keywords": [
     "dsh",
+    "dsh-plugin",
+    "dsh-plugins",
+    "deepseek-harness",
     "cordis",
     "plugin",
     "spreadsheet",

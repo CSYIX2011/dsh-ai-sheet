@@ -4,7 +4,7 @@
 
 在 DeepSeek Harness 左侧「全局面板」加入「AI 表格」入口。点开后是启动页：显示表格应用的实际地址、表格数量、数据目录与运行状态，并提供「打开表格」「复制地址」「开启 AI 表格会话」与表格列表。表格应用在系统浏览器中运行，数据保存在本机。
 
-同时新增「AI表格模式」预设：完整继承标准模式的全部插件，并额外提供 13 个表格工具和 2 个导入工具。每个模型步骤都会通过 runtime context 注入当前打开的表格、活动工作表、尺寸与页面最后同步时间。
+同时新增「AI表格模式」预设：完整继承标准模式的全部插件，并额外提供 17 个表格工具和 2 个导入工具。每个模型步骤都会通过 runtime context 注入当前打开的表格、活动工作表、尺寸与页面最后同步时间。
 
 ## 使用方式
 
@@ -16,9 +16,19 @@
 
 ## 工具清单
 
-`list_sheets`、`list_worksheets`、`get_sheet_data`、`set_cells`、`clear_range`、`create_sheet`、`delete_sheet`、`create_worksheet`、`delete_worksheet`、`insert_rows`、`delete_rows`、`insert_columns`、`delete_columns`、`import_spreadsheet_file`、`import_document_tables`。
+`list_sheets`、`list_worksheets`、`get_sheet_data`、`set_cells`、`clear_range`、`create_sheet`、`delete_sheet`、`create_worksheet`、`delete_worksheet`、`insert_rows`、`delete_rows`、`insert_columns`、`delete_columns`、`apply_sheet_changes`、`begin_sheet_transaction`、`commit_sheet_transaction`、`rollback_sheet_transaction`、`import_spreadsheet_file`、`import_document_tables`。
 
 `sheet_id` 省略表示当前打开的表格；`worksheet` 省略表示活动工作表；单元格使用 A1 记法；以 `=` 开头表示公式。
+
+## 一致性与并发
+
+依赖多个工具调用的连续修改，如果中间一步失败，后续步骤可能基于错误假设继续写入。插件在数据层提供以下保证：
+
+- **单次调用原子**：修改在数据副本上完成并校验，写盘成功才生效；失败时数据与版本号都不变，错误消息带「状态：未变更」和 `code`。
+- **原子批量**：`apply_sheet_changes` 在单次调用里顺序执行最多 100 个操作，任一失败整批回滚，错误消息带「状态：整批已回滚」。
+- **跨调用事务**：`begin_sheet_transaction` 创建快照，所有读写带 `txn` 操作暂存副本（可读到自己未提交的写入）；`commit_sheet_transaction` 一次性提交。任一步失败后事务作废，后续调用返回 `TXN_ABORTED`，提交被拒绝；`rollback_sheet_transaction` 丢弃全部暂存。空闲 5 分钟自动过期。
+- **隔离性**：所有写入经单队列串行；每个修改可带 `expect_rev`，事务提交前复核涉及表格的 `rev`，期间被网页或其他写入改过则整体拒绝（`REV_CONFLICT`）。网页保存也带 `baseRev`，冲突时返回 409，由用户在「保存我的修改 / 使用 AI 更新」中选择。
+- **持久性**：临时文件 `fsync` 后原子替换，保留上一份 `store.json.bak`；主文件损坏时启动自动回退备份；写盘失败时内存状态不提前生效。
 
 ## 数据位置
 

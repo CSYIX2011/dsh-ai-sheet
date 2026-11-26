@@ -68,10 +68,10 @@ function assertValid(schema, value, where = '$') {
   }
 }
 
-test('注册 15 个工具 + 提示词 section + 上下文', () => {
+test('注册 19 个工具 + 提示词 section + 上下文', () => {
   const { ctx, defs, sections, contexts } = fakeCtx();
   const dispose = apply(ctx);
-  assert.equal(defs.length, 15);
+  assert.equal(defs.length, 19);
   assert.equal(sections.length, 1);
   assert.equal(contexts.length, 1);
   assert.equal(sections[0].name, 'tool:ai-sheet');
@@ -200,9 +200,15 @@ test('提示词覆盖全部工具名并强调优先使用', () => {
     'delete_rows',
     'insert_columns',
     'delete_columns',
+    'apply_sheet_changes',
+    'begin_sheet_transaction',
+    'commit_sheet_transaction',
+    'rollback_sheet_transaction',
     'import_spreadsheet_file',
     'import_document_tables'
   ]) {
     assert.ok(PROMPT_SECTION.includes(name), 'prompt missing ' + name);
   }
+  assert.ok(PROMPT_SECTION.includes('原子'));
+  assert.ok(PROMPT_SECTION.includes('expect_rev'));
 });

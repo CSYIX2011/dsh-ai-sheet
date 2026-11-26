@@ -5,6 +5,7 @@
 - 左侧「AI 表格」入口 → 启动页 → 系统浏览器打开本地表格应用；
 - 表格网页与 DSH 共用同一份本机数据：新建、编辑、导入、撤销、分享；
 - 表格读写、行列/工作表操作、xlsx/xls、docx/pdf 表格导入全部注册为 DSH 工具；
+- 修改类工具单次调用原子生效；有依赖的多步修改可合并为一次原子批量，或用 begin/commit/rollback 事务包裹；
 - 新增「AI表格模式」预设：标准模式全部能力 + 表格工具；
 - 每个模型步骤自动注入「浏览器最近打开的表格 / 活动工作表 / 尺寸」上下文。
 
@@ -39,9 +40,19 @@ npm install
 
 ## 工具
 
-`list_sheets`、`list_worksheets`、`get_sheet_data`、`set_cells`、`clear_range`、`create_sheet`、`delete_sheet`、`create_worksheet`、`delete_worksheet`、`insert_rows`、`delete_rows`、`insert_columns`、`delete_columns`、`import_spreadsheet_file`、`import_document_tables`。
+`list_sheets`、`list_worksheets`、`get_sheet_data`、`set_cells`、`clear_range`、`create_sheet`、`delete_sheet`、`create_worksheet`、`delete_worksheet`、`insert_rows`、`delete_rows`、`insert_columns`、`delete_columns`、`apply_sheet_changes`、`begin_sheet_transaction`、`commit_sheet_transaction`、`rollback_sheet_transaction`、`import_spreadsheet_file`、`import_document_tables`。
 
 `sheet_id` 省略表示浏览器最近打开的表格；`worksheet` 省略表示活动工作表；单元格使用 A1 记法；以 `=` 开头表示公式。
+
+## 一致性与并发
+
+多步工具调用之间如果存在依赖（例如先建工作表再写入、先插行再写单元格），中途失败后继续执行会写到错误的位置。插件在数据层提供以下保证：
+
+- **单次调用原子**：修改在数据副本上完成并校验，写盘成功才生效；失败时数据与版本号都不变，错误消息带「状态：未变更」和 `code`。
+- **批量原子**：`apply_sheet_changes` 在单次调用里顺序执行多个操作，任一失败整批回滚。依赖步骤应合并到这一次调用。它自带短事务，与下面的事务互斥（存在未提交事务时返回 `TXN_OPEN`）。
+- **跨调用事务**：`begin_sheet_transaction` 创建快照，之后带 `txn` 的读写都作用在暂存副本上（可读到自己未提交的写入）；`commit_sheet_transaction` 一次性提交。任一步失败后事务作废，后续调用返回 `TXN_ABORTED`、提交被拒绝；`rollback_sheet_transaction` 丢弃全部暂存。空闲 5 分钟自动过期。
+- **隔离与并发**：所有写入经单队列串行；每个修改可带 `expect_rev`，事务提交前复核涉及表格的 `rev`，期间被网页或其他写入改过则整体拒绝（`REV_CONFLICT`）。网页保存也带 `baseRev`，冲突时返回 409，由用户在「保存我的修改 / 使用 AI 更新」中选择。
+- **持久性**：临时文件 `fsync` 后原子替换，保留上一份 `store.json.bak`；主文件损坏时启动自动回退备份；写盘失败不会留下内存与磁盘不一致的状态。
 
 ## 数据与接口
 
@@ -54,7 +65,7 @@ npm install
 
 ```
 index.js              Host 半：Config、webServer 静态/API 路由、地址解析、打开浏览器
-tools.js              AI表格模式：15 个工具 + 系统提示词 section + runtime context
+tools.js              AI表格模式：19 个工具 + 系统提示词 section + runtime context
 client.js             Client 半：sidebar.panellist 图标 + main 启动页
 lib/                  v3 数据模型、JSON 存储、导入解析（xlsx/docx/pdf）
 cordis.patch.yml      Host 行 + preset-ai-sheet 预设
