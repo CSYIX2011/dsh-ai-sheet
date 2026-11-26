@@ -28,9 +28,10 @@ npm publish               # 无 scope 包直接发布；不要加 --access publi
 发布后验证：
 
 ```bash
-npm view dsh-ai-sheet version
-npm view dsh-ai-sheet dist-tags
+npm view dsh-ai-sheet dist-tags.latest
 ```
+
+> 首次发布新包时，npm 会先创建 `0.0.0-stage` 占位版本，真实版本在 npmjs 上显示为 **Validating**，通常 5–10 分钟后才成为 `latest`。占位版本已用 `npm deprecate dsh-ai-sheet@0.0.0-stage` 标记，不要安装它。
 
 同一版本号不能重复发布；改代码后先 `npm version patch`（或手动改 `version`），再 `npm publish`。
 
@@ -41,7 +42,7 @@ npmmirror 从 npmjs 按需同步，不自动收录。发布 5–10 分钟后：
 ```bash
 npx cnpm sync dsh-ai-sheet
 # 或访问 https://npmmirror.com/package/dsh-ai-sheet 触发同步
-npm view dsh-ai-sheet version --registry=https://registry.npmmirror.com
+npm view dsh-ai-sheet dist-tags.latest --registry=https://registry.npmmirror.com
 ```
 
 镜像未同步时，可让用户显式指定源：
