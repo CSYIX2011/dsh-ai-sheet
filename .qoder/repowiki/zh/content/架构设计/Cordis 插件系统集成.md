@@ -2,12 +2,12 @@
 
 <cite>
 **本文引用的文件 **
-- [package.json](file://package.json)
-- [cordis.patch.yml](file://cordis.patch.yml)
-- [index.js](file://index.js)
-- [client.js](file://client.js)
-- [tools.js](file://tools.js)
-- [lib/app.js](file://lib/app.js)
+- [package.json](../../../../../package.json)
+- [cordis.patch.yml](../../../../../cordis.patch.yml)
+- [index.js](../../../../../index.js)
+- [client.js](../../../../../client.js)
+- [tools.js](../../../../../tools.js)
+- [lib/app.js](../../../../../lib/app.js)
 </cite>
 
 ## 目录
@@ -59,15 +59,15 @@ graph TB
 ```
 
 **图示来源**
-- [cordis.patch.yml:1-149](file://cordis.patch.yml#L1-L149)
-- [index.js:177-413](file://index.js#L177-L413)
-- [tools.js:1-40](file://tools.js#L1-L40)
-- [lib/app.js:1-24](file://lib/app.js#L1-L24)
-- [package.json:1-67](file://package.json#L1-L67)
+- [cordis.patch.yml:1-149](../../../../../cordis.patch.yml#L1-L149)
+- [index.js:177-413](../../../../../index.js#L177-L413)
+- [tools.js:1-40](../../../../../tools.js#L1-L40)
+- [lib/app.js:1-24](../../../../../lib/app.js#L1-L24)
+- [package.json:1-67](../../../../../package.json#L1-L67)
 
 **章节来源**
-- [package.json:1-67](file://package.json#L1-L67)
-- [cordis.patch.yml:1-149](file://cordis.patch.yml#L1-L149)
+- [package.json:1-67](../../../../../package.json#L1-L67)
+- [cordis.patch.yml:1-149](../../../../../cordis.patch.yml#L1-L149)
 
 ## 核心组件
 - **插件出口定义**  
@@ -83,8 +83,8 @@ graph TB
   runtime 依赖用于 xlsx/pdf/docx 表格导入；peerDependencies 要求 `@deepseek-ai/schemastery`，因为 Host 模块用其做配置校验。
 
 **章节来源**
-- [package.json:1-67](file://package.json#L1-L67)
-- [index.js:1-40](file://index.js#L1-L40)
+- [package.json:1-67](../../../../../package.json#L1-L67)
+- [index.js:1-40](../../../../../index.js#L1-L40)
 
 ## 架构总览
 从 Cordis 启动到 DSH 可用 AI 表格能力的流程如下：
@@ -116,11 +116,11 @@ sequenceDiagram
 ```
 
 **图示来源**
-- [package.json:41-63](file://package.json#L41-L63)
-- [cordis.patch.yml:1-149](file://cordis.patch.yml#L1-L149)
-- [index.js:177-413](file://index.js#L177-L413)
-- [tools.js:1-40](file://tools.js#L1-L40)
-- [lib/app.js:1-24](file://lib/app.js#L1-L24)
+- [package.json:41-63](../../../../../package.json#L41-L63)
+- [cordis.patch.yml:1-149](../../../../../cordis.patch.yml#L1-L149)
+- [index.js:177-413](../../../../../index.js#L177-L413)
+- [tools.js:1-40](../../../../../tools.js#L1-L40)
+- [lib/app.js:1-24](../../../../../lib/app.js#L1-L24)
 
 ### Host 模块的职责边界
 - 对外暴露 `name`、`inject=[]`、`Config` 和默认导出 `apply(ctx, rawConfig)`。
@@ -141,10 +141,10 @@ sequenceDiagram
 - 所有错误会包装为标准错误结构，供上层判断是否需要重新读取表格。
 
 **章节来源**
-- [index.js:160-413](file://index.js#L160-L413)
-- [client.js:1-60](file://client.js#L1-L60)
-- [tools.js:1-100](file://tools.js#L1-L100)
-- [lib/app.js:1-60](file://lib/app.js#L1-L60)
+- [index.js:160-413](../../../../../index.js#L160-L413)
+- [client.js:1-60](../../../../../client.js#L1-L60)
+- [tools.js:1-100](../../../../../tools.js#L1-L100)
+- [lib/app.js:1-60](../../../../../lib/app.js#L1-L60)
 
 ## 详细组件分析
 
@@ -183,7 +183,7 @@ flowchart TD
 ```
 
 **图示来源**
-- [cordis.patch.yml:1-149](file://cordis.patch.yml#L1-L149)
+- [cordis.patch.yml:1-149](../../../../../cordis.patch.yml#L1-L149)
 
 #### 依赖注入配置
 cordis.patch.yml 本身不直接声明 inject；真正的依赖注入发生在具体模块：
@@ -192,10 +192,10 @@ cordis.patch.yml 本身不直接声明 inject；真正的依赖注入发生在�
 - bundle patch 中对一些插件使用 `disabled: !!js ...` 控制是否在特定平台或上下文中启用，这构成隐式的环境相关依赖。
 
 **章节来源**
-- [cordis.patch.yml:1-149](file://cordis.patch.yml#L1-L149)
-- [index.js:1-40](file://index.js#L1-L40)
-- [index.js:177-220](file://index.js#L177-L220)
-- [tools.js:1-30](file://tools.js#L1-L30)
+- [cordis.patch.yml:1-149](../../../../../cordis.patch.yml#L1-L149)
+- [index.js:1-40](../../../../../index.js#L1-L40)
+- [index.js:177-220](../../../../../index.js#L177-L220)
+- [tools.js:1-30](../../../../../tools.js#L1-L30)
 
 #### 生命周期钩子注册
 - `index.js` 的 `apply(ctx, config)` 是最早的生命周期入口，负责创建 Store、构建路由、注册静态文件和服务接口。
@@ -217,12 +217,12 @@ flowchart TD
 ```
 
 **图示来源**
-- [index.js:177-220](file://index.js#L177-L220)
-- [index.js:220-413](file://index.js#L220-L413)
+- [index.js:177-220](../../../../../index.js#L177-L220)
+- [index.js:220-413](../../../../../index.js#L220-L413)
 
 **章节来源**
-- [index.js:160-220](file://index.js#L160-L220)
-- [index.js:300-413](file://index.js#L300-L413)
+- [index.js:160-220](../../../../../index.js#L160-L220)
+- [index.js:300-413](../../../../../index.js#L300-L413)
 
 ### 插件加载机制：Cordis Bundle 打包过程
 Cordis 加载 dsh-ai-sheet 的关键步骤如下：
@@ -259,11 +259,11 @@ flowchart TD
 ```
 
 **图示来源**
-- [cordis.patch.yml:1-149](file://cordis.patch.yml#L1-L149)
+- [cordis.patch.yml:1-149](../../../../../cordis.patch.yml#L1-L149)
 
 **章节来源**
-- [package.json:41-63](file://package.json#L41-L63)
-- [cordis.patch.yml:1-149](file://cordis.patch.yml#L1-L149)
+- [package.json:41-63](../../../../../package.json#L41-L63)
+- [cordis.patch.yml:1-149](../../../../../cordis.patch.yml#L1-L149)
 
 ### Host 模块：DSH 框架中的注册与运行
 Host 模块承担以下核心职责：
@@ -328,14 +328,14 @@ classDiagram
 ```
 
 **图示来源**
-- [index.js:1-80](file://index.js#L1-L80)
-- [index.js:80-176](file://index.js#L80-L176)
-- [index.js:177-413](file://index.js#L177-L413)
-- [lib/app.js:1-40](file://lib/app.js#L1-L40)
+- [index.js:1-80](../../../../../index.js#L1-L80)
+- [index.js:80-176](../../../../../index.js#L80-L176)
+- [index.js:177-413](../../../../../index.js#L177-L413)
+- [lib/app.js:1-40](../../../../../lib/app.js#L1-L40)
 
 **章节来源**
-- [index.js:1-176](file://index.js#L1-L176)
-- [index.js:177-413](file://index.js#L177-L413)
+- [index.js:1-176](../../../../../index.js#L1-L176)
+- [index.js:177-413](../../../../../index.js#L177-L413)
 
 ### 客户端与 Host 的交互流程
 client.js 在 DSH 前端加载，主要行为如下：
@@ -368,12 +368,12 @@ sequenceDiagram
 ```
 
 **图示来源**
-- [client.js:1-120](file://client.js#L1-L120)
-- [index.js:220-300](file://index.js#L220-L300)
+- [client.js:1-120](../../../../../client.js#L1-L120)
+- [index.js:220-300](../../../../../index.js#L220-L300)
 
 **章节来源**
-- [client.js:1-120](file://client.js#L1-L120)
-- [index.js:220-300](file://index.js#L220-L300)
+- [client.js:1-120](../../../../../client.js#L1-L120)
+- [index.js:220-300](../../../../../index.js#L220-L300)
 
 ### 插件间通信机制
 当前代码库没有实现独立的事件总线或自定义 IPC 通道；插件协作通过以下机制完成：
@@ -401,11 +401,11 @@ flowchart TD
 ```
 
 **图示来源**
-- [tools.js:1-100](file://tools.js#L1-L100)
+- [tools.js:1-100](../../../../../tools.js#L1-L100)
 
 **章节来源**
-- [tools.js:1-100](file://tools.js#L1-L100)
-- [lib/app.js:40-120](file://lib/app.js#L40-L120)
+- [tools.js:1-100](../../../../../tools.js#L1-L100)
+- [lib/app.js:40-120](../../../../../lib/app.js#L40-L120)
 
 ### 版本兼容性策略
 本仓库通过以下方式体现版本兼容策略：
@@ -426,10 +426,10 @@ flowchart TD
 - 对于 bundle patch 新增插件，建议使用明确的 id 与 group，避免与上游 DSH 或用户自定义 preset 产生 id 冲突。
 
 **章节来源**
-- [index.js:21-33](file://index.js#L21-L33)
-- [package.json:10-24](file://package.json#L10-L24)
-- [package.json:41-63](file://package.json#L41-L63)
-- [tools.js:1-40](file://tools.js#L1-L40)
+- [index.js:21-33](../../../../../index.js#L21-L33)
+- [package.json:10-24](../../../../../package.json#L10-L24)
+- [package.json:41-63](../../../../../package.json#L41-L63)
+- [tools.js:1-40](../../../../../tools.js#L1-L40)
 
 ### 自定义插件开发指南
 若要在 dsh-ai-sheet 中扩展能力，建议遵循以下方案：
@@ -459,10 +459,10 @@ flowchart TD
 - 面向 Agent 的工具描述应保持明确参数语义，尤其是 sheet_id 与 expect_rev。
 
 **章节来源**
-- [index.js:21-33](file://index.js#L21-L33)
-- [index.js:300-413](file://index.js#L300-L413)
-- [tools.js:100-200](file://tools.js#L100-L200)
-- [package.json:41-63](file://package.json#L41-L63)
+- [index.js:21-33](../../../../../index.js#L21-L33)
+- [index.js:300-413](../../../../../index.js#L300-L413)
+- [tools.js:100-200](../../../../../tools.js#L100-L200)
+- [package.json:41-63](../../../../../package.json#L41-L63)
 
 ## 依赖关系分析
 dsh-ai-sheet 的核心依赖关系如下：
@@ -488,18 +488,18 @@ graph LR
 ```
 
 **图示来源**
-- [package.json:1-67](file://package.json#L1-L67)
-- [cordis.patch.yml:1-149](file://cordis.patch.yml#L1-L149)
-- [index.js:1-40](file://index.js#L1-L40)
-- [tools.js:1-40](file://tools.js#L1-L40)
-- [lib/app.js:1-24](file://lib/app.js#L1-L24)
+- [package.json:1-67](../../../../../package.json#L1-L67)
+- [cordis.patch.yml:1-149](../../../../../cordis.patch.yml#L1-L149)
+- [index.js:1-40](../../../../../index.js#L1-L40)
+- [tools.js:1-40](../../../../../tools.js#L1-L40)
+- [lib/app.js:1-24](../../../../../lib/app.js#L1-L24)
 
 **章节来源**
-- [package.json:1-67](file://package.json#L1-L67)
-- [cordis.patch.yml:1-149](file://cordis.patch.yml#L1-L149)
-- [index.js:1-40](file://index.js#L1-L40)
-- [tools.js:1-40](file://tools.js#L1-L40)
-- [lib/app.js:1-24](file://lib/app.js#L1-L24)
+- [package.json:1-67](../../../../../package.json#L1-L67)
+- [cordis.patch.yml:1-149](../../../../../cordis.patch.yml#L1-L149)
+- [index.js:1-40](../../../../../index.js#L1-L40)
+- [tools.js:1-40](../../../../../tools.js#L1-L40)
+- [lib/app.js:1-24](../../../../../lib/app.js#L1-L24)
 
 ## 性能考量
 - **静态资源缓存**：assets 目录下的文件使用长缓存不可变策略，减少重复请求。
@@ -523,10 +523,10 @@ graph LR
 | cordis 启动后未挂载 ai-sheet-tools | preset-ai-sheet 未启用或目标 DSH 预设不包含 | 确认 bundle patch 有效且 DSH 加载了 AI 表格模式 |
 
 **章节来源**
-- [index.js:130-176](file://index.js#L130-L176)
-- [index.js:220-300](file://index.js#L220-L300)
-- [tools.js:1-40](file://tools.js#L1-L40)
-- [lib/app.js:120-234](file://lib/app.js#L120-L234)
+- [index.js:130-176](../../../../../index.js#L130-L176)
+- [index.js:220-300](../../../../../index.js#L220-L300)
+- [tools.js:1-40](../../../../../tools.js#L1-L40)
+- [lib/app.js:120-234](../../../../../lib/app.js#L120-L234)
 
 ## 结论
 dsh-ai-sheet 是一个围绕 Cordis bundle patch 构建的 DSH 插件。它通过 cordis.patch.yml 将 ai-sheet Host 与标准 Agent 预设组装成“AI 表格模式”，并由 index.js 暴露表格页面、REST API 与 Store 管理能力，tools.js 暴露 Agent 可调用的表格工具，client.js 提供 DSH 前端面板与浏览器集成。
@@ -561,7 +561,7 @@ dsh-ai-sheet 是一个围绕 Cordis bundle patch 构建的 DSH 插件。它通�
 | POST | `/api/ai-sheet/active` | 设置活动表格与工作表 | 可为空以清除活动状态 |
 
 **章节来源**
-- [index.js:220-380](file://index.js#L220-L380)
+- [index.js:220-380](../../../../../index.js#L220-L380)
 
 ### 预设装配清单
 cordis.patch.yml 中 preset-ai-sheet 装配的典型能力包括：
@@ -579,4 +579,4 @@ cordis.patch.yml 中 preset-ai-sheet 装配的典型能力包括：
 - 表格能力：ai-sheet-tools。
 
 **章节来源**
-- [cordis.patch.yml:1-149](file://cordis.patch.yml#L1-L149)
+- [cordis.patch.yml:1-149](../../../../../cordis.patch.yml#L1-L149)

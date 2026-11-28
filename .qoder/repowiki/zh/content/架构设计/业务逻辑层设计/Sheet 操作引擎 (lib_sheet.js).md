@@ -2,11 +2,11 @@
 
 <cite>
 **本文引用的文件**
-- [lib/sheet.js](file://lib/sheet.js)
-- [lib/cells.js](file://lib/cells.js)
-- [lib/store.js](file://lib/store.js)
-- [test/sheet.test.mjs](file://test/sheet.test.mjs)
-- [package.json](file://package.json)
+- [lib/sheet.js](../../../../../../lib/sheet.js)
+- [lib/cells.js](../../../../../../lib/cells.js)
+- [lib/store.js](../../../../../../lib/store.js)
+- [test/sheet.test.mjs](../../../../../../test/sheet.test.mjs)
+- [package.json](../../../../../../package.json)
 </cite>
 
 ## 目录
@@ -60,15 +60,15 @@ graph TB
 ```
 
 **图表来源**
-- [package.json:1-67](file://package.json#L1-L67)
-- [lib/sheet.js:1-200](file://lib/sheet.js#L1-L200)
-- [lib/cells.js:1-59](file://lib/cells.js#L1-L59)
-- [lib/store.js:1-80](file://lib/store.js#L1-L80)
-- [test/sheet.test.mjs:1-20](file://test/sheet.test.mjs#L1-L20)
+- [package.json:1-67](../../../../../../package.json#L1-L67)
+- [lib/sheet.js:1-200](../../../../../../lib/sheet.js#L1-L200)
+- [lib/cells.js:1-59](../../../../../../lib/cells.js#L1-L59)
+- [lib/store.js:1-80](../../../../../../lib/store.js#L1-L80)
+- [test/sheet.test.mjs:1-20](../../../../../../test/sheet.test.mjs#L1-L20)
 
 **分节来源**
-- [package.json:1-20](file://package.json#L1-L20)
-- [lib/sheet.js:1-25](file://lib/sheet.js#L1-L25)
+- [package.json:1-20](../../../../../../package.json#L1-L20)
+- [lib/sheet.js:1-25](../../../../../../lib/sheet.js#L1-L25)
 
 ## v3 数据模型与纯函数边界
 
@@ -112,8 +112,8 @@ flowchart TD
 ```
 
 **图表来源**
-- [lib/sheet.js:120-199](file://lib/sheet.js#L120-L199)
-- [lib/sheet.js:1-25](file://lib/sheet.js#L1-L25)
+- [lib/sheet.js:120-199](../../../../../../lib/sheet.js#L120-L199)
+- [lib/sheet.js:1-25](../../../../../../lib/sheet.js#L1-L25)
 
 ### 纯函数式应用的三个层次
 
@@ -127,9 +127,9 @@ flowchart TD
    Sheet 引擎自身不读写磁盘；I/O、事务串行、乐观并发校验交给 `lib/store.js`。`sheet.js` 只承诺：相同输入 + 相同状态 → 返回相同结果结构。
 
 **分节来源**
-- [lib/sheet.js:1-25](file://lib/sheet.js#L1-L25)
-- [lib/sheet.js:25-60](file://lib/sheet.js#L25-L60)
-- [lib/sheet.js:60-199](file://lib/sheet.js#L60-L199)
+- [lib/sheet.js:1-25](../../../../../../lib/sheet.js#L1-L25)
+- [lib/sheet.js:25-60](../../../../../../lib/sheet.js#L25-L60)
+- [lib/sheet.js:60-199](../../../../../../lib/sheet.js#L60-L199)
 
 ## 核心接口一览
 
@@ -152,8 +152,8 @@ flowchart TD
 | `deleteWorksheet` | name | 删除非最后一个工作表 | 更新 active |
 
 **分节来源**
-- [lib/sheet.js:201-580](file://lib/sheet.js#L201-L580)
-- [test/sheet.test.mjs:21-200](file://test/sheet.test.mjs#L21-L200)
+- [lib/sheet.js:201-580](../../../../../../lib/sheet.js#L201-L580)
+- [test/sheet.test.mjs:21-200](../../../../../../test/sheet.test.mjs#L21-L200)
 
 ## 单元格地址与范围转换性能
 
@@ -188,8 +188,8 @@ flowchart TD
 - 多余分段例如三端区域被视为非法。
 
 **分节来源**
-- [lib/cells.js:1-59](file://lib/cells.js#L1-L59)
-- [lib/sheet.js:1-L25](file://lib/sheet.js#L1-L25)
+- [lib/cells.js:1-59](../../../../../../lib/cells.js#L1-L59)
+- [lib/sheet.js:1-L25](../../../../../../lib/sheet.js#L1-L25)
 
 ## 读取逻辑：readCells
 
@@ -217,8 +217,8 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [lib/sheet.js:201-250](file://lib/sheet.js#L201-L250)
-- [lib/cells.js:30-59](file://lib/cells.js#L30-L59)
+- [lib/sheet.js:201-250](../../../../../../lib/sheet.js#L201-L250)
+- [lib/cells.js:30-59](../../../../../../lib/cells.js#L30-L59)
 
 ### 关键细节
 
@@ -230,8 +230,8 @@ sequenceDiagram
 - 返回的行列维度来自实际工作表，不随已用区域缩小。
 
 **分节来源**
-- [lib/sheet.js:230-280](file://lib/sheet.js#L230-L280)
-- [test/sheet.test.mjs:26-36](file://test/sheet.test.mjs#L26-L36)
+- [lib/sheet.js:230-280](../../../../../../lib/sheet.js#L230-L280)
+- [test/sheet.test.mjs:26-36](../../../../../../test/sheet.test.mjs#L26-L36)
 
 ## 写入逻辑：setCells 与 clearRange
 
@@ -270,8 +270,8 @@ flowchart TD
 ```
 
 **图表来源**
-- [lib/sheet.js:282-348](file://lib/sheet.js#L282-L348)
-- [lib/cells.js:19-29](file://lib/cells.js#L19-L29)
+- [lib/sheet.js:282-348](../../../../../../lib/sheet.js#L282-L348)
+- [lib/cells.js:19-29](../../../../../../lib/cells.js#L19-L29)
 
 #### 重要实现特性
 
@@ -303,16 +303,16 @@ flowchart TD
 ```
 
 **图表来源**
-- [lib/sheet.js:350-395](file://lib/sheet.js#L350-L395)
-- [lib/cells.js:43-59](file://lib/cells.js#L43-L59)
+- [lib/sheet.js:350-395](../../../../../../lib/sheet.js#L350-L395)
+- [lib/cells.js:43-59](../../../../../../lib/cells.js#L43-L59)
 
 #### 为什么需要两次清理
 
 第一次扫描针对扁平 `cells`，第二次扫描针对 `snapshot.cellData`。这样即使某些单元格只存在于快照中（例如之前设置样式但后续值变化），也能被彻底清除。这也是测试中验证 `cellData['0']` 被置为 `undefined` 的原因。
 
 **分节来源**
-- [lib/sheet.js:282-395](file://lib/sheet.js#L282-L395)
-- [test/sheet.test.mjs:43-72](file://test/sheet.test.mjs#L43-L72)
+- [lib/sheet.js:282-395](../../../../../../lib/sheet.js#L282-L395)
+- [test/sheet.test.mjs:43-72](../../../../../../test/sheet.test.mjs#L43-L72)
 
 ## 行列扩展与工作表映射构建
 
@@ -371,14 +371,14 @@ erDiagram
 注意：这个实体图仅用于表达概念，并非真实数据库结构。
 
 **图表来源**
-- [lib/sheet.js:25-60](file://lib/sheet.js#L25-L60)
-- [lib/sheet.js:60-119](file://lib/sheet.js#L60-L119)
-- [lib/sheet.js:201-220](file://lib/sheet.js#L201-L220)
+- [lib/sheet.js:25-60](../../../../../../lib/sheet.js#L25-L60)
+- [lib/sheet.js:60-119](../../../../../../lib/sheet.js#L60-L119)
+- [lib/sheet.js:201-220](../../../../../../lib/sheet.js#L201-L220)
 
 **分节来源**
-- [lib/sheet.js:25-60](file://lib/sheet.js#L25-L60)
-- [lib/sheet.js:60-119](file://lib/sheet.js#L60-L119)
-- [lib/sheet.js:201-220](file://lib/sheet.js#L201-L220)
+- [lib/sheet.js:25-60](../../../../../../lib/sheet.js#L25-L60)
+- [lib/sheet.js:60-119](../../../../../../lib/sheet.js#L60-L119)
+- [lib/sheet.js:201-220](../../../../../../lib/sheet.js#L201-L220)
 
 ## 插入与删除行、列的内部重构策略
 
@@ -403,8 +403,8 @@ flowchart TD
 ```
 
 **图表来源**
-- [lib/sheet.js:401-495](file://lib/sheet.js#L401-L495)
-- [lib/sheet.js:497-580](file://lib/sheet.js#L497-L580)
+- [lib/sheet.js:401-495](../../../../../../lib/sheet.js#L401-L495)
+- [lib/sheet.js:497-580](../../../../../../lib/sheet.js#L497-L580)
 
 ### 核心算法：索引平移与删除判定
 
@@ -428,7 +428,7 @@ flowchart TD
 ```
 
 **图表来源**
-- [lib/sheet.js:401-L425](file://lib/sheet.js#L401-L425)
+- [lib/sheet.js:401-L425](../../../../../../lib/sheet.js#L401-L425)
 
 ### 数据结构重组策略
 
@@ -449,8 +449,8 @@ flowchart TD
 - 单元格坐标超过 `SHEET_MAX_ROWS` / `SHEET_MAX_COLS` 会被跳过，防止脏数据产生越界布局。
 
 **分节来源**
-- [lib/sheet.js:401-L520](file://lib/sheet.js#L401-L520)
-- [test/sheet.test.mjs:56-80](file://test/sheet.test.mjs#L56-L80)
+- [lib/sheet.js:401-L520](../../../../../../lib/sheet.js#L401-L520)
+- [test/sheet.test.mjs:56-80](../../../../../../test/sheet.test.mjs#L56-L80)
 
 ## 工作表的创建与删除
 
@@ -480,8 +480,8 @@ flowchart TD
 这种行为与测试中“已存在工作表名应失败、最后一个工作表不可删除、删除后无重名”的预期一致。
 
 **分节来源**
-- [lib/sheet.js:522-576](file://lib/sheet.js#L522-L576)
-- [test/sheet.test.mjs:82-99](file://test/sheet.test.mjs#L82-L99)
+- [lib/sheet.js:522-576](../../../../../../lib/sheet.js#L522-L576)
+- [test/sheet.test.mjs:82-99](../../../../../../test/sheet.test.mjs#L82-L99)
 
 ## 依赖关系与架构视图
 
@@ -497,9 +497,9 @@ graph LR
 ```
 
 **图表来源**
-- [lib/sheet.js:1-L25](file://lib/sheet.js#L1-L25)
-- [lib/store.js:1-L30](file://lib/store.js#L1-L30)
-- [test/sheet.test.mjs:1-L20](file://test/sheet.test.mjs#L1-L20)
+- [lib/sheet.js:1-L25](../../../../../../lib/sheet.js#L1-L25)
+- [lib/store.js:1-L30](../../../../../../lib/store.js#L1-L30)
+- [test/sheet.test.mjs:1-L20](../../../../../../test/sheet.test.mjs#L1-L20)
 
 ### 数据写入一次生命周期
 
@@ -521,12 +521,12 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [lib/store.js:120-180](file://lib/store.js#L120-L180)
-- [lib/sheet.js:282-395](file://lib/sheet.js#L282-L395)
+- [lib/store.js:120-180](../../../../../../lib/store.js#L120-L180)
+- [lib/sheet.js:282-395](../../../../../../lib/sheet.js#L282-L395)
 
 **分节来源**
-- [lib/sheet.js:1-L25](file://lib/sheet.js#L1-L25)
-- [lib/store.js:1-L150](file://lib/store.js#L1-L150)
+- [lib/sheet.js:1-L25](../../../../../../lib/sheet.js#L1-L25)
+- [lib/store.js:1-L150](../../../../../../lib/store.js#L1-L150)
 
 ## 性能分析与大型表格操作边界
 
@@ -563,16 +563,16 @@ sequenceDiagram
 
 当前仓库未提供专用性能基准脚本；可直接用 Node 测试模式验证行为和稳定性：
 
-- 运行整个测试套件：[Node test runner 与 sheet.test.mjs 入口](file://test/sheet.test.mjs#L1-L10)
-- 关注写扩散、范围清空、行列位移相关断言：[写入、清空、行列、边界与版本断言](file://test/sheet.test.mjs#L26-L120)
+- 运行整个测试套件：[Node test runner 与 sheet.test.mjs 入口](../../../../../../test/sheet.test.mjs#L1-L10)
+- 关注写扩散、范围清空、行列位移相关断言：[写入、清空、行列、边界与版本断言](../../../../../../test/sheet.test.mjs#L26-L120)
 - 如需自行构造大数据基准，可参考：
-  - v2 升级到 v3 的写入方式：[v2 to v3 调用路径](file://lib/sheet.js#L180-L199)
-  - `insertRowsBefore/deleteRows/insertColumnsBefore/deleteColumns` 的参数契约：[行/列接口定义](file://lib/sheet.js#L497-L520)
+  - v2 升级到 v3 的写入方式：[v2 to v3 调用路径](../../../../../../lib/sheet.js#L180-L199)
+  - `insertRowsBefore/deleteRows/insertColumnsBefore/deleteColumns` 的参数契约：[行/列接口定义](../../../../../../lib/sheet.js#L497-L520)
 
 **分节来源**
-- [lib/sheet.js:25-60](file://lib/sheet.js#L25-L60)
-- [lib/sheet.js:230-520](file://lib/sheet.js#L230-L520)
-- [test/sheet.test.mjs:26-L120](file://test/sheet.test.mjs#L26-L120)
+- [lib/sheet.js:25-60](../../../../../../lib/sheet.js#L25-L60)
+- [lib/sheet.js:230-520](../../../../../../lib/sheet.js#L230-L520)
+- [test/sheet.test.mjs:26-L120](../../../../../../test/sheet.test.mjs#L26-L120)
 
 ## 故障排查与验证路径
 
@@ -604,10 +604,10 @@ sequenceDiagram
 | 多工作表增删 | 重名拒绝、最后一个不可删、快照索引同步 |
 
 **分节来源**
-- [lib/sheet.js:120-199](file://lib/sheet.js#L120-L199)
-- [lib/sheet.js:282-520](file://lib/sheet.js#L282-L520)
-- [lib/cells.js:15-47](file://lib/cells.js#L15-L47)
-- [test/sheet.test.mjs:26-L120](file://test/sheet.test.mjs#L26-L120)
+- [lib/sheet.js:120-199](../../../../../../lib/sheet.js#L120-L199)
+- [lib/sheet.js:282-520](../../../../../../lib/sheet.js#L282-L520)
+- [lib/cells.js:15-47](../../../../../../lib/cells.js#L15-L47)
+- [test/sheet.test.mjs:26-L120](../../../../../../test/sheet.test.mjs#L26-L120)
 
 ## 总结
 

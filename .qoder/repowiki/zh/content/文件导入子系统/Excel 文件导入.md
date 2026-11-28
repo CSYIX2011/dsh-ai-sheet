@@ -2,13 +2,13 @@
 
 <cite>
 **本文引用的文件**   
-- [lib/import/xlsx.js](file://lib/import/xlsx.js)
-- [lib/import/shared.js](file://lib/import/shared.js)
-- [lib/sheet.js](file://lib/sheet.js)
-- [lib/app.js](file://lib/app.js)
-- [lib/cells.js](file://lib/cells.js)
-- [package.json](file://package.json)
-- [test/import.test.mjs](file://test/import.test.mjs)
+- [lib/import/xlsx.js](../../../../../lib/import/xlsx.js)
+- [lib/import/shared.js](../../../../../lib/import/shared.js)
+- [lib/sheet.js](../../../../../lib/sheet.js)
+- [lib/app.js](../../../../../lib/app.js)
+- [lib/cells.js](../../../../../lib/cells.js)
+- [package.json](../../../../../package.json)
+- [test/import.test.mjs](../../../../../test/import.test.mjs)
 </cite>
 
 ## 目录
@@ -46,15 +46,15 @@ graph TB
 ```
 
 图表来源
-- [lib/app.js:1-60](file://lib/app.js#L1-L60)
-- [lib/import/xlsx.js:1-61](file://lib/import/xlsx.js#L1-L61)
-- [lib/import/shared.js:1-60](file://lib/import/shared.js#L1-L60)
-- [lib/sheet.js:1-40](file://lib/sheet.js#L1-L40)
+- [lib/app.js:1-60](../../../../../lib/app.js#L1-L60)
+- [lib/import/xlsx.js:1-61](../../../../../lib/import/xlsx.js#L1-L61)
+- [lib/import/shared.js:1-60](../../../../../lib/import/shared.js#L1-L60)
+- [lib/sheet.js:1-40](../../../../../lib/sheet.js#L1-L40)
 
 章节来源
-- [lib/import/xlsx.js:1-61](file://lib/import/xlsx.js#L1-L61)
-- [lib/import/shared.js:1-60](file://lib/import/shared.js#L1-L60)
-- [lib/sheet.js:1-120](file://lib/sheet.js#L1-L120)
+- [lib/import/xlsx.js:1-61](../../../../../lib/import/xlsx.js#L1-L61)
+- [lib/import/shared.js:1-60](../../../../../lib/import/shared.js#L1-L60)
+- [lib/sheet.js:1-120](../../../../../lib/sheet.js#L1-L120)
 
 ## 核心组件
 - **Excel 解析器**：加载 xlsx 库、读取文件、遍历工作表对象、过滤前缀属性、提取显示文本，并基于非空单元格推断最大行列。
@@ -63,10 +63,10 @@ graph TB
 - **操作接口**：暴露 `opImportSpreadsheet` 等方法，串联解析、构建工作表和创建新表格。
 
 章节来源
-- [lib/import/xlsx.js:1-61](file://lib/import/xlsx.js#L1-L61)
-- [lib/import/shared.js:1-131](file://lib/import/shared.js#L1-L131)
-- [lib/sheet.js:1-120](file://lib/sheet.js#L1-L120)
-- [lib/app.js:1-200](file://lib/app.js#L1-L200)
+- [lib/import/xlsx.js:1-61](../../../../../lib/import/xlsx.js#L1-L61)
+- [lib/import/shared.js:1-131](../../../../../lib/import/shared.js#L1-L131)
+- [lib/sheet.js:1-120](../../../../../lib/sheet.js#L1-L120)
+- [lib/app.js:1-200](../../../../../lib/app.js#L1-L200)
 
 ## 架构总览
 下面的时序图展示从外部文件到 v3 存储数据的完整导入流程：
@@ -95,10 +95,10 @@ sequenceDiagram
 ```
 
 图表来源
-- [lib/app.js:150-234](file://lib/app.js#L150-L234)
-- [lib/import/xlsx.js:18-61](file://lib/import/xlsx.js#L18-L61)
-- [lib/import/shared.js:60-131](file://lib/import/shared.js#L60-L131)
-- [lib/sheet.js:40-120](file://lib/sheet.js#L40-L120)
+- [lib/app.js:150-234](../../../../../lib/app.js#L150-L234)
+- [lib/import/xlsx.js:18-61](../../../../../lib/import/xlsx.js#L18-L61)
+- [lib/import/shared.js:60-131](../../../../../lib/import/shared.js#L60-L131)
+- [lib/sheet.js:40-120](../../../../../lib/sheet.js#L40-L120)
 
 ## 详细组件分析
 
@@ -139,8 +139,8 @@ flowchart TD
 ```
 
 图表来源
-- [lib/import/xlsx.js:12-61](file://lib/import/xlsx.js#L12-L61)
-- [lib/import/shared.js:1-35](file://lib/import/shared.js#L1-L35)
+- [lib/import/xlsx.js:12-61](../../../../../lib/import/xlsx.js#L12-L61)
+- [lib/import/shared.js:1-35](../../../../../lib/import/shared.js#L1-L35)
 
 #### 数据类型处理策略
 - **值优先级**：先尝试 `cell.w`，它是 xlsx 渲染后的“显示值”；若不存在则回退到 `cell.v`。这使导入结果更接近网页端可见文本。
@@ -149,8 +149,8 @@ flowchart TD
 - **公式处理**：当前实现没有直接解析 `cell.f`；如果用户希望保持公式原文，需要依赖上层在写入时使用 sheet.js 中公式检测逻辑。就 xlsx 解析而言，导入的是文本表示，而非公式语法本身。
 
 章节来源
-- [lib/import/xlsx.js:8-61](file://lib/import/xlsx.js#L8-L61)
-- [lib/sheet.js:20-40](file://lib/sheet.js#L20-L40)
+- [lib/import/xlsx.js:8-61](../../../../../lib/import/xlsx.js#L8-L61)
+- [lib/sheet.js:20-40](../../../../../lib/sheet.js#L20-L40)
 
 ### 合并单元格处理策略
 当前 Excel 导入模块**没有显式处理 xlsx 的合并区域**。其策略可以概括为：
@@ -171,12 +171,12 @@ flowchart TD
 ```
 
 图表来源
-- [lib/import/xlsx.js:12-38](file://lib/import/xlsx.js#L12-L38)
-- [lib/sheet.js:60-120](file://lib/sheet.js#L60-L120)
+- [lib/import/xlsx.js:12-38](../../../../../lib/import/xlsx.js#L12-L38)
+- [lib/sheet.js:60-120](../../../../../lib/sheet.js#L60-L120)
 
 章节来源
-- [lib/import/xlsx.js:12-61](file://lib/import/xlsx.js#L12-L61)
-- [lib/sheet.js:60-120](file://lib/sheet.js#L60-L120)
+- [lib/import/xlsx.js:12-61](../../../../../lib/import/xlsx.js#L12-L61)
+- [lib/sheet.js:60-120](../../../../../lib/sheet.js#L60-L120)
 
 ### 公式、样式与批注的处理方式
 - **公式**：
@@ -191,8 +191,8 @@ flowchart TD
 如果需要增强公式和样式支持，应在 `sheetToCells` 中捕获更多字段，或在 shared.js 的数据构建阶段向 v3 snapshot 扩展额外属性。
 
 章节来源
-- [lib/import/xlsx.js:8-38](file://lib/import/xlsx.js#L8-L38)
-- [lib/sheet.js:40-120](file://lib/sheet.js#L40-L120)
+- [lib/import/xlsx.js:8-38](../../../../../lib/import/xlsx.js#L8-L38)
+- [lib/sheet.js:40-120](../../../../../lib/sheet.js#L40-L120)
 
 ### 工作表名称映射与命名
 - 每个工作表使用原 `SheetNames` 中的名称。
@@ -200,8 +200,8 @@ flowchart TD
 - 导入后，sheets API 返回的工作表名称来自 `buildImportWorksheets`。
 
 章节来源
-- [lib/import/xlsx.js:40-61](file://lib/import/xlsx.js#L40-L61)
-- [lib/import/shared.js:110-131](file://lib/import/shared.js#L110-L131)
+- [lib/import/xlsx.js:40-61](../../../../../lib/import/xlsx.js#L40-L61)
+- [lib/import/shared.js:110-131](../../../../../lib/import/shared.js#L110-L131)
 
 ### 空行、空列过滤与数据范围优化
 - Excel 端的空值过滤发生在 `sheetToCells`：只有非空显示值才会进入 cells。
@@ -218,13 +218,13 @@ flowchart TD
 ```
 
 图表来源
-- [lib/import/shared.js:80-131](file://lib/import/shared.js#L80-L131)
-- [lib/sheet.js:20-80](file://lib/sheet.js#L20-L80)
+- [lib/import/shared.js:80-131](../../../../../lib/import/shared.js#L80-L131)
+- [lib/sheet.js:20-80](../../../../../lib/sheet.js#L20-L80)
 
 章节来源
-- [lib/import/xlsx.js:12-61](file://lib/import/xlsx.js#L12-L61)
-- [lib/import/shared.js:70-131](file://lib/import/shared.js#L70-L131)
-- [lib/sheet.js:20-80](file://lib/sheet.js#L20-L80)
+- [lib/import/xlsx.js:12-61](../../../../../lib/import/xlsx.js#L12-L61)
+- [lib/import/shared.js:70-131](../../../../../lib/import/shared.js#L70-L131)
+- [lib/sheet.js:20-80](../../../../../lib/sheet.js#L20-L80)
 
 ### 与 v3 数据模型的适配与数据结构转换
 导入结果的生命周期大致如下：
@@ -282,14 +282,14 @@ classDiagram
 ```
 
 图表来源
-- [lib/import/xlsx.js:40-61](file://lib/import/xlsx.js#L40-L61)
-- [lib/import/shared.js:110-131](file://lib/import/shared.js#L110-L131)
-- [lib/sheet.js:60-120](file://lib/sheet.js#L60-L120)
+- [lib/import/xlsx.js:40-61](../../../../../lib/import/xlsx.js#L40-L61)
+- [lib/import/shared.js:110-131](../../../../../lib/import/shared.js#L110-L131)
+- [lib/sheet.js:60-120](../../../../../lib/sheet.js#L60-L120)
 
 章节来源
-- [lib/import/xlsx.js:40-61](file://lib/import/xlsx.js#L40-L61)
-- [lib/import/shared.js:110-131](file://lib/import/shared.js#L110-L131)
-- [lib/sheet.js:60-140](file://lib/sheet.js#L60-L140)
+- [lib/import/xlsx.js:40-61](../../../../../lib/import/xlsx.js#L40-L61)
+- [lib/import/shared.js:110-131](../../../../../lib/import/shared.js#L110-L131)
+- [lib/sheet.js:60-140](../../../../../lib/sheet.js#L60-L140)
 
 ## 依赖关系分析
 
@@ -304,14 +304,14 @@ graph LR
 ```
 
 图表来源
-- [lib/app.js:1-30](file://lib/app.js#L1-L30)
-- [lib/import/xlsx.js:1-10](file://lib/import/xlsx.js#L1-L10)
-- [lib/import/shared.js:1-10](file://lib/import/shared.js#L1-L10)
-- [package.json:50-62](file://package.json#L50-L62)
+- [lib/app.js:1-30](../../../../../lib/app.js#L1-L30)
+- [lib/import/xlsx.js:1-10](../../../../../lib/import/xlsx.js#L1-L10)
+- [lib/import/shared.js:1-10](../../../../../lib/import/shared.js#L1-L10)
+- [package.json:50-62](../../../../../package.json#L50-L62)
 
 章节来源
-- [lib/app.js:1-100](file://lib/app.js#L1-L100)
-- [package.json:50-62](file://package.json#L50-L62)
+- [lib/app.js:1-100](../../../../../lib/app.js#L1-L100)
+- [package.json:50-62](../../../../../package.json#L50-L62)
 
 ## 性能与内存优化
 现有代码已经内置多项防御性限制：
@@ -331,10 +331,10 @@ graph LR
 - 对于只需预览的场景，可以考虑提前终止较大文件的深度解析。
 
 章节来源
-- [lib/import/shared.js:10-30](file://lib/import/shared.js#L10-L30)
-- [lib/import/shared.js:80-131](file://lib/import/shared.js#L80-L131)
-- [lib/import/xlsx.js:12-38](file://lib/import/xlsx.js#L12-L38)
-- [package.json:50-62](file://package.json#L50-L62)
+- [lib/import/shared.js:10-30](../../../../../lib/import/shared.js#L10-L30)
+- [lib/import/shared.js:80-131](../../../../../lib/import/shared.js#L80-L131)
+- [lib/import/xlsx.js:12-38](../../../../../lib/import/xlsx.js#L12-L38)
+- [package.json:50-62](../../../../../package.json#L50-L62)
 
 ## 导入配置选项
 当前 `opImportSpreadsheet` 支持的选项较少，重点参数如下：
@@ -357,9 +357,9 @@ graph LR
 - `maxRows`、`maxCols`、`maxCells`：按需调整裁剪阈值。
 
 章节来源
-- [lib/app.js:210-234](file://lib/app.js#L210-L234)
-- [lib/import/xlsx.js:20-61](file://lib/import/xlsx.js#L20-L61)
-- [lib/import/shared.js:10-30](file://lib/import/shared.js#L10-L30)
+- [lib/app.js:210-234](../../../../../lib/app.js#L210-L234)
+- [lib/import/xlsx.js:20-61](../../../../../lib/import/xlsx.js#L20-L61)
+- [lib/import/shared.js:10-30](../../../../../lib/import/shared.js#L10-L30)
 
 ## 错误处理与故障排查
 
@@ -399,13 +399,13 @@ flowchart TD
 ```
 
 图表来源
-- [lib/import/shared.js:30-80](file://lib/import/shared.js#L30-L80)
-- [lib/import/xlsx.js:20-61](file://lib/import/xlsx.js#L20-L61)
+- [lib/import/shared.js:30-80](../../../../../lib/import/shared.js#L30-L80)
+- [lib/import/xlsx.js:20-61](../../../../../lib/import/xlsx.js#L20-L61)
 
 章节来源
-- [lib/import/shared.js:15-80](file://lib/import/shared.js#L15-L80)
-- [lib/import/xlsx.js:20-61](file://lib/import/xlsx.js#L20-L61)
-- [test/import.test.mjs:1-133](file://test/import.test.mjs#L1-L133)
+- [lib/import/shared.js:15-80](../../../../../lib/import/shared.js#L15-L80)
+- [lib/import/xlsx.js:20-61](../../../../../lib/import/xlsx.js#L20-L61)
+- [test/import.test.mjs:1-133](../../../../../test/import.test.mjs#L1-L133)
 
 ## 结论
 当前 Excel 导入模块以简洁、健壮为目标：它优先保证安全性，通过严格的文件大小、行列与单元格数量上限避免内存失控；通过显示文本优先的策略保证导入结果与页面呈现一致；通过扁平 cells 映射简化后续数据处理。其主要局限在于不显式保留合并区域、样式和批注，也没有细粒度的导入选项。对于大多数常规导入场景，这套设计已经足够清晰、稳定；如需 richer 的 Excel 语义保留，建议在解析与工作表构建层扩展数据模型和配置参数。

@@ -2,10 +2,10 @@
 
 <cite>
 **本文引用的文件**
-- [lib/store.js](file://lib/store.js)
-- [lib/errors.js](file://lib/errors.js)
-- [index.js](file://index.js)
-- [package.json](file://package.json)
+- [lib/store.js](../../../../../lib/store.js)
+- [lib/errors.js](../../../../../lib/errors.js)
+- [index.js](../../../../../index.js)
+- [package.json](../../../../../package.json)
 </cite>
 
 ## 目录
@@ -41,12 +41,12 @@ graph TB
 - `lib/sheet.js` 被用于将内存表单数据转换为存储格式，并参与工作簿元数据构造。
 
 **图示来源**
-- [index.js:10-30](file://index.js#L10-L30)
-- [lib/store.js:1-12](file://lib/store.js#L1-L12)
+- [index.js:10-30](../../../../../index.js#L10-L30)
+- [lib/store.js:1-12](../../../../../lib/store.js#L1-L12)
 
 **章节来源**
-- [index.js:1-60](file://index.js#L1-L60)
-- [lib/store.js:1-12](file://lib/store.js#L1-L12)
+- [index.js:1-60](../../../../../index.js#L1-L60)
+- [lib/store.js:1-12](../../../../../lib/store.js#L1-L12)
 
 ## 核心组件
 `SheetStore` 是持久化层的唯一对外类，它维护以下主要状态与方法族：
@@ -66,10 +66,10 @@ graph TB
 | 只读视图 | `sheetById()`、`listSheets()`、`activeSummary()`、`revision()`、`publicState()` | 安全导出数据供接口使用 |
 
 **章节来源**
-- [lib/store.js:34-118](file://lib/store.js#L34-L118)
-- [lib/store.js:149-245](file://lib/store.js#L149-L245)
-- [lib/store.js:265-445](file://lib/store.js#L265-L445)
-- [lib/store.js:447-536](file://lib/store.js#L447-L536)
+- [lib/store.js:34-118](../../../../../lib/store.js#L34-L118)
+- [lib/store.js:149-245](../../../../../lib/store.js#L149-L245)
+- [lib/store.js:265-445](../../../../../lib/store.js#L265-L445)
+- [lib/store.js:447-536](../../../../../lib/store.js#L447-L536)
 
 ## 架构总览
 下图把 `lib/store.js`、`lib/errors.js`、`index.js` 与 Node.js 文件系统之间的关系抽象出来：
@@ -119,8 +119,8 @@ classDiagram
 ```
 
 **图示来源**
-- [lib/store.js:34-536](file://lib/store.js#L34-L536)
-- [lib/errors.js:1-29](file://lib/errors.js#L1-L29)
+- [lib/store.js:34-536](../../../../../lib/store.js#L34-L536)
+- [lib/errors.js:1-29](../../../../../lib/errors.js#L1-L29)
 
 ## 关键组件分析
 
@@ -135,9 +135,9 @@ classDiagram
 `store.json` 是“可丢失但应尽量保留”的状态源；`settings.json` 相对简单且容错更宽松。两者都位于同一个数据目录中。迁移方面，代码没有引入显式 schema 升级器，而是通过运行时校验与默认值填充来保证旧格式可用：例如如果缺少 `sheets` 或 `shares`，则补齐为空数组；如果 `nextId` 非法，则会扫描现有工作簿推算最小值。
 
 **章节来源**
-- [lib/store.js:16-23](file://lib/store.js#L16-L23)
-- [lib/store.js:34-97](file://lib/store.js#L34-L97)
-- [lib/store.js:100-118](file://lib/store.js#L100-L118)
+- [lib/store.js:16-23](../../../../../lib/store.js#L16-L23)
+- [lib/store.js:34-97](../../../../../lib/store.js#L34-L97)
+- [lib/store.js:100-118](../../../../../lib/store.js#L100-L118)
 
 ### 二、ACID 语义与对应实现
 
@@ -163,12 +163,12 @@ flowchart TD
 ```
 
 **图示来源**
-- [lib/store.js:118-148](file://lib/store.js#L118-L148)
-- [lib/errors.js:10-16](file://lib/errors.js#L10-L16)
+- [lib/store.js:118-148](../../../../../lib/store.js#L118-L148)
+- [lib/errors.js:10-16](../../../../../lib/errors.js#L10-L16)
 
 **章节来源**
-- [lib/store.js:25-33](file://lib/store.js#L25-L33)
-- [lib/store.js:118-148](file://lib/store.js#L118-L148)
+- [lib/store.js:25-33](../../../../../lib/store.js#L25-L33)
+- [lib/store.js:118-148](../../../../../lib/store.js#L118-L148)
 
 #### 2. 持久性：`#writeJson` 三步写与 `.bak` 崩溃恢复
 
@@ -207,12 +207,12 @@ sequenceDiagram
 ```
 
 **图示来源**
-- [lib/store.js:100-118](file://lib/store.js#L100-L118)
+- [lib/store.js:100-118](../../../../../lib/store.js#L100-L118)
 
 需要注意：Windows 上 `fs.renameSync` 能否保证跨目录原子替换受限于操作系统和文件系统；当前实现并未检测平台差异。这在单机 DSH 场景中通常可接受，但部署在高不可用要求环境时值得评估。
 
 **章节来源**
-- [lib/store.js:100-118](file://lib/store.js#L100-L118)
+- [lib/store.js:100-118](../../../../../lib/store.js#L100-L118)
 
 #### 3. 隔离性：Promise 队列串行化写操作
 
@@ -234,12 +234,12 @@ stateDiagram-v2
 这里的状态是指 `this.queue` 的当前“最后一个 thenable”的执行状态；虽然 JS 引擎仍可能并发调度微任务，但对这个具体锁来说，关键点是顺序连接，从而避免对 `this.data` 的无串行化写入。
 
 **图示来源**
-- [lib/store.js:34-41](file://lib/store.js#L34-L41)
-- [lib/store.js:118-148](file://lib/store.js#L118-L148)
+- [lib/store.js:34-41](../../../../../lib/store.js#L34-L41)
+- [lib/store.js:118-148](../../../../../lib/store.js#L118-L148)
 
 **章节来源**
-- [lib/store.js:34-41](file://lib/store.js#L34-L41)
-- [lib/store.js:118-148](file://lib/store.js#L118-L148)
+- [lib/store.js:34-41](../../../../../lib/store.js#L34-L41)
+- [lib/store.js:118-148](../../../../../lib/store.js#L118-L148)
 
 #### 4. 一致性验证：`baseRev` 乐观并发控制
 
@@ -270,15 +270,15 @@ flowchart TD
 ```
 
 **图示来源**
-- [lib/store.js:215-304](file://lib/store.js#L215-L304)
-- [lib/errors.js:18-23](file://lib/errors.js#L18-L23)
-- [lib/store.js:500-507](file://lib/store.js#L500-L507)
+- [lib/store.js:215-304](../../../../../lib/store.js#L215-L304)
+- [lib/errors.js:18-23](../../../../../lib/errors.js#L18-L23)
+- [lib/store.js:500-507](../../../../../lib/store.js#L500-L507)
 
 **章节来源**
-- [lib/store.js:215-304](file://lib/store.js#L215-L304)
-- [lib/store.js:329-445](file://lib/store.js#L329-L445)
-- [lib/errors.js:10-23](file://lib/errors.js#L10-L23)
-- [lib/store.js:500-507](file://lib/store.js#L500-L507)
+- [lib/store.js:215-304](../../../../../lib/store.js#L215-L304)
+- [lib/store.js:329-445](../../../../../lib/store.js#L329-L445)
+- [lib/errors.js:10-23](../../../../../lib/errors.js#L10-L23)
+- [lib/store.js:500-507](../../../../../lib/store.js#L500-L507)
 
 #### 5. Store 初始化的健壮性与 `.bak` 回退
 
@@ -309,13 +309,13 @@ flowchart TD
 ```
 
 **图示来源**
-- [lib/store.js:41-97](file://lib/store.js#L41-L97)
+- [lib/store.js:41-97](../../../../../lib/store.js#L41-L97)
 
 需要特别指出：`#readJson(settingsFile, {})` 允许 settings.json 不存在或损坏时返回默认值 `{}`；而 `store.json` 在解析失败时会走 `.bak` 分支，体现出主数据更保守的可用性设计。
 
 **章节来源**
-- [lib/store.js:41-97](file://lib/store.js#L41-L97)
-- [lib/store.js:99-118](file://lib/store.js#L99-L118)
+- [lib/store.js:41-97](../../../../../lib/store.js#L41-L97)
+- [lib/store.js:99-118](../../../../../lib/store.js#L99-L118)
 
 #### 6. `settings.json` 管理与 `publicUrl` URL 规范化
 
@@ -355,13 +355,13 @@ flowchart TD
 ```
 
 **图示来源**
-- [lib/store.js:25-33](file://lib/store.js#L25-L33)
-- [index.js:132-170](file://index.js#L132-L170)
+- [lib/store.js:25-33](../../../../../lib/store.js#L25-L33)
+- [index.js:132-170](../../../../../index.js#L132-L170)
 
 **章节来源**
-- [lib/store.js:150-160](file://lib/store.js#L150-L160)
-- [lib/store.js:25-33](file://lib/store.js#L25-L33)
-- [index.js:132-170](file://index.js#L132-L170)
+- [lib/store.js:150-160](../../../../../lib/store.js#L150-L160)
+- [lib/store.js:25-33](../../../../../lib/store.js#L25-L33)
+- [index.js:132-170](../../../../../index.js#L132-L170)
 
 #### 7. `commitStaged`：批量事务的乐观并发校验
 
@@ -395,10 +395,10 @@ flowchart TD
 ```
 
 **图示来源**
-- [lib/store.js:329-445](file://lib/store.js#L329-L445)
+- [lib/store.js:329-445](../../../../../lib/store.js#L329-L445)
 
 **章节来源**
-- [lib/store.js:329-445](file://lib/store.js#L329-L445)
+- [lib/store.js:329-445](../../../../../lib/store.js#L329-L445)
 
 ## 依赖关系分析
 
@@ -424,12 +424,12 @@ graph LR
 ```
 
 **图示来源**
-- [lib/store.js:1-12](file://lib/store.js#L1-L12)
-- [index.js:10-16](file://index.js#L10-L16)
+- [lib/store.js:1-12](../../../../../lib/store.js#L1-L12)
+- [index.js:10-16](../../../../../index.js#L10-L16)
 
 **章节来源**
-- [lib/store.js:1-12](file://lib/store.js#L1-L12)
-- [index.js:10-30](file://index.js#L10-L30)
+- [lib/store.js:1-12](../../../../../lib/store.js#L1-L12)
+- [index.js:10-30](../../../../../index.js#L10-L30)
 
 ## 性能与一致性特征
 
@@ -472,7 +472,7 @@ graph LR
 - 如果重启后主文件损坏，请信任 `.bak` 文件作为最新一致快照；不要手动覆盖。
 
 **章节来源**
-- [lib/store.js:118-148](file://lib/store.js#L118-L148)
+- [lib/store.js:118-148](../../../../../lib/store.js#L118-L148)
 
 ### B. 版本冲突：REV_CONFLICT
 
@@ -490,10 +490,10 @@ graph LR
 - 对于大批量导入，应通过 `commitStaged` 统一提交，以减少中间状态。
 
 **章节来源**
-- [lib/errors.js:18-23](file://lib/errors.js#L18-L23)
-- [lib/store.js:230-304](file://lib/store.js#L230-L304)
-- [lib/store.js:329-445](file://lib/store.js#L329-L445)
-- [lib/store.js:500-507](file://lib/store.js#L500-L507)
+- [lib/errors.js:18-23](../../../../../lib/errors.js#L18-L23)
+- [lib/store.js:230-304](../../../../../lib/store.js#L230-L304)
+- [lib/store.js:329-445](../../../../../lib/store.js#L329-L445)
+- [lib/store.js:500-507](../../../../../lib/store.js#L500-L507)
 
 ### C. 表格不存在：SHEET_NOT_FOUND
 
@@ -510,8 +510,8 @@ graph LR
 - 如果删除后仍有缓存 id，应丢弃缓存并刷新列表。
 
 **章节来源**
-- [lib/store.js:194-204](file://lib/store.js#L194-L204)
-- [lib/store.js:230-418](file://lib/store.js#L230-L418)
+- [lib/store.js:194-204](../../../../../lib/store.js#L194-L204)
+- [lib/store.js:230-418](../../../../../lib/store.js#L230-L418)
 
 ### D. 无效参数：INVALID_ARGS
 
@@ -526,9 +526,9 @@ graph LR
 - 修正 `publicUrl`：必须是完整的 http 或 https URL，且 pathname 以 `/ai-sheet` 结尾。
 
 **章节来源**
-- [lib/store.js:25-33](file://lib/store.js#L25-L33)
-- [lib/store.js:250-304](file://lib/store.js#L250-L304)
-- [lib/store.js:500-507](file://lib/store.js#L500-L507)
+- [lib/store.js:25-33](../../../../../lib/store.js#L25-L33)
+- [lib/store.js:250-304](../../../../../lib/store.js#L250-L304)
+- [lib/store.js:500-507](../../../../../lib/store.js#L500-L507)
 
 ### E. 数据目录或文件损坏
 
@@ -549,8 +549,8 @@ graph LR
 4. 如果出现“表格数据损坏”，说明某个 sheet 的 data 结构不再兼容当前解析逻辑，应从备份或上游数据恢复该表格。
 
 **章节来源**
-- [lib/store.js:41-97](file://lib/store.js#L41-L97)
-- [lib/store.js:158-177](file://lib/store.js#L158-L177)
+- [lib/store.js:41-97](../../../../../lib/store.js#L41-L97)
+- [lib/store.js:158-177](../../../../../lib/store.js#L158-L177)
 
 ### F. 公开地址 `publicUrl` 一直为空
 
@@ -566,9 +566,9 @@ graph LR
 - 如果传入值超长或被截断，也会被拒绝。
 
 **章节来源**
-- [lib/store.js:25-33](file://lib/store.js#L25-L33)
-- [lib/store.js:150-160](file://lib/store.js#L150-L160)
-- [index.js:132-170](file://index.js#L132-L170)
+- [lib/store.js:25-33](../../../../../lib/store.js#L25-L33)
+- [lib/store.js:150-160](../../../../../lib/store.js#L150-L160)
+- [index.js:132-170](../../../../../index.js#L132-L170)
 
 ## 结论
 

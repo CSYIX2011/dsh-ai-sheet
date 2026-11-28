@@ -2,13 +2,13 @@
 
 <cite>
 **本文引用的文件**  
-- [index.js](file://index.js)
-- [tools.js](file://tools.js)
-- [client.js](file://client.js)
-- [lib/app.js](file://lib/app.js)
-- [lib/store.js](file://lib/store.js)
-- [lib/txn.js](file://lib/txn.js)
-- [lib/errors.js](file://lib/errors.js)
+- [index.js](../../../../../index.js)
+- [tools.js](../../../../../tools.js)
+- [client.js](../../../../../client.js)
+- [lib/app.js](../../../../../lib/app.js)
+- [lib/store.js](../../../../../lib/store.js)
+- [lib/txn.js](../../../../../lib/txn.js)
+- [lib/errors.js](../../../../../lib/errors.js)
 </cite>
 
 ## 目录
@@ -34,21 +34,21 @@
 本项目的数据默认位于 DSH Home 下的 `ai-sheet` 目录，前端应用由 Vite 构建产物静态托管，运行时通过 DSH 的 `webServer` 暴露路由。HTTP API 统一返回 JSON；工具函数的调用包装会统一把异常转换为带 `code` 和 `state` 的错误消息。
 
 **章节来源**
-- [index.js:1-120](file://index.js#L1-L120)
-- [lib/app.js:1-30](file://lib/app.js#L1-L30)
+- [index.js:1-120](../../../../../index.js#L1-L120)
+- [lib/app.js:1-30](../../../../../lib/app.js#L1-L30)
 
 ## 项目结构
 本项目分为 Host 半部（Node 端路由、存储、工具注册）、预设半部（DSH 工具定义），以及浏览器侧控制面板。核心模块职责如下：
 
 | 模块 | 职责 | 关键路径 |
 |---|---|---|
-| HTTP 插件入口 | 注册 `/api/ai-sheet/*` 路由、静态页面、请求体解析、错误统一返回 | [index.js](file://index.js) |
-| 应用共享层 | 数据目录初始化、`resolveSheet`、底层读写操作对象、导入封装 | [lib/app.js](file://lib/app.js) |
-| 存储层 | JSON 文件持久化、串行写队列、乐观并发、事务提交、分享副本 | [lib/store.js](file://lib/store.js) |
-| 事务系统 | 多步原子批处理、跨调用事务、快照副本、版本校验 | [lib/txn.js](file://lib/txn.js) |
-| 错误约定 | 标准错误结构、状态枚举、冲突与未找到构造器 | [lib/errors.js](file://lib/errors.js) |
-| DSH 工具定义 | 声明 19+ 个工具的参数、返回值、渲染文案和执行流程 | [tools.js](file://tools.js) |
-| 面板客户端 | 读取 state/settings/open/sheets/active 并展示列表 | [client.js](file://client.js) |
+| HTTP 插件入口 | 注册 `/api/ai-sheet/*` 路由、静态页面、请求体解析、错误统一返回 | [index.js](../../../../../index.js) |
+| 应用共享层 | 数据目录初始化、`resolveSheet`、底层读写操作对象、导入封装 | [lib/app.js](../../../../../lib/app.js) |
+| 存储层 | JSON 文件持久化、串行写队列、乐观并发、事务提交、分享副本 | [lib/store.js](../../../../../lib/store.js) |
+| 事务系统 | 多步原子批处理、跨调用事务、快照副本、版本校验 | [lib/txn.js](../../../../../lib/txn.js) |
+| 错误约定 | 标准错误结构、状态枚举、冲突与未找到构造器 | [lib/errors.js](../../../../../lib/errors.js) |
+| DSH 工具定义 | 声明 19+ 个工具的参数、返回值、渲染文案和执行流程 | [tools.js](../../../../../tools.js) |
+| 面板客户端 | 读取 state/settings/open/sheets/active 并展示列表 | [client.js](../../../../../client.js) |
 
 ```mermaid
 graph TB
@@ -66,14 +66,14 @@ graph TB
 ```
 
 **图表来源**
-- [index.js:201-413](file://index.js#L201-L413)
-- [lib/app.js:1-120](file://lib/app.js#L1-L120)
-- [lib/store.js:1-120](file://lib/store.js#L1-L120)
-- [lib/txn.js:1-120](file://lib/txn.js#L1-L120)
+- [index.js:201-413](../../../../../index.js#L201-L413)
+- [lib/app.js:1-120](../../../../../lib/app.js#L1-L120)
+- [lib/store.js:1-120](../../../../../lib/store.js#L1-L120)
+- [lib/txn.js:1-120](../../../../../lib/txn.js#L1-L120)
 
 **章节来源**
-- [index.js:1-200](file://index.js#L1-L200)
-- [tools.js:1-80](file://tools.js#L1-L80)
+- [index.js:1-200](../../../../../index.js#L1-L200)
+- [tools.js:1-80](../../../../../tools.js#L1-L80)
 
 ## 架构总览
 整体架构采用“Host 路由 + 预设工具 + 本地存储”的组合模式：
@@ -106,9 +106,9 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [index.js:201-413](file://index.js#L201-L413)
-- [lib/app.js:80-200](file://lib/app.js#L80-L200)
-- [lib/store.js:350-536](file://lib/store.js#L350-L536)
+- [index.js:201-413](../../../../../index.js#L201-L413)
+- [lib/app.js:80-200](../../../../../lib/app.js#L80-L200)
+- [lib/store.js:350-536](../../../../../lib/store.js#L350-L536)
 
 ## HTTP REST API 参考
 以下端点均以 `/api/ai-sheet` 为公共前缀。除非特别说明，所有 JSON 响应均带有 `content-type: application/json; charset=utf-8`，且服务端会把异常转为 `{ error, code?, currentRev? }` 的 JSON。
@@ -150,9 +150,9 @@ sequenceDiagram
 - 客户端会在失败时抛出错误并显示加载失败提示。
 
 **章节来源**
-- [index.js:120-180](file://index.js#L120-L180)
-- [index.js:201-224](file://index.js#L201-L224)
-- [lib/store.js:520-536](file://lib/store.js#L520-L536)
+- [index.js:120-180](../../../../../index.js#L120-L180)
+- [index.js:201-224](../../../../../index.js#L201-L224)
+- [lib/store.js:520-536](../../../../../lib/store.js#L520-L536)
 
 ---
 
@@ -187,9 +187,9 @@ sequenceDiagram
 - 过长或不合法 URL 会在设置阶段被忽略或报错，最终返回的状态仍可用。
 
 **章节来源**
-- [index.js:226-234](file://index.js#L226-L234)
-- [lib/store.js:100-140](file://lib/store.js#L100-L140)
-- [lib/store.js:232-245](file://lib/store.js#L232-L245)
+- [index.js:226-234](../../../../../index.js#L226-L234)
+- [lib/store.js:100-140](../../../../../lib/store.js#L100-L140)
+- [lib/store.js:232-245](../../../../../lib/store.js#L232-L245)
 
 ---
 
@@ -232,14 +232,14 @@ flowchart TD
 ```
 
 **图表来源**
-- [index.js:236-270](file://index.js#L236-L270)
+- [index.js:236-270](../../../../../index.js#L236-L270)
 
 **示例：**
 - 打开主应用页面。
 - 打开并跳转到 id 为 3 的表格。
 
 **章节来源**
-- [index.js:236-270](file://index.js#L236-L270)
+- [index.js:236-270](../../../../../index.js#L236-L270)
 
 ---
 
@@ -267,8 +267,8 @@ flowchart TD
 | `is_active` | boolean | 是否为活动表格 |
 
 **章节来源**
-- [index.js:272-280](file://index.js#L272-L280)
-- [lib/store.js:270-300](file://lib/store.js#L270-L300)
+- [index.js:272-280](../../../../../index.js#L272-L280)
+- [lib/store.js:270-300](../../../../../lib/store.js#L270-L300)
 
 ---
 
@@ -290,8 +290,8 @@ flowchart TD
 | `name` | string | 是 | trim 后最多保留 64 字符；空名转为“未命名表格” |
 
 **章节来源**
-- [index.js:282-290](file://index.js#L282-L290)
-- [lib/store.js:305-335](file://lib/store.js#L305-L335)
+- [index.js:282-290](../../../../../index.js#L282-L290)
+- [lib/store.js:305-335](../../../../../lib/store.js#L305-L335)
 
 ---
 
@@ -306,7 +306,7 @@ flowchart TD
 | 404 | 表格不存在 |
 
 **章节来源**
-- [index.js:292-300](file://index.js#L292-L300)
+- [index.js:292-300](../../../../../index.js#L292-L300)
 
 ---
 
@@ -339,9 +339,9 @@ flowchart TD
 - 建议先取得最新版本，再携带对应 `baseRev` 提交。
 
 **章节来源**
-- [index.js:302-320](file://index.js#L302-L320)
-- [lib/store.js:337-390](file://lib/store.js#L337-L390)
-- [lib/errors.js:20-29](file://lib/errors.js#L20-L29)
+- [index.js:302-320](../../../../../index.js#L302-L320)
+- [lib/store.js:337-390](../../../../../lib/store.js#L337-L390)
+- [lib/errors.js:20-29](../../../../../lib/errors.js#L20-L29)
 
 ---
 
@@ -359,8 +359,8 @@ flowchart TD
 - 如果当前活动表格被删除，活动记录会被清空。
 
 **章节来源**
-- [index.js:322-330](file://index.js#L322-L330)
-- [lib/store.js:405-425](file://lib/store.js#L405-L425)
+- [index.js:322-330](../../../../../index.js#L322-L330)
+- [lib/store.js:405-425](../../../../../lib/store.js#L405-L425)
 
 ---
 
@@ -375,7 +375,7 @@ flowchart TD
 | 404 | 表格不存在 |
 
 **章节来源**
-- [index.js:332-340](file://index.js#L332-L340)
+- [index.js:332-340](../../../../../index.js#L332-L340)
 
 ---
 
@@ -397,8 +397,8 @@ flowchart TD
 | `url` | string | 分享 URL 后缀，形如 `/ai-sheet/share/{token}` |
 
 **章节来源**
-- [index.js:342-350](file://index.js#L342-L350)
-- [lib/store.js:460-480](file://lib/store.js#L460-L480)
+- [index.js:342-350](../../../../../index.js#L342-L350)
+- [lib/store.js:460-480](../../../../../lib/store.js#L460-L480)
 
 ---
 
@@ -412,8 +412,8 @@ flowchart TD
 | 成功响应 | 200 + `{ ok: true }` |
 
 **章节来源**
-- [index.js:352-360](file://index.js#L352-L360)
-- [lib/store.js:482-490](file://lib/store.js#L482-L490)
+- [index.js:352-360](../../../../../index.js#L352-L360)
+- [lib/store.js:482-490](../../../../../lib/store.js#L482-L490)
 
 ---
 
@@ -442,8 +442,8 @@ flowchart TD
 - 不适合存放敏感数据，除非使用者自行控制来源文件和数据内容。
 
 **章节来源**
-- [index.js:362-380](file://index.js#L362-L380)
-- [lib/store.js:492-505](file://lib/store.js#L492-L505)
+- [index.js:362-380](../../../../../index.js#L362-L380)
+- [lib/store.js:492-505](../../../../../lib/store.js#L492-L505)
 
 ---
 
@@ -462,8 +462,8 @@ flowchart TD
 - 重名时会添加 `(2)`、`(3)` 等同名去重序列。
 
 **章节来源**
-- [index.js:382-390](file://index.js#L382-L390)
-- [lib/store.js:492-520](file://lib/store.js#L492-L520)
+- [index.js:382-390](../../../../../index.js#L382-L390)
+- [lib/store.js:492-520](../../../../../lib/store.js#L492-L520)
 
 ---
 
@@ -492,8 +492,8 @@ flowchart TD
 - 工作表名称为空时，会根据表格快照尝试计算当前活动工作表。
 
 **章节来源**
-- [index.js:392-404](file://index.js#L392-L404)
-- [lib/store.js:435-458](file://lib/store.js#L435-L458)
+- [index.js:392-404](../../../../../index.js#L392-L404)
+- [lib/store.js:435-458](../../../../../lib/store.js#L435-L458)
 
 ## DSH 工具函数参考
 DSH 工具定义集中在工具模块中。这些工具不仅向模型暴露结构化输出 schema，还会使用 `render` 函数生成人类可读文本，并通过 `toolGuard` 统一封装异常，将错误消息带上 `state` 与 `code`，便于下游判断数据是否变更。
@@ -527,8 +527,8 @@ DSH 工具定义集中在工具模块中。这些工具不仅向模型暴露结�
 - 修改类工具普遍支持 `expect_rev`：若当前版本不匹配，整次调用拒绝并保持原状态。
 
 **章节来源**
-- [tools.js:1-200](file://tools.js#L1-L200)
-- [lib/app.js:140-234](file://lib/app.js#L140-L234)
+- [tools.js:1-200](../../../../../tools.js#L1-L200)
+- [lib/app.js:140-234](../../../../../lib/app.js#L140-L234)
 
 ---
 
@@ -576,8 +576,8 @@ list_sheets(args) → value
 - 正常读取不会抛出业务异常；底层不一致问题会通过 `toolGuard` 包装为带 `code` 的消息。
 
 **章节来源**
-- [tools.js:201-320](file://tools.js#L201-L320)
-- [lib/app.js:160-175](file://lib/app.js#L160-L175)
+- [tools.js:201-320](../../../../../tools.js#L201-L320)
+- [lib/app.js:160-175](../../../../../lib/app.js#L160-L175)
 
 ---
 
@@ -608,8 +608,8 @@ list_worksheets(args) → meta + worksheets
 - 在工作表切换后确认名称是否与预期一致。
 
 **章节来源**
-- [tools.js:320-390](file://tools.js#L320-L390)
-- [lib/app.js:175-190](file://lib/app.js#L175-L190)
+- [tools.js:320-390](../../../../../tools.js#L320-L390)
+- [lib/app.js:175-190](../../../../../lib/app.js#L175-L190)
 
 ---
 
@@ -653,8 +653,8 @@ get_sheet_data(args) → meta + cells
 - 超大数据集建议分块读取或导入后再按业务区域查询。
 
 **章节来源**
-- [tools.js:390-470](file://tools.js#L390-L470)
-- [lib/app.js:190-210](file://lib/app.js#L190-L210)
+- [tools.js:390-470](../../../../../tools.js#L390-L470)
+- [lib/app.js:190-210](../../../../../lib/app.js#L190-L210)
 
 ---
 
@@ -699,8 +699,8 @@ set_cells(args) → meta + written + cleared
 - 任何错误都会保持本次调用的写入不变；调用方需根据 `code` 与 `currentRev` 重新读取。
 
 **章节来源**
-- [tools.js:470-520](file://tools.js#L470-L520)
-- [lib/app.js:210-225](file://lib/app.js#L210-L225)
+- [tools.js:470-520](../../../../../tools.js#L470-L520)
+- [lib/app.js:210-225](../../../../../lib/app.js#L210-L225)
 
 ---
 
@@ -734,8 +734,8 @@ clear_range(args) → meta + cleared + range
 - 清理模板占位区域。
 
 **章节来源**
-- [tools.js:520-560](file://tools.js#L520-L560)
-- [lib/app.js:215-220](file://lib/app.js#L215-L220)
+- [tools.js:520-560](../../../../../tools.js#L520-L560)
+- [lib/app.js:215-220](../../../../../lib/app.js#L215-L220)
 
 ---
 
@@ -762,8 +762,8 @@ create_sheet(args) → meta
 - 导入前创建一个临时表格。
 
 **章节来源**
-- [tools.js:560-605](file://tools.js#L560-L605)
-- [lib/app.js:230-240](file://lib/app.js#L230-L240)
+- [tools.js:560-605](../../../../../tools.js#L560-L605)
+- [lib/app.js:230-240](../../../../../lib/app.js#L230-L240)
 
 ---
 
@@ -795,8 +795,8 @@ delete_sheet(args) → deleted object
 - 如果被删除表格是当前活动表格，活动表会被清空。
 
 **章节来源**
-- [tools.js:605-655](file://tools.js#L605-L655)
-- [lib/app.js:240-250](file://lib/app.js#L240-L250)
+- [tools.js:605-655](../../../../../tools.js#L605-L655)
+- [lib/app.js:240-250](../../../../../lib/app.js#L240-L250)
 
 ---
 
@@ -824,8 +824,8 @@ create_worksheet(args) → meta + worksheet + worksheet_id
 | `worksheet_id` | string | 内部工作表标识 |
 
 **章节来源**
-- [tools.js:655-710](file://tools.js#L655-L710)
-- [lib/app.js:220-230](file://lib/app.js#L220-L230)
+- [tools.js:655-710](../../../../../tools.js#L655-L710)
+- [lib/app.js:220-230](../../../../../lib/app.js#L220-L230)
 
 ---
 
@@ -846,8 +846,8 @@ delete_worksheet(args) → meta + worksheet
 | `txn` | string | 否 | 无 | |
 
 **章节来源**
-- [tools.js:710-760](file://tools.js#L710-L760)
-- [lib/app.js:225-230](file://lib/app.js#L225-L230)
+- [tools.js:710-760](../../../../../tools.js#L710-L760)
+- [lib/app.js:225-230](../../../../../lib/app.js#L225-L230)
 
 ---
 
@@ -878,8 +878,8 @@ insert_rows(args) → meta + count + start
 | `start` | integer | 插入起始行号 |
 
 **章节来源**
-- [tools.js:760-810](file://tools.js#L760-L810)
-- [lib/app.js:230-245](file://lib/app.js#L230-L245)
+- [tools.js:760-810](../../../../../tools.js#L760-L810)
+- [lib/app.js:230-245](../../../../../lib/app.js#L230-L245)
 
 ---
 
@@ -910,8 +910,8 @@ delete_rows(args) → meta + count + start
 | `start` | integer | 删除起始行号 |
 
 **章节来源**
-- [tools.js:810-860](file://tools.js#L810-L860)
-- [lib/app.js:240-245](file://lib/app.js#L240-L245)
+- [tools.js:810-860](../../../../../tools.js#L810-L860)
+- [lib/app.js:240-245](../../../../../lib/app.js#L240-L245)
 
 ---
 
@@ -942,8 +942,8 @@ insert_columns(args) → meta + count + start
 | `start` | integer | 以数字形式表示的起始列索引 |
 
 **章节来源**
-- [tools.js:860-920](file://tools.js#L860-L920)
-- [lib/app.js:245-255](file://lib/app.js#L245-L255)
+- [tools.js:860-920](../../../../../tools.js#L860-L920)
+- [lib/app.js:245-255](../../../../../lib/app.js#L245-L255)
 
 ---
 
@@ -974,8 +974,8 @@ delete_columns(args) → meta + count + start
 | `start` | integer | 起始列编号 |
 
 **章节来源**
-- [tools.js:920-980](file://tools.js#L920-L980)
-- [lib/app.js:255-260](file://lib/app.js#L255-L260)
+- [tools.js:920-980](../../../../../tools.js#L920-L980)
+- [lib/app.js:255-260](../../../../../lib/app.js#L255-L260)
 
 ---
 
@@ -1029,8 +1029,8 @@ apply_sheet_changes(args) → applied + outcomes + sheets
 - 空间复杂度与事务快照和结果描述有关，通常小于输入数据的完整副本。
 
 **章节来源**
-- [tools.js:980-1085](file://tools.js#L980-L1085)
-- [lib/txn.js:520-576](file://lib/txn.js#L520-L576)
+- [tools.js:980-1085](../../../../../tools.js#L980-L1085)
+- [lib/txn.js:520-576](../../../../../lib/txn.js#L520-L576)
 
 ---
 
@@ -1061,8 +1061,8 @@ import_spreadsheet_file(args) → meta + source_path + worksheets
 | `truncated` | boolean | 是否有部分数据被截断 |
 
 **章节来源**
-- [tools.js:1080-1140](file://tools.js#L1080-L1140)
-- [lib/app.js:250-270](file://lib/app.js#L250-L270)
+- [tools.js:1080-1140](../../../../../tools.js#L1080-L1140)
+- [lib/app.js:250-270](../../../../../lib/app.js#L250-L270)
 
 ---
 
@@ -1092,7 +1092,7 @@ import_document_tables(args) → meta + detected_tables + tables
 | `truncated` | boolean | 所选表格是否有截断 |
 
 **章节来源**
-- [tools.js:1135-1200](file://tools.js#L1135-L1200)
+- [tools.js:1135-1200](../../../../../tools.js#L1135-L1200)
 
 ---
 
@@ -1128,7 +1128,7 @@ begin_sheet_transaction(args) → txn_id + expires_at + replaced_previous + opti
 - 预分配表格 ID 池，避免连续创建导致重复。
 
 **章节来源**
-- [lib/txn.js:290-350](file://lib/txn.js#L290-L350)
+- [lib/txn.js:290-350](../../../../../lib/txn.js#L290-L350)
 
 ---
 
@@ -1152,7 +1152,7 @@ commit_sheet_transaction(agentKey, txnId) → txn_id + committed + sheets
 - 发生外部并发或提交失败时，事务会被标记作废，并抛出带代码的错误；调用方应先 rollback。
 
 **章节来源**
-- [lib/txn.js:470-520](file://lib/txn.js#L470-L520)
+- [lib/txn.js:470-520](../../../../../lib/txn.js#L470-L520)
 
 ---
 
@@ -1176,7 +1176,7 @@ rollback_sheet_transaction(agentKey, txnId) → txn_id + rolled_back
 - 不存在的事务会抛出不存在错误。
 
 **章节来源**
-- [lib/txn.js:520-545](file://lib/txn.js#L520-L545)
+- [lib/txn.js:520-545](../../../../../lib/txn.js#L520-L545)
 
 ## 事务与批量操作
 事务系统提供两种原子语义：
@@ -1202,8 +1202,8 @@ stateDiagram-v2
 ```
 
 **图表来源**
-- [lib/txn.js:300-380](file://lib/txn.js#L300-L380)
-- [lib/txn.js:430-576](file://lib/txn.js#L430-L576)
+- [lib/txn.js:300-380](../../../../../lib/txn.js#L300-L380)
+- [lib/txn.js:430-576](../../../../../lib/txn.js#L430-L576)
 
 ### 推荐用法
 
@@ -1239,8 +1239,8 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [lib/txn.js:350-520](file://lib/txn.js#L350-L520)
-- [tools.js:200-350](file://tools.js#L200-L350)
+- [lib/txn.js:350-520](../../../../../lib/txn.js#L350-L520)
+- [tools.js:200-350](../../../../../tools.js#L200-L350)
 
 ## 错误码与状态表
 服务端 HTTP 层会将异常转化为 JSON 错误，工具层进一步把异常标准化成带 `code` 和 `state` 的消息。
@@ -1286,11 +1286,11 @@ sequenceDiagram
 | `sheetId` | 受影响表格 ID | 定位冲突范围 |
 
 **章节来源**
-- [index.js:390-413](file://index.js#L390-L413)
-- [lib/errors.js:1-29](file://lib/errors.js#L1-L29)
-- [lib/store.js:337-405](file://lib/store.js#L337-L405)
-- [lib/txn.js:350-576](file://lib/txn.js#L350-L576)
-- [tools.js:200-300](file://tools.js#L200-L300)
+- [index.js:390-413](../../../../../index.js#L390-L413)
+- [lib/errors.js:1-29](../../../../../lib/errors.js#L1-L29)
+- [lib/store.js:337-405](../../../../../lib/store.js#L337-L405)
+- [lib/txn.js:350-576](../../../../../lib/txn.js#L350-L576)
+- [tools.js:200-300](../../../../../tools.js#L200-L300)
 
 ## 性能与一致性特征
 - **原子性**：所有写操作要么完全生效，要么保持不变；批量和事务都满足这一原则。
@@ -1305,9 +1305,9 @@ sequenceDiagram
 - 避免在同一表格上频繁并行更新；合理设置 `baseRev` 或 `expect_rev`。
 
 **章节来源**
-- [lib/store.js:1-120](file://lib/store.js#L1-L120)
-- [lib/store.js:405-536](file://lib/store.js#L405-L536)
-- [lib/txn.js:1-120](file://lib/txn.js#L1-L120)
+- [lib/store.js:1-120](../../../../../lib/store.js#L1-L120)
+- [lib/store.js:405-536](../../../../../lib/store.js#L405-L536)
+- [lib/txn.js:1-120](../../../../../lib/txn.js#L1-L120)
 
 ## 常见问题排查指南
 
@@ -1344,11 +1344,11 @@ sequenceDiagram
 - 需要按照部署说明执行构建脚本后再访问。
 
 **章节来源**
-- [index.js:236-270](file://index.js#L236-L270)
-- [index.js:342-413](file://index.js#L342-L413)
-- [client.js:1-120](file://client.js#L1-L120)
-- [lib/store.js:337-536](file://lib/store.js#L337-L536)
-- [lib/txn.js:300-576](file://lib/txn.js#L300-L576)
+- [index.js:236-270](../../../../../index.js#L236-L270)
+- [index.js:342-413](../../../../../index.js#L342-L413)
+- [client.js:1-120](../../../../../client.js#L1-L120)
+- [lib/store.js:337-536](../../../../../lib/store.js#L337-L536)
+- [lib/txn.js:300-576](../../../../../lib/txn.js#L300-L576)
 
 ## 结论
 AI 表格子系统通过统一的 HTTP API 和 DSH 工具函数，为 AI 表格读取、写入、事务、导入和分享提供了完整支撑。其设计重点在于：

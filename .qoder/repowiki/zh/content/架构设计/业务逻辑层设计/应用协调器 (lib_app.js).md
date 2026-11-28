@@ -2,17 +2,17 @@
 
 <cite>
 **本文引用的文件**   
-- [lib/app.js](file://lib/app.js)
-- [lib/store.js](file://lib/store.js)
-- [lib/sheet.js](file://lib/sheet.js)
-- [lib/txn.js](file://lib/txn.js)
-- [lib/cells.js](file://lib/cells.js)
-- [lib/errors.js](file://lib/errors.js)
-- [tools.js](file://tools.js)
-- [index.js](file://index.js)
-- [package.json](file://package.json)
-- [test/tools.test.mjs](file://test/tools.test.mjs)
-- [test/txn.test.mjs](file://test/txn.test.mjs)
+- [lib/app.js](../../../../../../lib/app.js)
+- [lib/store.js](../../../../../../lib/store.js)
+- [lib/sheet.js](../../../../../../lib/sheet.js)
+- [lib/txn.js](../../../../../../lib/txn.js)
+- [lib/cells.js](../../../../../../lib/cells.js)
+- [lib/errors.js](../../../../../../lib/errors.js)
+- [tools.js](../../../../../../tools.js)
+- [index.js](../../../../../../index.js)
+- [package.json](../../../../../../package.json)
+- [test/tools.test.mjs](../../../../../../test/tools.test.mjs)
+- [test/txn.test.mjs](../../../../../../test/txn.test.mjs)
 </cite>
 
 ## 目录
@@ -55,20 +55,20 @@ graph TB
 ```
 
 **图表来源**
-- [index.js:1-120](file://index.js#L1-L120)
-- [tools.js:1-60](file://tools.js#L1-L60)
-- [lib/app.js:1-30](file://lib/app.js#L1-L30)
-- [lib/store.js:1-60](file://lib/store.js#L1-L60)
-- [lib/sheet.js:1-40](file://lib/sheet.js#L1-L40)
-- [lib/cells.js:1-30](file://lib/cells.js#L1-L30)
-- [lib/errors.js:1-29](file://lib/errors.js#L1-L29)
-- [lib/txn.js:1-30](file://lib/txn.js#L1-L30)
+- [index.js:1-120](../../../../../../index.js#L1-L120)
+- [tools.js:1-60](../../../../../../tools.js#L1-L60)
+- [lib/app.js:1-30](../../../../../../lib/app.js#L1-L30)
+- [lib/store.js:1-60](../../../../../../lib/store.js#L1-L60)
+- [lib/sheet.js:1-40](../../../../../../lib/sheet.js#L1-L40)
+- [lib/cells.js:1-30](../../../../../../lib/cells.js#L1-L30)
+- [lib/errors.js:1-29](../../../../../../lib/errors.js#L1-L29)
+- [lib/txn.js:1-30](../../../../../../lib/txn.js#L1-L30)
 
 **小节来源**
-- [index.js:1-100](file://index.js#L1-L100)
-- [tools.js:1-80](file://tools.js#L1-L80)
-- [lib/app.js:1-40](file://lib/app.js#L1-L40)
-- [package.json:1-20](file://package.json#L1-L20)
+- [index.js:1-100](../../../../../../index.js#L1-L100)
+- [tools.js:1-80](../../../../../../tools.js#L1-L80)
+- [lib/app.js:1-40](../../../../../../lib/app.js#L1-L40)
+- [package.json:1-20](../../../../../../package.json#L1-L20)
 
 ## 核心组件
 ### 1. Store 单例生命周期
@@ -87,8 +87,8 @@ graph TB
 - **数据目录不可变引用**：通过比较 `store.dataDir === dir` 判断是否复用，从而保证 `options.dataDir` 变化时不会误用旧实例。
 
 **小节来源**
-- [lib/app.js:1-35](file://lib/app.js#L1-L35)
-- [lib/store.js:60-120](file://lib/store.js#L60-L120)
+- [lib/app.js:1-35](../../../../../../lib/app.js#L1-L35)
+- [lib/store.js:60-120](../../../../../../lib/store.js#L60-L120)
 
 ### 2. 表格解析策略：三级回退
 `resolveSheet(sheetId)` 是所有读写类工具的共同入口：
@@ -119,11 +119,11 @@ flowchart TD
 | 历史回退 | “最近更新的表格” | 已明确移除，防止失败或省略参数时静默写入别的表 |
 
 **图表来源**
-- [lib/app.js:36-65](file://lib/app.js#L36-L65)
+- [lib/app.js:36-65](../../../../../../lib/app.js#L36-L65)
 
 **小节来源**
-- [lib/app.js:36-65](file://lib/app.js#L36-L65)
-- [lib/store.js:220-250](file://lib/store.js#L220-L250)
+- [lib/app.js:36-65](../../../../../../lib/app.js#L36-L65)
+- [lib/store.js:220-250](../../../../../../lib/store.js#L220-L250)
 
 ### 3. `effectiveWorksheet`：活动工作表的优先级
 `effectiveWorksheet(sheet, worksheet)` 解决同一个 Sheet 内部的工作表选择问题：
@@ -137,7 +137,7 @@ flowchart TD
 这意味着：浏览器报告的“当前打开工作表”优先于磁盘上记录的活动工作表。对于读操作，这能减少界面与实际状态不一致时的误读。
 
 **小节来源**
-- [lib/app.js:67-83](file://lib/app.js#L67-L83)
+- [lib/app.js:67-83](../../../../../../lib/app.js#L67-L83)
 
 ### 4. 元数据包装器 `sheetMeta`
 所有成功写操作都会返回统一的元数据对象：
@@ -152,7 +152,7 @@ flowchart TD
 这种模式让上层工具和 UI 不必关心数据存储结构，只消费统一视图。
 
 **小节来源**
-- [lib/app.js:60-65](file://lib/app.js#L60-L65)
+- [lib/app.js:60-65](../../../../../../lib/app.js#L60-L65)
 
 ## 架构总览
 `lib/app.js` 是 Host 路由、AI 工具与底层持久化之间的关键中间层。下图展示一次典型的写操作从外部到持久化的完整链路：
@@ -181,10 +181,10 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [tools.js:180-360](file://tools.js#L180-L360)
-- [lib/app.js:90-160](file://lib/app.js#L90-L160)
-- [lib/sheet.js:320-390](file://lib/sheet.js#L320-L390)
-- [lib/store.js:300-360](file://lib/store.js#L300-L360)
+- [tools.js:180-360](../../../../../../tools.js#L180-L360)
+- [lib/app.js:90-160](../../../../../../lib/app.js#L90-L160)
+- [lib/sheet.js:320-390](../../../../../../lib/sheet.js#L320-L390)
+- [lib/store.js:300-360](../../../../../../lib/store.js#L300-L360)
 
 ## 详细组件分析
 
@@ -214,12 +214,12 @@ flowchart TD
 ```
 
 **图表来源**
-- [lib/app.js:85-100](file://lib/app.js#L85-L100)
-- [lib/store.js:320-360](file://lib/store.js#L320-L360)
+- [lib/app.js:85-100](../../../../../../lib/app.js#L85-L100)
+- [lib/store.js:320-360](../../../../../../lib/store.js#L320-L360)
 
 **小节来源**
-- [lib/app.js:85-100](file://lib/app.js#L85-L100)
-- [lib/store.js:320-360](file://lib/store.js#L320-L360)
+- [lib/app.js:85-100](../../../../../../lib/app.js#L85-L100)
+- [lib/store.js:320-360](../../../../../../lib/store.js#L320-L360)
 
 ### B. 读取类 `op_*`
 读取类操作只负责：
@@ -240,7 +240,7 @@ flowchart TD
 `opReadCells` 特别值得注意：它使用 `effectiveWorksheet`，因此当浏览器报告活动工作表时，即使持久化的 `active` 字段不同，也能尽量读取当前界面所在工作表。
 
 **小节来源**
-- [lib/app.js:105-120](file://lib/app.js#L105-L120)
+- [lib/app.js:105-120](../../../../../../lib/app.js#L105-L120)
 
 ### C. 写入类 `op_*`
 写入类函数遵循高度统一的封装模式：
@@ -322,13 +322,13 @@ classDiagram
 ```
 
 **图表来源**
-- [lib/app.js:90-200](file://lib/app.js#L90-L200)
-- [lib/sheet.js:200-580](file://lib/sheet.js#L200-L580)
-- [lib/store.js:250-400](file://lib/store.js#L250-L400)
+- [lib/app.js:90-200](../../../../../../lib/app.js#L90-L200)
+- [lib/sheet.js:200-580](../../../../../../lib/sheet.js#L200-L580)
+- [lib/store.js:250-400](../../../../../../lib/store.js#L250-L400)
 
 **小节来源**
-- [lib/app.js:90-200](file://lib/app.js#L90-L200)
-- [lib/sheet.js:200-580](file://lib/sheet.js#L200-L580)
+- [lib/app.js:90-200](../../../../../../lib/app.js#L90-L200)
+- [lib/sheet.js:200-580](../../../../../../lib/sheet.js#L200-L580)
 
 ### D. 导入能力
 `lib/app.js` 提供两个异步导入函数：
@@ -341,7 +341,7 @@ classDiagram
 这些导入操作不走普通的 `commit`，而是直接调用 `getStore().createUniqueSheet`。这是因为它们创建的是整张新表格，而不是修改已有表格的数据。
 
 **小节来源**
-- [lib/app.js:145-234](file://lib/app.js#L145-L234)
+- [lib/app.js:145-234](../../../../../../lib/app.js#L145-L234)
 
 ### E. 事务与批量的复用路径
 虽然 `lib/app.js` 本身不提供 `begin_sheet_transaction` 或 `apply_sheet_changes`，但它提供关键的复用路径：
@@ -363,13 +363,13 @@ flowchart TD
 ```
 
 **图表来源**
-- [lib/app.js:85-100](file://lib/app.js#L85-L100)
-- [lib/store.js:380-440](file://lib/store.js#L380-L440)
-- [lib/txn.js:380-576](file://lib/txn.js#L380-L576)
+- [lib/app.js:85-100](../../../../../../lib/app.js#L85-L100)
+- [lib/store.js:380-440](../../../../../../lib/store.js#L380-L440)
+- [lib/txn.js:380-576](../../../../../../lib/txn.js#L380-L576)
 
 **小节来源**
-- [lib/app.js:85-100](file://lib/app.js#L85-L100)
-- [lib/txn.js:300-576](file://lib/txn.js#L300-L576)
+- [lib/app.js:85-100](../../../../../../lib/app.js#L85-L100)
+- [lib/txn.js:300-576](../../../../../../lib/txn.js#L300-L576)
 
 ## 依赖关系分析
 `lib/app.js` 的依赖非常清晰，属于协调层而非算法层：
@@ -404,13 +404,13 @@ graph LR
 ```
 
 **图表来源**
-- [lib/app.js:1-40](file://lib/app.js#L1-L40)
-- [lib/app.js:150-234](file://lib/app.js#L150-L234)
-- [lib/sheet.js:1-40](file://lib/sheet.js#L1-L40)
+- [lib/app.js:1-40](../../../../../../lib/app.js#L1-L40)
+- [lib/app.js:150-234](../../../../../../lib/app.js#L150-L234)
+- [lib/sheet.js:1-40](../../../../../../lib/sheet.js#L1-L40)
 
 **小节来源**
-- [lib/app.js:1-40](file://lib/app.js#L1-L40)
-- [lib/app.js:150-234](file://lib/app.js#L150-L234)
+- [lib/app.js:1-40](../../../../../../lib/app.js#L1-L40)
+- [lib/app.js:150-234](../../../../../../lib/app.js#L150-L234)
 
 ## 性能与并发特性
 ### 1. 串行写入队列
@@ -429,10 +429,10 @@ Store 的 `mutate` 通过 `this.queue = Promise.resolve()` 串行化所有写操
 Store 写入流程为：临时文件 → `fsync` → 备份旧文件 → `rename`；恢复阶段可从 `.bak` 回退主文件，降低写盘中途崩溃造成的数据损坏风险。
 
 **小节来源**
-- [lib/store.js:80-110](file://lib/store.js#L80-L110)
-- [lib/store.js:120-200](file://lib/store.js#L120-L200)
-- [lib/store.js:320-360](file://lib/store.js#L320-L360)
-- [lib/txn.js:20-40](file://lib/txn.js#L20-L40)
+- [lib/store.js:80-110](../../../../../../lib/store.js#L80-L110)
+- [lib/store.js:120-200](../../../../../../lib/store.js#L120-L200)
+- [lib/store.js:320-360](../../../../../../lib/store.js#L320-L360)
+- [lib/txn.js:20-40](../../../../../../lib/txn.js#L20-L40)
 
 ## 排错指南
 ### 常见错误类型与原因
@@ -454,10 +454,10 @@ Store 写入流程为：临时文件 → `fsync` → 备份旧文件 → `rename
 4. 如果是写入失败且涉及多步依赖，改用 `apply_sheet_changes` 或 `begin_sheet_transaction` + `commit_sheet_transaction`。
 
 **小节来源**
-- [lib/errors.js:1-29](file://lib/errors.js#L1-L29)
-- [lib/app.js:36-65](file://lib/app.js#L36-L65)
-- [test/tools.test.mjs:120-214](file://test/tools.test.mjs#L120-L214)
-- [test/txn.test.mjs:1-200](file://test/txn.test.mjs#L1-L200)
+- [lib/errors.js:1-29](../../../../../../lib/errors.js#L1-L29)
+- [lib/app.js:36-65](../../../../../../lib/app.js#L36-L65)
+- [test/tools.test.mjs:120-214](../../../../../../test/tools.test.mjs#L120-L214)
+- [test/txn.test.mjs:1-200](../../../../../../test/txn.test.mjs#L1-L200)
 
 ## 结论
 `lib/app.js` 的定位非常明确：它不实现复杂的表格算子，而是把“参数校验、表格与工作表解析、纯函数调度、元数据封装、写入事务化”整合成一个稳定、一致、易测试的应用编排层。它的价值在于：
@@ -486,9 +486,9 @@ Store 写入流程为：临时文件 → `fsync` → 备份旧文件 → `rename
 5. 成功后保留新的 `rev`。
 
 参考路径：
-- [lib/app.js:95-110](file://lib/app.js#L95-L110)
-- [lib/store.js:320-360](file://lib/store.js#L320-L360)
-- [tools.js:220-280](file://tools.js#L220-L280)
+- [lib/app.js:95-110](../../../../../../lib/app.js#L95-L110)
+- [lib/store.js:320-360](../../../../../../lib/store.js#L320-L360)
+- [tools.js:220-280](../../../../../../tools.js#L220-L280)
 
 ### B. 并发控制的简单做法
 如果业务需要控制并发写，可以在调用侧使用互斥锁，而不是让多个工具并行覆盖同一表：
@@ -501,7 +501,7 @@ Store 写入流程为：临时文件 → `fsync` → 备份旧文件 → `rename
 注意：`lib/app.js` 并不内置全局并发控制器；并发应由调用者管理，因为 Store 只在本地持久化层面保证串行写。
 
 参考路径：
-- [lib/store.js:120-170](file://lib/store.js#L120-L170)
+- [lib/store.js:120-170](../../../../../../lib/store.js#L120-L170)
 
 ### C. 批量更新工作表结构并写入标题
 典型模式是使用 `apply_sheet_changes`：
@@ -514,8 +514,8 @@ Store 写入流程为：临时文件 → `fsync` → 备份旧文件 → `rename
 3. 成功提交后，新版本增加一次。
 
 参考路径：
-- [lib/txn.js:300-576](file://lib/txn.js#L300-L576)
-- [test/txn.test.mjs:90-170](file://test/txn.test.mjs#L90-L170)
+- [lib/txn.js:300-576](../../../../../../lib/txn.js#L300-L576)
+- [test/txn.test.mjs:90-170](../../../../../../test/txn.test.mjs#L90-L170)
 
 ### D. 跨对话的事务工作流
 适合需要多次 AI 交互的场景：
@@ -527,8 +527,8 @@ Store 写入流程为：临时文件 → `fsync` → 备份旧文件 → `rename
 5. 任一中间步骤失败后，使用 `rollback_transaction` 并重新开始。
 
 参考路径：
-- [lib/txn.js:400-576](file://lib/txn.js#L400-L576)
-- [test/txn.test.mjs:170-260](file://test/txn.test.mjs#L170-L260)
+- [lib/txn.js:400-576](../../../../../../lib/txn.js#L400-L576)
+- [test/txn.test.mjs:170-260](../../../../../../test/txn.test.mjs#L170-L260)
 
 ### E. 活动工作表优先写入
 若希望写入“用户正在查看的工作表”而非磁盘记录的 `active`：
@@ -539,8 +539,8 @@ Store 写入流程为：临时文件 → `fsync` → 备份旧文件 → `rename
 4. 成功返回的 `worksheet` 字段用于确认本次写入目标。
 
 参考路径：
-- [lib/app.js:67-83](file://lib/app.js#L67-L83)
-- [test/tools.test.mjs:160-190](file://test/tools.test.mjs#L160-L190)
+- [lib/app.js:67-83](../../../../../../lib/app.js#L67-L83)
+- [test/tools.test.mjs:160-190](../../../../../../test/tools.test.mjs#L160-L190)
 
 ### F. 导入并选择特定表格
 适合从文档中提取多个表格，只选其中一部分：
@@ -550,8 +550,8 @@ Store 写入流程为：临时文件 → `fsync` → 备份旧文件 → `rename
 3. 根据返回结果继续写入、重命名或复制到现有表格。
 
 参考路径：
-- [lib/app.js:201-234](file://lib/app.js#L201-L234)
-- [test/tools.test.mjs:170-214](file://test/tools.test.mjs#L170-L214)
+- [lib/app.js:201-234](../../../../../../lib/app.js#L201-L234)
+- [test/tools.test.mjs:170-214](../../../../../../test/tools.test.mjs#L170-L214)
 
 ### G. 异常安全的业务封装
 推荐封装一个通用业务函数：
@@ -565,6 +565,6 @@ Store 写入流程为：临时文件 → `fsync` → 备份旧文件 → `rename
 7. 保证无论成功还是失败都不会留下半写状态。
 
 参考路径：
-- [lib/errors.js:1-29](file://lib/errors.js#L1-L29)
-- [tools.js:160-200](file://tools.js#L160-L200)
-- [lib/store.js:140-200](file://lib/store.js#L140-L200)
+- [lib/errors.js:1-29](../../../../../../lib/errors.js#L1-L29)
+- [tools.js:160-200](../../../../../../tools.js#L160-L200)
+- [lib/store.js:140-200](../../../../../../lib/store.js#L140-L200)

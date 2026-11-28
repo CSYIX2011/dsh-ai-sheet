@@ -2,14 +2,14 @@
 
 <cite>
 **本文引用的文件**   
-- [tools.js](file://tools.js)
-- [lib/txn.js](file://lib/txn.js)
-- [lib/sheet.js](file://lib/sheet.js)
-- [lib/errors.js](file://lib/errors.js)
-- [lib/cells.js](file://lib/cells.js)
-- [lib/store.js](file://lib/store.js)
-- [lib/app.js](file://lib/app.js)
-- [test/tools.test.mjs](file://test/tools.test.mjs)
+- [tools.js](../../../../../tools.js)
+- [lib/txn.js](../../../../../lib/txn.js)
+- [lib/sheet.js](../../../../../lib/sheet.js)
+- [lib/errors.js](../../../../../lib/errors.js)
+- [lib/cells.js](../../../../../lib/cells.js)
+- [lib/store.js](../../../../../lib/store.js)
+- [lib/app.js](../../../../../lib/app.js)
+- [test/tools.test.mjs](../../../../../test/tools.test.mjs)
 </cite>
 
 ## 目录
@@ -42,8 +42,8 @@ DSH 提供一组面向大语言模型 Agent 的 **AI 表格工具**。它们通�
 | 导入工具 | `import_spreadsheet_file`、`import_document_tables` | 把 Excel、Word 或 PDF 中的表格导入为新的 AI 表格 |
 
 **章节来源**
-- [tools.js:1-6](file://tools.js#L1-L6)
-- [tools.js:811-820](file://tools.js#L811-L820)
+- [tools.js:1-6](../../../../../tools.js#L1-L6)
+- [tools.js:811-820](../../../../../tools.js#L811-L820)
 
 ## 项目结构与职责划分
 
@@ -59,11 +59,11 @@ graph TB
 ```
 
 **图表来源**
-- [tools.js:1-20](file://tools.js#L1-L20)
-- [lib/txn.js:1-30](file://lib/txn.js#L1-L30)
-- [lib/sheet.js:1-30](file://lib/sheet.js#L1-L30)
-- [lib/cells.js:1-10](file://lib/cells.js#L1-L10)
-- [lib/store.js:1-20](file://lib/store.js#L1-L20)
+- [tools.js:1-20](../../../../../tools.js#L1-L20)
+- [lib/txn.js:1-30](../../../../../lib/txn.js#L1-L30)
+- [lib/sheet.js:1-30](../../../../../lib/sheet.js#L1-L30)
+- [lib/cells.js:1-10](../../../../../lib/cells.js#L1-L10)
+- [lib/store.js:1-20](../../../../../lib/store.js#L1-L20)
 
 关键分工如下：
 
@@ -77,10 +77,10 @@ graph TB
 - `test/tools.test.mjs`：断言必须注册 19 个工具、每个 output schema 合法，并对典型流程做集成校验。
 
 **章节来源**
-- [tools.js:847-880](file://tools.js#L847-L880)
-- [lib/txn.js:1-25](file://lib/txn.js#L1-L25)
-- [lib/sheet.js:1-20](file://lib/sheet.js#L1-L20)
-- [test/tools.test.mjs:62-93](file://test/tools.test.mjs#L62-L93)
+- [tools.js:847-880](../../../../../tools.js#L847-L880)
+- [lib/txn.js:1-25](../../../../../lib/txn.js#L1-L25)
+- [lib/sheet.js:1-20](../../../../../lib/sheet.js#L1-L20)
+- [test/tools.test.mjs:62-93](../../../../../test/tools.test.mjs#L62-L93)
 
 ## 通用数据结构与验证规则
 
@@ -100,7 +100,7 @@ graph TB
 当传入 `txn` 后，返回值会额外带有 `txn` 字段并把 `pending` 标记为 `true`。没有 `txn` 时，普通写工具直接持久化，响应中不含 `txn`，且 `pending` 不出现。
 
 **章节来源**
-- [tools.js:37-55](file://tools.js#L37-L55)
+- [tools.js:37-55](../../../../../tools.js#L37-L55)
 
 ### 公共参数族
 
@@ -136,8 +136,8 @@ graph TB
 | `start_col` | string | 见工具 | 单列或起始列字母，如 `B`，上限 XFD |
 
 **章节来源**
-- [tools.js:62-76](file://tools.js#L62-L76)
-- [lib/cells.js:11-59](file://lib/cells.js#L11-L59)
+- [tools.js:62-76](../../../../../tools.js#L62-L76)
+- [lib/cells.js:11-59](../../../../../lib/cells.js#L11-L59)
 
 ## 全部 19 个工具参考
 
@@ -205,12 +205,12 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [tools.js:212-249](file://tools.js#L212-L249)
-- [lib/txn.js:370-387](file://lib/txn.js#L370-L387)
+- [tools.js:212-249](../../../../../tools.js#L212-L249)
+- [lib/txn.js:370-387](../../../../../lib/txn.js#L370-L387)
 
 **章节来源**
-- [tools.js:212-249](file://tools.js#L212-L249)
-- [lib/txn.js:360-390](file://lib/txn.js#L360-L390)
+- [tools.js:212-249](../../../../../tools.js#L212-L249)
+- [lib/txn.js:360-390](../../../../../lib/txn.js#L360-L390)
 
 #### `list_worksheets`
 
@@ -252,8 +252,8 @@ sequenceDiagram
 - 在事务内返回事务副本上的工作表。
 
 **章节来源**
-- [tools.js:255-283](file://tools.js#L255-L283)
-- [lib/sheet.js:220-236](file://lib/sheet.js#L220-L236)
+- [tools.js:255-283](../../../../../tools.js#L255-L283)
+- [lib/sheet.js:220-236](../../../../../lib/sheet.js#L220-L236)
 
 ### 读写工具
 
@@ -316,11 +316,11 @@ flowchart TD
 ```
 
 **图表来源**
-- [lib/sheet.js:247-286](file://lib/sheet.js#L247-L286)
+- [lib/sheet.js:247-286](../../../../../lib/sheet.js#L247-L286)
 
 **章节来源**
-- [tools.js:289-329](file://tools.js#L289-L329)
-- [lib/sheet.js:247-286](file://lib/sheet.js#L247-L286)
+- [tools.js:289-329](../../../../../tools.js#L289-L329)
+- [lib/sheet.js:247-286](../../../../../lib/sheet.js#L247-L286)
 
 #### `set_cells`
 
@@ -357,8 +357,8 @@ flowchart TD
 - 超出已用区域的尺寸会被 `fitSize` 自动调整，但不超过上限。
 
 **章节来源**
-- [tools.js:331-354](file://tools.js#L331-L354)
-- [lib/sheet.js:288-339](file://lib/sheet.js#L288-L339)
+- [tools.js:331-354](../../../../../tools.js#L331-L354)
+- [lib/sheet.js:288-339](../../../../../lib/sheet.js#L288-L339)
 
 #### `clear_range`
 
@@ -387,8 +387,8 @@ flowchart TD
 - 如果 region 内不存在任何内容，cleared 可以为 0，但仍视为成功调用。
 
 **章节来源**
-- [tools.js:356-374](file://tools.js#L356-L374)
-- [lib/sheet.js:341-383](file://lib/sheet.js#L341-L383)
+- [tools.js:356-374](../../../../../tools.js#L356-L374)
+- [lib/sheet.js:341-383](../../../../../lib/sheet.js#L341-L383)
 
 ### 结构工具
 
@@ -412,9 +412,9 @@ flowchart TD
 - 返回新表格的 rev 为 1。
 
 **章节来源**
-- [tools.js:376-390](file://tools.js#L376-L390)
-- [lib/txn.js:243-270](file://lib/txn.js#L243-L270)
-- [lib/sheet.js:193-208](file://lib/sheet.js#L193-L208)
+- [tools.js:376-390](../../../../../tools.js#L376-L390)
+- [lib/txn.js:243-270](../../../../../lib/txn.js#L243-L270)
+- [lib/sheet.js:193-208](../../../../../lib/sheet.js#L193-L208)
 
 #### `delete_sheet`
 
@@ -436,8 +436,8 @@ flowchart TD
 | `pending` | boolean | 否 | 事务内为 true |
 
 **章节来源**
-- [tools.js:392-417](file://tools.js#L392-L417)
-- [lib/txn.js:272-294](file://lib/txn.js#L272-L294)
+- [tools.js:392-417](../../../../../tools.js#L392-L417)
+- [lib/txn.js:272-294](../../../../../lib/txn.js#L272-L294)
 
 #### `create_worksheet`
 
@@ -465,8 +465,8 @@ flowchart TD
 - 新工作表默认大小为 500 行 × 50 列。
 
 **章节来源**
-- [tools.js:419-436](file://tools.js#L419-L436)
-- [lib/sheet.js:481-510](file://lib/sheet.js#L481-L510)
+- [tools.js:419-436](../../../../../tools.js#L419-L436)
+- [lib/sheet.js:481-510](../../../../../lib/sheet.js#L481-L510)
 
 #### `delete_worksheet`
 
@@ -487,8 +487,8 @@ flowchart TD
 | 元字段 | — | — | sheet_id、sheet_name、updated_at、rev、txn、pending |
 
 **章节来源**
-- [tools.js:438-456](file://tools.js#L438-L456)
-- [lib/sheet.js:512-543](file://lib/sheet.js#L512-L543)
+- [tools.js:438-456](../../../../../tools.js#L438-L456)
+- [lib/sheet.js:512-543](../../../../../lib/sheet.js#L512-L543)
 
 ### 行列工具
 
@@ -560,9 +560,9 @@ flowchart TD
 | `expect_rev` | integer | 否 | 乐观并发检查 |
 
 **章节来源**
-- [tools.js:458-538](file://tools.js#L458-L538)
-- [lib/sheet.js:406-479](file://lib/sheet.js#L406-L479)
-- [lib/sheet.js:545-557](file://lib/sheet.js#L545-L557)
+- [tools.js:458-538](../../../../../tools.js#L458-L538)
+- [lib/sheet.js:406-479](../../../../../lib/sheet.js#L406-L479)
+- [lib/sheet.js:545-557](../../../../../lib/sheet.js#L545-L557)
 
 ## 事务机制深度说明
 
@@ -595,7 +595,7 @@ stateDiagram-v2
 ```
 
 **图表来源**
-- [lib/txn.js:313-446](file://lib/txn.js#L313-L446)
+- [lib/txn.js:313-446](../../../../../lib/txn.js#L313-L446)
 
 ### 事务参数与 `pending`
 
@@ -634,10 +634,10 @@ stateDiagram-v2
 如果中间某一环节失败，事务进入 `aborted` 状态；后续继续带该 txn 的调用会返回 `TXN_ABORTED`，必须先回滚后再重新读取。
 
 **章节来源**
-- [lib/txn.js:1-29](file://lib/txn.js#L1-L29)
-- [lib/txn.js:313-446](file://lib/txn.js#L313-L446)
-- [lib/txn.js:517-576](file://lib/txn.js#L517-L576)
-- [tools.js:32-76](file://tools.js#L32-L76)
+- [lib/txn.js:1-29](../../../../../lib/txn.js#L1-L29)
+- [lib/txn.js:313-446](../../../../../lib/txn.js#L313-L446)
+- [lib/txn.js:517-576](../../../../../lib/txn.js#L517-L576)
+- [tools.js:32-76](../../../../../tools.js#L32-L76)
 
 ## 批量操作 with `apply_sheet_changes`
 
@@ -702,12 +702,12 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [lib/txn.js:517-576](file://lib/txn.js#L517-L576)
-- [tools.js:542-614](file://tools.js#L542-L614)
+- [lib/txn.js:517-576](../../../../../lib/txn.js#L517-L576)
+- [tools.js:542-614](../../../../../tools.js#L542-L614)
 
 **章节来源**
-- [tools.js:542-614](file://tools.js#L542-L614)
-- [lib/txn.js:517-576](file://lib/txn.js#L517-L576)
+- [tools.js:542-614](../../../../../tools.js#L542-L614)
+- [lib/txn.js:517-576](../../../../../lib/txn.js#L517-L576)
 
 ## 导入工具参考
 
@@ -788,8 +788,8 @@ sequenceDiagram
 | `truncated` | boolean | 否 | 是否截断 |
 
 **章节来源**
-- [tools.js:721-804](file://tools.js#L721-L804)
-- [lib/txn.js:296-351](file://lib/txn.js#L296-L351)
+- [tools.js:721-804](../../../../../tools.js#L721-L804)
+- [lib/txn.js:296-351](../../../../../lib/txn.js#L296-L351)
 
 ## 错误码对照表
 
@@ -838,15 +838,15 @@ flowchart TD
 ```
 
 **图表来源**
-- [tools.js:105-124](file://tools.js#L105-L124)
-- [lib/errors.js:6-29](file://lib/errors.js#L6-L29)
+- [tools.js:105-124](../../../../../tools.js#L105-L124)
+- [lib/errors.js:6-29](../../../../../lib/errors.js#L6-L29)
 
 **章节来源**
-- [lib/errors.js:1-29](file://lib/errors.js#L1-L29)
-- [lib/store.js:139-157](file://lib/store.js#L139-L157)
-- [lib/txn.js:389-434](file://lib/txn.js#L389-L434)
-- [lib/txn.js:535-576](file://lib/txn.js#L535-L576)
-- [tools.js:105-124](file://tools.js#L105-L124)
+- [lib/errors.js:1-29](../../../../../lib/errors.js#L1-L29)
+- [lib/store.js:139-157](../../../../../lib/store.js#L139-L157)
+- [lib/txn.js:389-434](../../../../../lib/txn.js#L389-L434)
+- [lib/txn.js:535-576](../../../../../lib/txn.js#L535-L576)
+- [tools.js:105-124](../../../../../tools.js#L105-L124)
 
 ## Agent 调用示例与最佳实践
 
@@ -1035,9 +1035,9 @@ flowchart TD
    这是用户体验的一部分，而不仅是机器返回结构。
 
 **章节来源**
-- [test/tools.test.mjs:95-199](file://test/tools.test.mjs#L95-L199)
-- [tools.js:811-845](file://tools.js#L811-L845)
-- [lib/txn.js:517-576](file://lib/txn.js#L517-L576)
+- [test/tools.test.mjs:95-199](../../../../../test/tools.test.mjs#L95-L199)
+- [tools.js:811-845](../../../../../tools.js#L811-L845)
+- [lib/txn.js:517-576](../../../../../lib/txn.js#L517-L576)
 
 ## 性能与边界限制
 
@@ -1054,8 +1054,8 @@ flowchart TD
 | 单元格地址解析 | A1–XFD1048576；A0、A1048577、XFE1 等均无效 |
 
 **章节来源**
-- [lib/cells.js:4-59](file://lib/cells.js#L4-L59)
-- [lib/sheet.js:16-26](file://lib/sheet.js#L16-L26)
+- [lib/cells.js:4-59](../../../../../lib/cells.js#L4-L59)
+- [lib/sheet.js:16-26](../../../../../lib/sheet.js#L16-L26)
 
 ### 读取性能
 
@@ -1078,8 +1078,8 @@ flowchart TD
 - 事务提交失败时回退到快照前的状态。
 
 **章节来源**
-- [lib/store.js:69-157](file://lib/store.js#L69-L157)
-- [lib/sheet.js:341-479](file://lib/sheet.js#L341-L479)
+- [lib/store.js:69-157](../../../../../lib/store.js#L69-L157)
+- [lib/sheet.js:341-479](../../../../../lib/sheet.js#L341-L479)
 
 ## 结论
 

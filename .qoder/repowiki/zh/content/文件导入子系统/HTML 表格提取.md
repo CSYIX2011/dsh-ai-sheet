@@ -2,12 +2,12 @@
 
 <cite>
 **本文引用的文件**
-- [html-table.js](file://lib/import/html-table.js)
-- [cells.js](file://lib/cells.js)
-- [document.js](file://lib/import/document.js)
-- [shared.js](file://lib/import/shared.js)
-- [import.test.mjs](file://test/import.test.mjs)
-- [package.json](file://package.json)
+- [html-table.js](../../../../../lib/import/html-table.js)
+- [cells.js](../../../../../lib/cells.js)
+- [document.js](../../../../../lib/import/document.js)
+- [shared.js](../../../../../lib/import/shared.js)
+- [import.test.mjs](../../../../../test/import.test.mjs)
+- [package.json](../../../../../package.json)
 </cite>
 
 ## 目录
@@ -54,16 +54,16 @@ graph TB
 ```
 
 **图表来源**
-- [document.js:1-53](file://lib/import/document.js#L1-L53)
-- [html-table.js:1-48](file://lib/import/html-table.js#L1-L48)
-- [cells.js:1-59](file://lib/cells.js#L1-L59)
-- [shared.js:1-131](file://lib/import/shared.js#L1-L131)
+- [document.js:1-53](../../../../../lib/import/document.js#L1-L53)
+- [html-table.js:1-48](../../../../../lib/import/html-table.js#L1-L48)
+- [cells.js:1-59](../../../../../lib/cells.js#L1-L59)
+- [shared.js:1-131](../../../../../lib/import/shared.js#L1-L131)
 
 **章节来源**
-- [document.js:1-53](file://lib/import/document.js#L1-L53)
-- [html-table.js:1-48](file://lib/import/html-table.js#L1-L48)
-- [cells.js:1-59](file://lib/cells.js#L1-L59)
-- [shared.js:1-131](file://lib/import/shared.js#L1-L131)
+- [document.js:1-53](../../../../../lib/import/document.js#L1-L53)
+- [html-table.js:1-48](../../../../../lib/import/html-table.js#L1-L48)
+- [cells.js:1-59](../../../../../lib/cells.js#L1-L59)
+- [shared.js:1-131](../../../../../lib/import/shared.js#L1-L131)
 
 ## 核心组件
 | 组件 | 职责 | 关键输入 | 关键输出 |
@@ -76,9 +76,9 @@ graph TB
 | `readDocumentTables(filePath)` | 文档到表格的高层接口，组合格式识别、解析、清洗 | 文件路径 | 标准化表格数组与元信息 |
 
 **章节来源**
-- [html-table.js:1-48](file://lib/import/html-table.js#L1-L48)
-- [document.js:1-53](file://lib/import/document.js#L1-L53)
-- [shared.js:1-131](file://lib/import/shared.js#L1-L131)
+- [html-table.js:1-48](../../../../../lib/import/html-table.js#L1-L48)
+- [document.js:1-53](../../../../../lib/import/document.js#L1-L53)
+- [shared.js:1-131](../../../../../lib/import/shared.js#L1-L131)
 
 ## 架构总览
 端到端调用链如下：
@@ -115,12 +115,12 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [document.js:10-53](file://lib/import/document.js#L10-L53)
-- [html-table.js:41-48](file://lib/import/html-table.js#L41-L48)
+- [document.js:10-53](../../../../../lib/import/document.js#L10-L53)
+- [html-table.js:41-48](../../../../../lib/import/html-table.js#L41-L48)
 
 **章节来源**
-- [document.js:10-53](file://lib/import/document.js#L10-L53)
-- [html-table.js:41-48](file://lib/import/html-table.js#L41-L48)
+- [document.js:10-53](../../../../../lib/import/document.js#L10-L53)
+- [html-table.js:41-48](../../../../../lib/import/html-table.js#L41-L48)
 
 ## 详细组件分析
 
@@ -134,8 +134,8 @@ sequenceDiagram
 这里没有暴露通用的“根据 CSS class 名称自动检测容器”的能力。当前行为是全局扫描整段 HTML 内的所有 `<table>`，而不是先寻找指定容器再在其内查询。若后续要添加容器检测，需要在解析前增加一层可选的前处理器，例如根据正则类名或自定义属性限定查询范围。
 
 **章节来源**
-- [html-table.js:1-11](file://lib/import/html-table.js#L1-L11)
-- [html-table.js:41-48](file://lib/import/html-table.js#L41-L48)
+- [html-table.js:1-11](../../../../../lib/import/html-table.js#L1-L11)
+- [html-table.js:41-48](../../../../../lib/import/html-table.js#L41-L48)
 
 ### 嵌套表格识别与分离处理
 表格提取的核心难点之一是“一个表格可能包含另一个表格”。实现采用父祖先向上扫描策略：
@@ -152,7 +152,7 @@ flowchart TD
 ```
 
 **图表来源**
-- [html-table.js:6-10](file://lib/import/html-table.js#L6-L10)
+- [html-table.js:6-10](../../../../../lib/import/html-table.js#L6-L10)
 
 关键点：
 
@@ -162,8 +162,8 @@ flowchart TD
 - 这种方式保证嵌套关系下，内外表格各自生成独立的扁平单元格集合。
 
 **章节来源**
-- [html-table.js:1-10](file://lib/import/html-table.js#L1-L10)
-- [html-table.js:12-21](file://lib/import/html-table.js#L12-L21)
+- [html-table.js:1-10](../../../../../lib/import/html-table.js#L1-L10)
+- [html-table.js:12-21](../../../../../lib/import/html-table.js#L12-L21)
 
 ### `<tr>/<th>/<td>` 结构解析与合并单元格坐标转换
 单表解析流程如下：
@@ -188,8 +188,8 @@ flowchart TD
 ```
 
 **图表来源**
-- [html-table.js:12-39](file://lib/import/html-table.js#L12-L39)
-- [cells.js:11-16](file://lib/cells.js#L11-L16)
+- [html-table.js:12-39](../../../../../lib/import/html-table.js#L12-L39)
+- [cells.js:11-16](../../../../../lib/cells.js#L11-L16)
 
 算法细节与复杂度：
 
@@ -202,8 +202,8 @@ flowchart TD
 地址转换使用 `addr(r, c)`，将 0 基行列转为 Excel 风格的 `A1` 表示。列标签计算使用基数为 26 的无零进制转换，与前端单元格工具保持一致。
 
 **章节来源**
-- [html-table.js:12-39](file://lib/import/html-table.js#L12-L39)
-- [cells.js:1-59](file://lib/cells.js#L1-L59)
+- [html-table.js:12-39](../../../../../lib/import/html-table.js#L12-L39)
+- [cells.js:1-59](../../../../../lib/cells.js#L1-L59)
 
 ### 表格容器的自动检测逻辑
 仓库现状：
@@ -225,7 +225,7 @@ flowchart TD
 以上都属于增强设计，不应误认为是当前 `htmlToTables` 的既有行为。
 
 **章节来源**
-- [html-table.js:41-48](file://lib/import/html-table.js#L41-L48)
+- [html-table.js:41-48](../../../../../lib/import/html-table.js#L41-L48)
 
 ### 非标准 HTML 表格的重建策略
 HTML 表格经常存在不规范结构，例如：
@@ -246,8 +246,8 @@ HTML 表格经常存在不规范结构，例如：
 这一设计与 Word 导入高度契合：Mammoth 会把 DOCX 转换为 HTML，再由该模块变成紧凑的单元格网格。
 
 **章节来源**
-- [html-table.js:12-39](file://lib/import/html-table.js#L12-L39)
-- [document.js:20-36](file://lib/import/document.js#L20-L36)
+- [html-table.js:12-39](../../../../../lib/import/html-table.js#L12-L39)
+- [document.js:20-36](../../../../../lib/import/document.js#L20-L36)
 
 ### 数据清洗与裁剪
 HTML 表格进入存储之前，要经过 `clampTable` 的安全清洗：
@@ -278,8 +278,8 @@ HTML 表格进入存储之前，要经过 `clampTable` 的安全清洗：
 | `IMPORT_MAX_CELLS` | 300,000 | 最大单元格数量 |
 
 **章节来源**
-- [shared.js:1-131](file://lib/import/shared.js#L1-L131)
-- [document.js:30-53](file://lib/import/document.js#L30-L53)
+- [shared.js:1-131](../../../../../lib/import/shared.js#L1-L131)
+- [document.js:30-53](../../../../../lib/import/document.js#L30-L53)
 
 ## 依赖分析
 模块之间的直接依赖如下：
@@ -300,9 +300,9 @@ graph LR
 ```
 
 **图表来源**
-- [document.js:1-53](file://lib/import/document.js#L1-L53)
-- [html-table.js:1-48](file://lib/import/html-table.js#L1-L48)
-- [package.json:1-200](file://package.json#L1-L200)
+- [document.js:1-53](../../../../../lib/import/document.js#L1-L53)
+- [html-table.js:1-48](../../../../../lib/import/html-table.js#L1-L48)
+- [package.json:1-200](../../../../../package.json#L1-L200)
 
 依赖说明：
 
@@ -312,10 +312,10 @@ graph LR
 - 单元测试覆盖 XLSX、DOCX、PDF 的端到端流程和基础错误分支，从而间接验证 HTML 表格提取的正确性。
 
 **章节来源**
-- [document.js:1-53](file://lib/import/document.js#L1-L53)
-- [html-table.js:1-48](file://lib/import/html-table.js#L1-L48)
-- [package.json:1-200](file://package.json#L1-L200)
-- [import.test.mjs:1-133](file://test/import.test.mjs#L1-L133)
+- [document.js:1-53](../../../../../lib/import/document.js#L1-L53)
+- [html-table.js:1-48](../../../../../lib/import/html-table.js#L1-L48)
+- [package.json:1-200](../../../../../package.json#L1-L200)
+- [import.test.mjs:1-133](../../../../../test/import.test.mjs#L1-L133)
 
 ## 性能与资源控制
 ### 解析阶段
@@ -334,8 +334,8 @@ graph LR
 - 对非常长的 HTML 输入，可在 `htmlToTables` 入口增加可选的长度或深度限制参数。
 
 **章节来源**
-- [html-table.js:41-48](file://lib/import/html-table.js#L41-L48)
-- [shared.js:1-131](file://lib/import/shared.js#L1-L131)
+- [html-table.js:41-48](../../../../../lib/import/html-table.js#L41-L48)
+- [shared.js:1-131](../../../../../lib/import/shared.js#L1-L131)
 
 ## 故障诊断
 | 现象 | 可能原因 | 处理方式 |
@@ -358,9 +358,9 @@ graph LR
 - 通过 `opImportSpreadsheet` 和 `opImportDocumentTables` 写入 store 并返回工作表 ID。
 
 **章节来源**
-- [import.test.mjs:1-133](file://test/import.test.mjs#L1-L133)
-- [document.js:14-53](file://lib/import/document.js#L14-L53)
-- [shared.js:14-131](file://lib/import/shared.js#L14-L131)
+- [import.test.mjs:1-133](../../../../../test/import.test.mjs#L1-L133)
+- [document.js:14-53](../../../../../lib/import/document.js#L14-L53)
+- [shared.js:14-131](../../../../../lib/import/shared.js#L14-L131)
 
 ## 结论
 HTML 表格提取模块是一个精简而稳健的中间层：它不追求完全忠实还原复杂 HTML 表格的视觉样式，而是以“单元格网格 + A1 地址映射”的形式输出结构化数据，以便上层电子表格模型消费。其重点优势在于：
@@ -425,6 +425,6 @@ HTML 表格提取模块是一个精简而稳健的中间层：它不追求完全
 这些改进应单独审计 XSS 边界，因为“解析正确”并不等于“输出安全”。
 
 **章节来源**
-- [html-table.js:1-48](file://lib/import/html-table.js#L1-L48)
-- [cells.js:1-59](file://lib/cells.js#L1-L59)
-- [shared.js:1-131](file://lib/import/shared.js#L1-L131)
+- [html-table.js:1-48](../../../../../lib/import/html-table.js#L1-L48)
+- [cells.js:1-59](../../../../../lib/cells.js#L1-L59)
+- [shared.js:1-131](../../../../../lib/import/shared.js#L1-L131)

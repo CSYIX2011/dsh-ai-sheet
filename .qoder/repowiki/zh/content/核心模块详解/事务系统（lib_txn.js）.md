@@ -2,10 +2,10 @@
 
 <cite>
 **本文引用的文件**   
-- [lib/txn.js](file://lib/txn.js)
-- [tools.js](file://tools.js)
-- [lib/app.js](file://lib/app.js)
-- [test/txn.test.mjs](file://test/txn.test.mjs)
+- [lib/txn.js](../../../../../lib/txn.js)
+- [tools.js](../../../../../tools.js)
+- [lib/app.js](../../../../../lib/app.js)
+- [test/txn.test.mjs](../../../../../test/txn.test.mjs)
 </cite>
 
 ## 目录
@@ -50,9 +50,9 @@ graph TB
 ```
 
 **图表来源**
-- [tools.js:1-60](file://tools.js#L1-L60)
-- [lib/txn.js:1-35](file://lib/txn.js#L1-L35)
-- [lib/app.js:1-40](file://lib/app.js#L1-L40)
+- [tools.js:1-60](../../../../../tools.js#L1-L60)
+- [lib/txn.js:1-35](../../../../../lib/txn.js#L1-L35)
+- [lib/app.js:1-40](../../../../../lib/app.js#L1-L40)
 
 核心关系是：
 
@@ -62,9 +62,9 @@ graph TB
 - `lib/sheet.js` 仅作为纯数据处理库被事务操作处理器调用，不持有事务状态。
 
 **Section sources**
-- [lib/txn.js:1-35](file://lib/txn.js#L1-L35)
-- [tools.js:1-60](file://tools.js#L1-L60)
-- [lib/app.js:1-40](file://lib/app.js#L1-L40)
+- [lib/txn.js:1-35](../../../../../lib/txn.js#L1-L35)
+- [tools.js:1-60](../../../../../tools.js#L1-L60)
+- [lib/app.js:1-40](../../../../../lib/app.js#L1-L40)
 
 ## 核心设计：双模式事务
 
@@ -92,8 +92,8 @@ graph TB
 长事务会记录 `pending: true` 标志，表示改动仍在内存暂存区，没有进入持久存储。只有提交成功后该标志才消失。
 
 **Section sources**
-- [lib/txn.js:201-576](file://lib/txn.js#L201-L576)
-- [tools.js:560-800](file://tools.js#L560-L800)
+- [lib/txn.js:201-576](../../../../../lib/txn.js#L201-L576)
+- [tools.js:560-800](../../../../../tools.js#L560-L800)
 
 ## 全局状态与资源生命周期
 
@@ -116,10 +116,10 @@ flowchart TD
 ```
 
 **图表来源**
-- [lib/txn.js:30-40](file://lib/txn.js#L30-L40)
-- [lib/txn.js:264-290](file://lib/txn.js#L264-L290)
-- [lib/txn.js:297-326](file://lib/txn.js#L297-L326)
-- [lib/txn.js:351-358](file://lib/txn.js#L351-L358)
+- [lib/txn.js:30-40](../../../../../lib/txn.js#L30-L40)
+- [lib/txn.js:264-290](../../../../../lib/txn.js#L264-L290)
+- [lib/txn.js:297-326](../../../../../lib/txn.js#L297-L326)
+- [lib/txn.js:351-358](../../../../../lib/txn.js#L351-L358)
 
 ### TTL 与 sweep
 
@@ -138,10 +138,10 @@ flowchart TD
 | `disposeTransactions` | 测试或应用卸载时 | 清空所有开放事务 |
 
 **Section sources**
-- [lib/txn.js:24-39](file://lib/txn.js#L24-L39)
-- [lib/txn.js:297-326](file://lib/txn.js#L297-L326)
-- [lib/txn.js:351-358](file://lib/txn.js#L351-L358)
-- [lib/txn.js:403-405](file://lib/txn.js#L403-L405)
+- [lib/txn.js:24-39](../../../../../lib/txn.js#L24-L39)
+- [lib/txn.js:297-326](../../../../../lib/txn.js#L297-L326)
+- [lib/txn.js:351-358](../../../../../lib/txn.js#L351-L358)
+- [lib/txn.js:403-405](../../../../../lib/txn.js#L403-L405)
 
 ## 快照隔离与数据副本
 
@@ -172,8 +172,8 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [lib/txn.js:41-78](file://lib/txn.js#L41-L78)
-- [lib/txn.js:406-453](file://lib/txn.js#L406-L453)
+- [lib/txn.js:41-78](../../../../../lib/txn.js#L41-L78)
+- [lib/txn.js:406-453](../../../../../lib/txn.js#L406-L453)
 
 ## 操作处理器与工作表定位
 
@@ -211,8 +211,8 @@ sequenceDiagram
 这种设计确保事务不会根据“最近更新时间”这类模糊策略选择目标表格，降低误改风险。
 
 **Section sources**
-- [lib/txn.js:201-305](file://lib/txn.js#L201-L305)
-- [lib/app.js:18-47](file://lib/app.js#L18-L47)
+- [lib/txn.js:201-305](../../../../../lib/txn.js#L201-L305)
+- [lib/app.js:18-47](../../../../../lib/app.js#L18-L47)
 
 ## 变更追踪与元数据标记
 
@@ -251,12 +251,12 @@ stateDiagram-v2
 ```
 
 **图表来源**
-- [lib/txn.js:89-150](file://lib/txn.js#L89-L150)
-- [lib/txn.js:393-404](file://lib/txn.js#L393-L404)
+- [lib/txn.js:89-150](../../../../../lib/txn.js#L89-L150)
+- [lib/txn.js:393-404](../../../../../lib/txn.js#L393-L404)
 
 **Section sources**
-- [lib/txn.js:89-150](file://lib/txn.js#L89-L150)
-- [lib/txn.js:266-294](file://lib/txn.js#L266-L294)
+- [lib/txn.js:89-150](../../../../../lib/txn.js#L89-L150)
+- [lib/txn.js:266-294](../../../../../lib/txn.js#L266-L294)
 
 ## 长事务状态机
 
@@ -297,10 +297,10 @@ flowchart TD
 ```
 
 **图表来源**
-- [lib/txn.js:264-326](file://lib/txn.js#L264-L326)
+- [lib/txn.js:264-326](../../../../../lib/txn.js#L264-L326)
 
 **Section sources**
-- [lib/txn.js:264-326](file://lib/txn.js#L264-L326)
+- [lib/txn.js:264-326](../../../../../lib/txn.js#L264-L326)
 
 ## 提交流程与乐观并发控制
 
@@ -332,13 +332,13 @@ flowchart TD
 ```
 
 **图表来源**
-- [lib/txn.js:300-360](file://lib/txn.js#L300-L360)
-- [lib/txn.js:406-453](file://lib/txn.js#L406-L453)
-- [lib/txn.js:464-530](file://lib/txn.js#L464-L530)
+- [lib/txn.js:300-360](../../../../../lib/txn.js#L300-L360)
+- [lib/txn.js:406-453](../../../../../lib/txn.js#L406-L453)
+- [lib/txn.js:464-530](../../../../../lib/txn.js#L464-L530)
 
 **Section sources**
-- [lib/txn.js:300-360](file://lib/txn.js#L300-L360)
-- [lib/txn.js:464-530](file://lib/txn.js#L464-L530)
+- [lib/txn.js:300-360](../../../../../lib/txn.js#L300-L360)
+- [lib/txn.js:464-530](../../../../../lib/txn.js#L464-L530)
 
 ## 短事务批量执行流程
 
@@ -378,10 +378,10 @@ flowchart TD
 ```
 
 **图表来源**
-- [lib/txn.js:464-576](file://lib/txn.js#L464-L576)
+- [lib/txn.js:464-576](../../../../../lib/txn.js#L464-L576)
 
 **Section sources**
-- [lib/txn.js:464-576](file://lib/txn.js#L464-L576)
+- [lib/txn.js:464-576](../../../../../lib/txn.js#L464-L576)
 
 ## ID 预分配池
 
@@ -395,10 +395,10 @@ flowchart TD
 虽然代码中也定义了 `uniqueName`，但 ID 不再像名字一样在线去重生成，而是走预分配队列。这样能更好地约束事务内空间有限的 ID 资源。
 
 **Section sources**
-- [lib/txn.js:17-21](file://lib/txn.js#L17-L21)
-- [lib/txn.js:79-95](file://lib/txn.js#L79-L95)
-- [lib/txn.js:264-290](file://lib/txn.js#L264-L290)
-- [lib/txn.js:217-235](file://lib/txn.js#L217-L235)
+- [lib/txn.js:17-21](../../../../../lib/txn.js#L17-L21)
+- [lib/txn.js:79-95](../../../../../lib/txn.js#L79-L95)
+- [lib/txn.js:264-290](../../../../../lib/txn.js#L264-L290)
+- [lib/txn.js:217-235](../../../../../lib/txn.js#L217-L235)
 
 ## 与工具层和存储层的集成
 
@@ -449,9 +449,9 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [tools.js:201-240](file://tools.js#L201-L240)
-- [tools.js:241-250](file://tools.js#L241-L250)
-- [lib/txn.js:351-368](file://lib/txn.js#L351-L368)
+- [tools.js:201-240](../../../../../tools.js#L201-L240)
+- [tools.js:241-250](../../../../../tools.js#L241-L250)
+- [lib/txn.js:351-368](../../../../../lib/txn.js#L351-L368)
 
 ### 对 app.resolveSheet 的重现
 
@@ -465,10 +465,10 @@ sequenceDiagram
 二者共同点是：优先使用显式 `sheet_id`，其次当前活动表格，最后唯一表兜底；并且都强调不再猜测“最近更新”的表格。
 
 **Section sources**
-- [tools.js:201-250](file://tools.js#L201-L250)
-- [tools.js:560-800](file://tools.js#L560-L800)
-- [lib/app.js:18-47](file://lib/app.js#L18-L47)
-- [lib/txn.js:98-123](file://lib/txn.js#L98-L123)
+- [tools.js:201-250](../../../../../tools.js#L201-L250)
+- [tools.js:560-800](../../../../../tools.js#L560-L800)
+- [lib/app.js:18-47](../../../../../lib/app.js#L18-L47)
+- [lib/txn.js:98-123](../../../../../lib/txn.js#L98-L123)
 
 ## 性能特征与可观测性
 
@@ -502,9 +502,9 @@ ID 池大小固定为 16，意味着单个长事务最多预留 16 个表格 ID�
 只要处于事务中，响应通常携带 `pending: true`。这对用户界面和 AI Agent 都是重要信号：结果还未落盘，仍需 commit 才能成为最终状态。
 
 **Section sources**
-- [lib/txn.js:300-360](file://lib/txn.js#L300-L360)
-- [lib/txn.js:406-453](file://lib/txn.js#L406-L453)
-- [tools.js:380-460](file://tools.js#L380-L460)
+- [lib/txn.js:300-360](../../../../../lib/txn.js#L300-L360)
+- [lib/txn.js:406-453](../../../../../lib/txn.js#L406-L453)
+- [tools.js:380-460](../../../../../tools.js#L380-L460)
 
 ## 故障场景与调试建议
 
@@ -529,10 +529,10 @@ ID 池大小固定为 16，意味着单个长事务最多预留 16 个表格 ID�
 - 测试结果会反复调用 `disposeTransactions`，避免测试之间残留事务。
 
 **Section sources**
-- [lib/txn.js:406-453](file://lib/txn.js#L406-L453)
-- [lib/txn.js:351-368](file://lib/txn.js#L351-L368)
-- [lib/txn.js:393-404](file://lib/txn.js#L393-L404)
-- [test/txn.test.mjs:17-27](file://test/txn.test.mjs#L17-L27)
+- [lib/txn.js:406-453](../../../../../lib/txn.js#L406-L453)
+- [lib/txn.js:351-368](../../../../../lib/txn.js#L351-L368)
+- [lib/txn.js:393-404](../../../../../lib/txn.js#L393-L404)
+- [test/txn.test.mjs:17-27](../../../../../test/txn.test.mjs#L17-L27)
 
 ## 使用示例
 
@@ -573,11 +573,11 @@ ID 池大小固定为 16，意味着单个长事务最多预留 16 个表格 ID�
 对普通工具（不带 `txn`），系统假设每次调用是独立的原子操作。如果此时有未提交事务，调用会被拒绝，避免“部分人在事务中编辑、另一些人直接覆盖”的混乱。
 
 **Section sources**
-- [test/txn.test.mjs:78-124](file://test/txn.test.mjs#L78-L124)
-- [test/txn.test.mjs:126-170](file://test/txn.test.mjs#L126-L170)
-- [test/txn.test.mjs:172-210](file://test/txn.test.mjs#L172-L210)
-- [tools.js:100-150](file://tools.js#L100-L150)
-- [tools.js:560-800](file://tools.js#L560-L800)
+- [test/txn.test.mjs:78-124](../../../../../test/txn.test.mjs#L78-L124)
+- [test/txn.test.mjs:126-170](../../../../../test/txn.test.mjs#L126-L170)
+- [test/txn.test.mjs:172-210](../../../../../test/txn.test.mjs#L172-L210)
+- [tools.js:100-150](../../../../../tools.js#L100-L150)
+- [tools.js:560-800](../../../../../tools.js#L560-L800)
 
 ## 结论
 

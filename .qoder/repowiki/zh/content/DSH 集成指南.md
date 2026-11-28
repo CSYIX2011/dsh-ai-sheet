@@ -2,17 +2,17 @@
 
 <cite>
 **本文引用的文件**   
-- [package.json](file://package.json)
-- [cordis.patch.yml](file://cordis.patch.yml)
-- [index.js](file://index.js)
-- [client.js](file://client.js)
-- [tools.js](file://tools.js)
-- [lib/app.js](file://lib/app.js)
-- [lib/sheet.js](file://lib/sheet.js)
-- [lib/store.js](file://lib/store.js)
-- [locale/zh.json](file://locale/zh.json)
-- [locale/en.json](file://locale/en.json)
-- [docs/DETAIL.md](file://docs/DETAIL.md)
+- [package.json](../../../../package.json)
+- [cordis.patch.yml](../../../../cordis.patch.yml)
+- [index.js](../../../../index.js)
+- [client.js](../../../../client.js)
+- [tools.js](../../../../tools.js)
+- [lib/app.js](../../../../lib/app.js)
+- [lib/sheet.js](../../../../lib/sheet.js)
+- [lib/store.js](../../../../lib/store.js)
+- [locale/zh.json](../../../../locale/zh.json)
+- [locale/en.json](../../../../locale/en.json)
+- [docs/DETAIL.md](../../../../docs/DETAIL.md)
 </cite>
 
 ## 目录
@@ -85,14 +85,14 @@ graph TB
 
 **图表来源**
 
-- [package.json:14-48](file://package.json#L14-L48)
-- [cordis.patch.yml:1-149](file://cordis.patch.yml#L1-L149)
-- [index.js:1-12](file://index.js#L1-L12)
-- [client.js:1-8](file://client.js#L1-L8)
-- [tools.js:6-18](file://tools.js#L6-L18)
-- [lib/app.js:1-10](file://lib/app.js#L1-L10)
-- [lib/store.js:1-18](file://lib/store.js#L1-L18)
-- [lib/sheet.js:1-14](file://lib/sheet.js#L1-L14)
+- [package.json:14-48](../../../../package.json#L14-L48)
+- [cordis.patch.yml:1-149](../../../../cordis.patch.yml#L1-L149)
+- [index.js:1-12](../../../../index.js#L1-L12)
+- [client.js:1-8](../../../../client.js#L1-L8)
+- [tools.js:6-18](../../../../tools.js#L6-L18)
+- [lib/app.js:1-10](../../../../lib/app.js#L1-L10)
+- [lib/store.js:1-18](../../../../lib/store.js#L1-L18)
+- [lib/sheet.js:1-14](../../../../lib/sheet.js#L1-L14)
 
 关键组织原则是**按运行时角色分层**：
 
@@ -106,8 +106,8 @@ graph TB
 
 **节内来源**
 
-- [package.json:1-67](file://package.json#L1-L67)
-- [docs/DETAIL.md:1-15](file://docs/DETAIL.md#L1-L15)
+- [package.json:1-67](../../../../package.json#L1-L67)
+- [docs/DETAIL.md:1-15](../../../../docs/DETAIL.md#L1-L15)
 
 ## Cordis 与 DSH 插件生命周期
 
@@ -136,11 +136,11 @@ sequenceDiagram
 
 **图表来源**
 
-- [index.js:180-413](file://index.js#L180-L413)
-- [client.js:426-523](file://client.js#L426-L523)
-- [tools.js:18-21](file://tools.js#L18-L21)
-- [package.json:24-48](file://package.json#L24-L48)
-- [lib/store.js:505-520](file://lib/store.js#L505-L520)
+- [index.js:180-413](../../../../index.js#L180-L413)
+- [client.js:426-523](../../../../client.js#L426-L523)
+- [tools.js:18-21](../../../../tools.js#L18-L21)
+- [package.json:24-48](../../../../package.json#L24-L48)
+- [lib/store.js:505-520](../../../../lib/store.js#L505-L520)
 
 ### 第一阶段：解析 bundle patch
 
@@ -199,12 +199,12 @@ DSH 会在可用时尽快加载该模块，注册 `main` 面板、`sidebar.panel
 
 **节内来源**
 
-- [index.js:13-16](file://index.js#L13-L16)
-- [index.js:20-23](file://index.js#L20-L23)
-- [index.js:180-413](file://index.js#L180-L413)
-- [client.js:426-523](file://client.js#L426-L523)
-- [tools.js:16-21](file://tools.js#L16-L21)
-- [package.json:24-48](file://package.json#L24-L48)
+- [index.js:13-16](../../../../index.js#L13-L16)
+- [index.js:20-23](../../../../index.js#L20-L23)
+- [index.js:180-413](../../../../index.js#L180-L413)
+- [client.js:426-523](../../../../client.js#L426-L523)
+- [tools.js:16-21](../../../../tools.js#L16-L21)
+- [package.json:24-48](../../../../package.json#L24-L48)
 
 ## cordis.patch.yml 配置详解
 
@@ -250,9 +250,9 @@ flowchart TD
 
 **图表来源**
 
-- [cordis.patch.yml:1-9](file://cordis.patch.yml#L1-L9)
-- [index.js:180-284](file://index.js#L180-L284)
-- [lib/store.js:77-86](file://lib/store.js#L77-L86)
+- [cordis.patch.yml:1-9](../../../../cordis.patch.yml#L1-L9)
+- [index.js:180-284](../../../../index.js#L180-L284)
+- [lib/store.js:77-86](../../../../lib/store.js#L77-L86)
 
 ### preset-ai-sheet：AI 表格模式预设
 
@@ -297,7 +297,7 @@ flowchart TD
 
 **图表来源**
 
-- [cordis.patch.yml:10-149](file://cordis.patch.yml#L10-L149)
+- [cordis.patch.yml:10-149](../../../../cordis.patch.yml#L10-L149)
 
 ### 工具挂载声明
 
@@ -312,8 +312,8 @@ flowchart TD
 
 **节内来源**
 
-- [cordis.patch.yml:1-149](file://cordis.patch.yml#L1-L149)
-- [tools.js:16-21](file://tools.js#L16-L21)
+- [cordis.patch.yml:1-149](../../../../cordis.patch.yml#L1-L149)
+- [tools.js:16-21](../../../../tools.js#L16-L21)
 
 ## package.json 中 dsh 字段与捆绑配置
 
@@ -353,7 +353,7 @@ flowchart TD
 
 **图表来源**
 
-- [package.json:1-67](file://package.json#L1-L67)
+- [package.json:1-67](../../../../package.json#L1-L67)
 
 ### bundle.patch 的作用
 
@@ -369,9 +369,9 @@ flowchart TD
 
 **节内来源**
 
-- [package.json:14-48](file://package.json#L14-L48)
-- [package.json:1-11](file://package.json#L1-L11)
-- [cordis.patch.yml:1-9](file://cordis.patch.yml#L1-L9)
+- [package.json:14-48](../../../../package.json#L14-L48)
+- [package.json:1-11](../../../../package.json#L1-L11)
+- [cordis.patch.yml:1-9](../../../../cordis.patch.yml#L1-L9)
 
 ## 主机端：web 页面与本地接口
 
@@ -461,13 +461,13 @@ sequenceDiagram
 
 **图表来源**
 
-- [index.js:207-413](file://index.js#L207-L413)
-- [lib/store.js:289-345](file://lib/store.js#L289-L345)
+- [index.js:207-413](../../../../index.js#L207-L413)
+- [lib/store.js:289-345](../../../../lib/store.js#L289-L345)
 
 **节内来源**
 
-- [index.js:180-413](file://index.js#L180-L413)
-- [docs/DETAIL.md:35-50](file://docs/DETAIL.md#L35-L50)
+- [index.js:180-413](../../../../index.js#L180-L413)
+- [docs/DETAIL.md:35-50](../../../../docs/DETAIL.md#L35-L50)
 
 ## 客户端：面板入口与表格启动页
 
@@ -524,16 +524,16 @@ sequenceDiagram
 
 **图表来源**
 
-- [client.js:281-385](file://client.js#L281-L385)
-- [client.js:426-523](file://client.js#L426-L523)
-- [index.js:234-273](file://index.js#L234-L273)
+- [client.js:281-385](../../../../client.js#L281-L385)
+- [client.js:426-523](../../../../client.js#L426-L523)
+- [index.js:234-273](../../../../index.js#L234-L273)
 
 **节内来源**
 
-- [client.js:8-17](file://client.js#L8-L17)
-- [client.js:426-523](file://client.js#L426-L523)
-- [locale/zh.json:1-7](file://locale/zh.json#L1-L7)
-- [locale/en.json:1-7](file://locale/en.json#L1-L7)
+- [client.js:8-17](../../../../client.js#L8-L17)
+- [client.js:426-523](../../../../client.js#L426-L523)
+- [locale/zh.json:1-7](../../../../locale/zh.json#L1-L7)
+- [locale/en.json:1-7](../../../../locale/en.json#L1-L7)
 
 ## 工具层与 runtime context 动态注入
 
@@ -600,9 +600,9 @@ flowchart TD
 
 **图表来源**
 
-- [tools.js:200-240](file://tools.js#L200-L240)
-- [tools.js:240-268](file://tools.js#L240-L268)
-- [lib/store.js:417-475](file://lib/store.js#L417-L475)
+- [tools.js:200-240](../../../../tools.js#L200-L240)
+- [tools.js:240-268](../../../../tools.js#L240-L268)
+- [lib/store.js:417-475](../../../../lib/store.js#L417-L475)
 
 ### runtime context 与 systemPrompt 的动态更新
 
@@ -632,15 +632,15 @@ sequenceDiagram
 
 **图表来源**
 
-- [tools.js:18-21](file://tools.js#L18-L21)
-- [tools.js:200-268](file://tools.js#L200-L268)
-- [lib/app.js:28-52](file://lib/app.js#L28-L52)
+- [tools.js:18-21](../../../../tools.js#L18-L21)
+- [tools.js:200-268](../../../../tools.js#L200-L268)
+- [lib/app.js:28-52](../../../../lib/app.js#L28-L52)
 
 **节内来源**
 
-- [tools.js:18-21](file://tools.js#L18-L21)
-- [tools.js:240-583](file://tools.js#L240-L583)
-- [tools.js:584-880](file://tools.js#L584-L880)
+- [tools.js:18-21](../../../../tools.js#L18-L21)
+- [tools.js:240-583](../../../../tools.js#L240-L583)
+- [tools.js:584-880](../../../../tools.js#L584-L880)
 
 ## 数据模型、持久化与并发一致性
 
@@ -704,9 +704,9 @@ erDiagram
 
 **图表来源**
 
-- [lib/store.js:106-121](file://lib/store.js#L106-L121)
-- [lib/store.js:313-343](file://lib/store.js#L313-L343)
-- [lib/store.js:476-504](file://lib/store.js#L476-L504)
+- [lib/store.js:106-121](../../../../lib/store.js#L106-L121)
+- [lib/store.js:313-343](../../../../lib/store.js#L313-L343)
+- [lib/store.js:476-504](../../../../lib/store.js#L476-L504)
 
 ### SheetStore 的一致性保证
 
@@ -745,14 +745,14 @@ flowchart TD
 
 **图表来源**
 
-- [lib/store.js:91-103](file://lib/store.js#L91-L103)
+- [lib/store.js:91-103](../../../../lib/store.js#L91-L103)
 
 **节内来源**
 
-- [lib/sheet.js:1-14](file://lib/sheet.js#L1-L14)
-- [lib/store.js:1-18](file://lib/store.js#L1-L18)
-- [lib/store.js:289-475](file://lib/store.js#L289-L475)
-- [lib/app.js:78-87](file://lib/app.js#L78-L87)
+- [lib/sheet.js:1-14](../../../../lib/sheet.js#L1-L14)
+- [lib/store.js:1-18](../../../../lib/store.js#L1-L18)
+- [lib/store.js:289-475](../../../../lib/store.js#L289-L475)
+- [lib/app.js:78-87](../../../../lib/app.js#L78-L87)
 
 ## 国际化支持
 
@@ -791,10 +791,10 @@ flowchart TD
 
 **节内来源**
 
-- [locale/zh.json:1-7](file://locale/zh.json#L1-L7)
-- [locale/en.json:1-7](file://locale/en.json#L1-L7)
-- [client.js:57-110](file://client.js#L57-L110)
-- [package.json:18-23](file://package.json#L18-L23)
+- [locale/zh.json:1-7](../../../../locale/zh.json#L1-L7)
+- [locale/en.json:1-7](../../../../locale/en.json#L1-L7)
+- [client.js:57-110](../../../../client.js#L57-L110)
+- [package.json:18-23](../../../../package.json#L18-L23)
 
 ## AI 表格模式与普通模式差异
 
@@ -827,9 +827,9 @@ flowchart TD
 
 **节内来源**
 
-- [cordis.patch.yml:10-149](file://cordis.patch.yml#L10-L149)
-- [tools.js:18-21](file://tools.js#L18-L21)
-- [docs/DETAIL.md:11-17](file://docs/DETAIL.md#L11-L17)
+- [cordis.patch.yml:10-149](../../../../cordis.patch.yml#L10-L149)
+- [tools.js:18-21](../../../../tools.js#L18-L21)
+- [docs/DETAIL.md:11-17](../../../../docs/DETAIL.md#L11-L17)
 
 ## 自定义预设开发指南
 
@@ -884,9 +884,9 @@ flowchart TD
 
 **节内来源**
 
-- [cordis.patch.yml:10-149](file://cordis.patch.yml#L10-L149)
-- [tools.js:18-21](file://tools.js#L18-L21)
-- [lib/app.js:10-18](file://lib/app.js#L10-L18)
+- [cordis.patch.yml:10-149](../../../../cordis.patch.yml#L10-L149)
+- [tools.js:18-21](../../../../tools.js#L18-L21)
+- [lib/app.js:10-18](../../../../lib/app.js#L10-L18)
 
 ## 兼容性矩阵与升级注意事项
 
@@ -950,9 +950,9 @@ flowchart TD
 
 **源码定位**
 
-- [client.js:236-253](file://client.js#L236-L253)
-- [client.js:361-385](file://client.js#L361-L385)
-- [lib/store.js:41-56](file://lib/store.js#L41-L56)
+- [client.js:236-253](../../../../client.js#L236-L253)
+- [client.js:361-385](../../../../client.js#L361-L385)
+- [lib/store.js:41-56](../../../../lib/store.js#L41-L56)
 
 ### “找不到 /ai-sheet 页面”
 
@@ -964,8 +964,8 @@ flowchart TD
 
 **源码定位**
 
-- [index.js:158-179](file://index.js#L158-L179)
-- [index.js:207-246](file://index.js#L207-L246)
+- [index.js:158-179](../../../../index.js#L158-L179)
+- [index.js:207-246](../../../../index.js#L207-L246)
 
 ### “表格被覆盖”或 “409 冲突”
 
@@ -981,8 +981,8 @@ flowchart TD
 
 **源码定位**
 
-- [lib/store.js:326-343](file://lib/store.js#L326-L343)
-- [lib/store.js:345-373](file://lib/store.js#L345-L373)
+- [lib/store.js:326-343](../../../../lib/store.js#L326-L343)
+- [lib/store.js:345-373](../../../../lib/store.js#L345-L373)
 
 ### “无法打开浏览器”
 
@@ -1003,8 +1003,8 @@ flowchart TD
 
 **源码定位**
 
-- [index.js:52-58](file://index.js#L52-L58)
-- [index.js:234-273](file://index.js#L234-L273)
+- [index.js:52-58](../../../../index.js#L52-L58)
+- [index.js:234-273](../../../../index.js#L234-L273)
 
 ### “工具报错但看不到明显堆栈”
 
@@ -1020,18 +1020,18 @@ flowchart TD
 
 **源码定位**
 
-- [tools.js:231-250](file://tools.js#L231-L250)
-- [index.js:329-413](file://index.js#L329-L413)
+- [tools.js:231-250](../../../../tools.js#L231-L250)
+- [index.js:329-413](../../../../index.js#L329-L413)
 
 **节内来源**
 
-- [client.js:236-253](file://client.js#L236-L253)
-- [client.js:361-385](file://client.js#L361-L385)
-- [index.js:52-58](file://index.js#L52-L58)
-- [index.js:234-273](file://index.js#L234-L273)
-- [index.js:329-413](file://index.js#L329-L413)
-- [tools.js:231-250](file://tools.js#L231-L250)
-- [lib/store.js:326-343](file://lib/store.js#L326-L343)
+- [client.js:236-253](../../../../client.js#L236-L253)
+- [client.js:361-385](../../../../client.js#L361-L385)
+- [index.js:52-58](../../../../index.js#L52-L58)
+- [index.js:234-273](../../../../index.js#L234-L273)
+- [index.js:329-413](../../../../index.js#L329-L413)
+- [tools.js:231-250](../../../../tools.js#L231-L250)
+- [lib/store.js:326-343](../../../../lib/store.js#L326-L343)
 
 ## 结论
 

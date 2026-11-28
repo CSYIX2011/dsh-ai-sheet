@@ -2,11 +2,11 @@
 
 <cite>
 **本文引用的文件**
-- [cells.js](file://lib/cells.js)
-- [sheet.js](file://lib/sheet.js)
-- [tools.js](file://tools.js)
-- [sheet.test.mjs](file://test/sheet.test.mjs)
-- [tools.test.mjs](file://test/tools.test.mjs)
+- [cells.js](../../../../../lib/cells.js)
+- [sheet.js](../../../../../lib/sheet.js)
+- [tools.js](../../../../../tools.js)
+- [sheet.test.mjs](../../../../../test/sheet.test.mjs)
+- [tools.test.mjs](../../../../../test/tools.test.mjs)
 </cite>
 
 ## 目录
@@ -45,12 +45,12 @@ graph TB
 ```
 
 图示来源
-- [cells.js:1-2](file://lib/cells.js#L1-L2)
-- [sheet.js:8-14](file://lib/sheet.js#L8-L14)
+- [cells.js:1-2](../../../../../lib/cells.js#L1-L2)
+- [sheet.js:8-14](../../../../../lib/sheet.js#L8-L14)
 
 章节来源
-- [cells.js:1-2](file://lib/cells.js#L1-L2)
-- [sheet.js:8-14](file://lib/sheet.js#L8-L14)
+- [cells.js:1-2](../../../../../lib/cells.js#L1-L2)
+- [sheet.js:8-14](../../../../../lib/sheet.js#L8-L14)
 
 ## 核心组件概览
 `lib/cells.js` 只定义少量但高内聚的工具函数和两个常量：
@@ -66,7 +66,7 @@ graph TB
 | `selLabel(sel)` | 函数 | 将选区对象序列化为 A1/A1:C3 文本 | 字符串 |
 
 章节来源
-- [cells.js:5-59](file://lib/cells.js#L5-L59)
+- [cells.js:5-59](../../../../../lib/cells.js#L5-L59)
 
 ## 架构总览
 从调用方向看，单元格地址工具处于“语义转换底层”：
@@ -85,8 +85,8 @@ flowchart TD
 ```
 
 图示来源
-- [cells.js:20-59](file://lib/cells.js#L20-L59)
-- [sheet.js:8-14](file://lib/sheet.js#L8-L14)
+- [cells.js:20-59](../../../../../lib/cells.js#L20-L59)
+- [sheet.js:8-14](../../../../../lib/sheet.js#L8-L14)
 
 ## 详细组件分析
 
@@ -108,7 +108,7 @@ flowchart TD
 - 由于上层可能未预先校验 `c ≥ 0`，调用方应在构造地址前保证列号非负。
 
 章节来源
-- [cells.js:9-17](file://lib/cells.js#L9-L17)
+- [cells.js:9-17](../../../../../lib/cells.js#L9-L17)
 
 ### addr：行号与列号生成标准 A1 地址
 `addr` 的职责很单一：组合列标签和行号生成标准地址。
@@ -121,7 +121,7 @@ flowchart TD
 - `addr(0, c)` 始终位于第 1 行
 
 章节来源
-- [cells.js:20-21](file://lib/cells.js#L20-L21)
+- [cells.js:20-21](../../../../../lib/cells.js#L20-L21)
 
 ### parseAddr：A1 记号解析与边界检查
 `parseAddr` 承担解析和校验两大责任：
@@ -162,11 +162,11 @@ flowchart TD
 ```
 
 图示来源
-- [cells.js:24-36](file://lib/cells.js#L24-L36)
+- [cells.js:24-36](../../../../../lib/cells.js#L24-L36)
 
 章节来源
-- [cells.js:5-23](file://lib/cells.js#L5-L23)
-- [cells.js:24-36](file://lib/cells.js#L24-L36)
+- [cells.js:5-23](../../../../../lib/cells.js#L5-L23)
+- [cells.js:24-36](../../../../../lib/cells.js#L24-L36)
 
 ### parseRange：区间解析与矩形规范化
 `parseRange` 处理如下输入：
@@ -207,10 +207,10 @@ flowchart TD
 ```
 
 图示来源
-- [cells.js:39-52](file://lib/cells.js#L39-L52)
+- [cells.js:39-52](../../../../../lib/cells.js#L39-L52)
 
 章节来源
-- [cells.js:39-52](file://lib/cells.js#L39-L52)
+- [cells.js:39-52](../../../../../lib/cells.js#L39-L52)
 
 ### selLabel：选区对象到地址字符串
 `selLabel` 完成选区对象到 A1 文本的双向配对：
@@ -222,7 +222,7 @@ flowchart TD
 这个函数适合用作 API 返回值字段，如“选区标识”“复制目标区域”之类。
 
 章节来源
-- [cells.js:55-59](file://lib/cells.js#L55-L59)
+- [cells.js:55-59](../../../../../lib/cells.js#L55-L59)
 
 ## 依赖关系分析
 - `lib/sheet.js`：
@@ -246,12 +246,12 @@ graph LR
 ```
 
 图示来源
-- [cells.js:1-2](file://lib/cells.js#L1-L2)
-- [sheet.js:8-14](file://lib/sheet.js#L8-L14)
+- [cells.js:1-2](../../../../../lib/cells.js#L1-L2)
+- [sheet.js:8-14](../../../../../lib/sheet.js#L8-L14)
 
 章节来源
-- [cells.js:1-2](file://lib/cells.js#L1-L2)
-- [sheet.js:8-14](file://lib/sheet.js#L8-L14)
+- [cells.js:1-2](../../../../../lib/cells.js#L1-L2)
+- [sheet.js:8-14](../../../../../lib/sheet.js#L8-L14)
 
 ## 性能与复杂度分析
 下表汇总主要函数的渐进复杂度：
@@ -276,8 +276,8 @@ graph LR
 - 输入预处理阶段集中校验，避免在深层数据处理中重复做 `trim`、类型转换和越界判断。
 
 章节来源
-- [cells.js:9-59](file://lib/cells.js#L9-L59)
-- [sheet.js:27-47](file://lib/sheet.js#L27-L47)
+- [cells.js:9-59](../../../../../lib/cells.js#L9-L59)
+- [sheet.js:27-47](../../../../../lib/sheet.js#L27-L47)
 
 ## 测试与边缘情况验证
 以下用例覆盖了文档要求的常见及异常输入。它们可直接嵌入单元测试。
@@ -334,8 +334,8 @@ graph LR
 - `create_sheet`、`set_cells`、`get_sheet_data`、`clear_range`、`insert_rows`、`delete_rows`、`list_worksheets`、`create_worksheet`、`delete_worksheet`、`import_spreadsheet_file`、`import_document_tables` 等工具可用。
 
 章节来源
-- [sheet.test.mjs:1-130](file://test/sheet.test.mjs#L1-L130)
-- [tools.test.mjs:1-200](file://test/tools.test.mjs#L1-L200)
+- [sheet.test.mjs:1-130](../../../../../test/sheet.test.mjs#L1-L130)
+- [tools.test.mjs:1-200](../../../../../test/tools.test.mjs#L1-L200)
 
 ## 上层复用说明
 
@@ -350,9 +350,9 @@ graph LR
 这意味着所有工作表的尺寸、扁平化、快照序列化、反序列化都必须遵守 `lib/cells.js` 的地址约定。
 
 章节来源
-- [sheet.js:8-19](file://lib/sheet.js#L8-L19)
-- [sheet.js:27-47](file://lib/sheet.js#L27-L47)
-- [sheet.js:60-97](file://lib/sheet.js#L60-L97)
+- [sheet.js:8-19](../../../../../lib/sheet.js#L8-L19)
+- [sheet.js:27-47](../../../../../lib/sheet.js#L27-L47)
+- [sheet.js:60-97](../../../../../lib/sheet.js#L60-L97)
 
 ### tools.js 的复用方式
 `tools.js` 本身不直接大量重写地址转换逻辑，而是：
@@ -361,8 +361,8 @@ graph LR
 - `test/tools.test.mjs` 断言了这些工具的存在性和基本执行路径，从而间接验证了地址输入在工具链中的传递。
 
 章节来源
-- [tools.js:1-80](file://tools.js#L1-L80)
-- [tools.test.mjs:52-200](file://test/tools.test.mjs#L52-L200)
+- [tools.js:1-80](../../../../../tools.js#L1-L80)
+- [tools.test.mjs:52-200](../../../../../test/tools.test.mjs#L52-L200)
 
 ### 前端 client/src/utils/cells.js 的对齐要求
 `lib/cells.js` 的注释明确指出其需要与前端 `client/src/utils/cells.js` 保持一致。这意味着：
@@ -372,7 +372,7 @@ graph LR
 任何改动都需要同时评估前端镜像实现，否则可能出现服务器与客户端对同一地址解析结果不一致的问题。
 
 章节来源
-- [cells.js:1-2](file://lib/cells.js#L1-L2)
+- [cells.js:1-2](../../../../../lib/cells.js#L1-L2)
 
 ## 故障排查指南
 遇到“A1 地址相关”问题时，可按下列思路定位：
@@ -398,11 +398,11 @@ graph LR
 
 5. **sheet.js 层面报错**
    - 若报错涉及“无效的单元格地址”或“列号越界”，通常由 `parseAddr` 或上游坐标校验返回空值后被上层转化为错误。
-   - 参考 [test/sheet.test.mjs](file://test/sheet.test.mjs#L85-L100) 中对 `insertRowsBefore(-1, 1)` 和 `setCells(ZZZ1, ...)` 的断言风格补充测试。
+   - 参考 [test/sheet.test.mjs](../../../../../test/sheet.test.mjs#L85-L100) 中对 `insertRowsBefore(-1, 1)` 和 `setCells(ZZZ1, ...)` 的断言风格补充测试。
 
 章节来源
-- [cells.js:9-59](file://lib/cells.js#L9-L59)
-- [sheet.test.mjs:85-L100](file://test/sheet.test.mjs#L85-L100)
+- [cells.js:9-59](../../../../../lib/cells.js#L9-L59)
+- [sheet.test.mjs:85-L100](../../../../../test/sheet.test.mjs#L85-L100)
 
 ## 结论
 `lib/cells.js` 是一个简洁但关键的底层工具：它以很少的代码实现了 Excel 风格的 A1 地址与内部 0-based 行列坐标之间的稳定转换，并提供明确的边界保护。其行为被 `lib/sheet.js` 广泛复用，支撑扁平 cells、快照序列化、工作表构建及后续工具层的数据访问。

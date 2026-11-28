@@ -2,13 +2,13 @@
 
 <cite>
 **本文引用的文件**   
-- [index.js](file://index.js)
-- [app.js](file://lib/app.js)
-- [store.js](file://lib/store.js)
-- [errors.js](file://lib/errors.js)
-- [sheet.js](file://lib/sheet.js)
-- [client.js](file://client.js)
-- [package.json](file://package.json)
+- [index.js](../../../../../index.js)
+- [app.js](../../../../../lib/app.js)
+- [store.js](../../../../../lib/store.js)
+- [errors.js](../../../../../lib/errors.js)
+- [sheet.js](../../../../../lib/sheet.js)
+- [client.js](../../../../../client.js)
+- [package.json](../../../../../package.json)
 </cite>
 
 ## 目录
@@ -51,10 +51,10 @@ API 文档聚焦以下端点：
 - `POST /ai-sheet/share/:token/save-copy`
 
 **章节来源**
-- [index.js:13-25](file://index.js#L13-L25)
-- [index.js:134-172](file://index.js#L134-L172)
-- [app.js:17-34](file://lib/app.js#L17-L34)
-- [package.json:4-11](file://package.json#L4-L11)
+- [index.js:13-25](../../../../../index.js#L13-L25)
+- [index.js:134-172](../../../../../index.js#L134-L172)
+- [app.js:17-34](../../../../../lib/app.js#L17-L34)
+- [package.json:4-11](../../../../../package.json#L4-L11)
 
 ## 项目结构与端点总览
 
@@ -73,10 +73,10 @@ graph TB
 ```
 
 **图表来源**
-- [index.js:236-321](file://index.js#L236-L321)
-- [lib/app.js:36-61](file://lib/app.js#L36-L61)
-- [lib/store.js:426-517](file://lib/store.js#L426-L517)
-- [lib/sheet.js:167-200](file://lib/sheet.js#L167-L200)
+- [index.js:236-321](../../../../../index.js#L236-L321)
+- [lib/app.js:36-61](../../../../../lib/app.js#L36-L61)
+- [lib/store.js:426-517](../../../../../lib/store.js#L426-L517)
+- [lib/sheet.js:167-200](../../../../../lib/sheet.js#L167-L200)
 
 ### 端点矩阵
 
@@ -98,7 +98,7 @@ graph TB
 | `/ai-sheet/share/:token/save-copy` | POST | 将分享内容复制为新表格 | 200 | 404 |
 
 **章节来源**
-- [index.js:236-321](file://index.js#L236-L321)
+- [index.js:236-321](../../../../../index.js#L236-L321)
 
 ## 核心接口定义
 
@@ -136,10 +136,10 @@ graph TB
 ```
 
 **章节来源**
-- [index.js:107-133](file://index.js#L107-L133)
-- [index.js:243-252](file://index.js#L243-L252)
-- [lib/store.js:517-530](file://lib/store.js#L517-L530)
-- [lib/store.js:214-248](file://lib/store.js#L214-L248)
+- [index.js:107-133](../../../../../index.js#L107-L133)
+- [index.js:243-252](../../../../../index.js#L243-L252)
+- [lib/store.js:517-530](../../../../../lib/store.js#L517-L530)
+- [lib/store.js:214-248](../../../../../lib/store.js#L214-L248)
 
 ### POST /api/ai-sheet/settings
 用于保存前端覆盖地址。服务端会对地址进行严格校验，只接受 http(s)、最长 2048 字符，且路径必须以 `/ai-sheet` 结尾，会移除多余尾部斜杠和查询字符串。
@@ -186,9 +186,9 @@ curl -sS -X POST http://localhost:端口/api/ai-sheet/settings \
 ```
 
 **章节来源**
-- [index.js:254-261](file://index.js#L254-L261)
-- [lib/store.js:31-41](file://lib/store.js#L31-L41)
-- [lib/store.js:234-247](file://lib/store.js#L234-L247)
+- [index.js:254-261](../../../../../index.js#L254-L261)
+- [lib/store.js:31-41](../../../../../lib/store.js#L31-L41)
+- [lib/store.js:234-247](../../../../../lib/store.js#L234-L247)
 
 ### POST /api/ai-sheet/open
 用于触发系统在默认浏览器中打开 `/ai-sheet/`。若传入有效 `sheet_id`，会自动附加 `?sheet=` 参数。
@@ -232,9 +232,9 @@ curl -sS -X POST http://localhost:端口/api/ai-sheet/open \
 ```
 
 **章节来源**
-- [index.js:263-301](file://index.js#L263-L301)
-- [index.js:323-413](file://index.js#L323-L413)
-- [index.js:85-106](file://index.js#L85-L106)
+- [index.js:263-301](../../../../../index.js#L263-L301)
+- [index.js:323-413](../../../../../index.js#L323-L413)
+- [index.js:85-106](../../../../../index.js#L85-L106)
 
 ### GET /api/ai-sheet/sheets
 列出全部表格。每个表格包含 id、名称、行列数、创建更新时间、版本号和当前是否活动。
@@ -265,8 +265,8 @@ curl -sS -X POST http://localhost:端口/api/ai-sheet/open \
 ```
 
 **章节来源**
-- [index.js:303-313](file://index.js#L303-L313)
-- [lib/store.js:259-282](file://lib/store.js#L259-L282)
+- [index.js:303-313](../../../../../index.js#L303-L313)
+- [lib/store.js:259-282](../../../../../lib/store.js#L259-L282)
 
 ### POST /api/ai-sheet/sheets
 新建一张空白表格。
@@ -299,8 +299,8 @@ curl -sS -X POST http://localhost:端口/api/ai-sheet/sheets \
 ```
 
 **章节来源**
-- [index.js:305-313](file://index.js#L305-L313)
-- [lib/app.js:137-140](file://lib/app.js#L137-L140)
+- [index.js:305-313](../../../../../index.js#L305-L313)
+- [lib/app.js:137-140](../../../../../lib/app.js#L137-L140)
 
 ### GET /api/ai-sheet/sheets/:id
 查询单张表格的持久化元信息。
@@ -319,7 +319,7 @@ curl -sS http://localhost:端口/api/ai-sheet/sheets/1
 ```
 
 **章节来源**
-- [index.js:315-321](file://index.js#L315-L321)
+- [index.js:315-321](../../../../../index.js#L315-L321)
 
 ### PUT /api/ai-sheet/sheets/:id
 用于保存编辑器数据、仅改名称、或仅改尺寸。这是表格编辑器的核心写入接口。
@@ -359,10 +359,10 @@ curl -sS -X PUT http://localhost:端口/api/ai-sheet/sheets/1 \
 ```
 
 **章节来源**
-- [index.js:317-325](file://index.js#L317-L325)
-- [lib/store.js:317-388](file://lib/store.js#L317-L388)
-- [lib/store.js:390-424](file://lib/store.js#L390-L424)
-- [lib/errors.js:15-23](file://lib/errors.js#L15-L23)
+- [index.js:317-325](../../../../../index.js#L317-L325)
+- [lib/store.js:317-388](../../../../../lib/store.js#L317-L388)
+- [lib/store.js:390-424](../../../../../lib/store.js#L390-L424)
+- [lib/errors.js:15-23](../../../../../lib/errors.js#L15-L23)
 
 ### DELETE /api/ai-sheet/sheets/:id
 删除表格并清理相关活跃记录和分享记录。
@@ -382,8 +382,8 @@ curl -sS -X PUT http://localhost:端口/api/ai-sheet/sheets/1 \
 ```
 
 **章节来源**
-- [index.js:327-331](file://index.js#L327-L331)
-- [lib/store.js:390-424](file://lib/store.js#L390-L424)
+- [index.js:327-331](../../../../../index.js#L327-L331)
+- [lib/store.js:390-424](../../../../../lib/store.js#L390-L424)
 
 ### GET /api/ai-sheet/sheets/:id/revision
 用于客户端检查表格是否被外部更新，配合 `baseRev` 实现安全保存。
@@ -397,8 +397,8 @@ curl -sS -X PUT http://localhost:端口/api/ai-sheet/sheets/1 \
 | 错误状态码 | 404 |
 
 **章节来源**
-- [index.js:333-341](file://index.js#L333-L341)
-- [lib/store.js:284-292](file://lib/store.js#L284-L292)
+- [index.js:333-341](../../../../../index.js#L333-L341)
+- [lib/store.js:284-292](../../../../../lib/store.js#L284-L292)
 
 ### POST /api/ai-sheet/active
 设置或清除“活动表格”和“活动工作表”。此状态会影响表格读取操作在未显式指定工作表时的行为。
@@ -426,8 +426,8 @@ curl -sS -X POST http://localhost:端口/api/ai-sheet/active \
 ```
 
 **章节来源**
-- [index.js:351-373](file://index.js#L351-L373)
-- [lib/store.js:454-515](file://lib/store.js#L454-L515)
+- [index.js:351-373](../../../../../index.js#L351-L373)
+- [lib/store.js:454-515](../../../../../lib/store.js#L454-L515)
 
 ### POST /api/ai-sheet/sheets/:id/share
 为指定表格生成分享链接。若已有分享则复用 token。
@@ -448,8 +448,8 @@ curl -sS -X POST http://localhost:端口/api/ai-sheet/active \
 ```
 
 **章节来源**
-- [index.js:343-350](file://index.js#L343-L350)
-- [lib/store.js:468-484](file://lib/store.js#L468-L484)
+- [index.js:343-350](../../../../../index.js#L343-L350)
+- [lib/store.js:468-484](../../../../../lib/store.js#L468-L484)
 
 ### DELETE /api/ai-sheet/sheets/:id/share
 取消分享。该表不能再被其分享链接访问。
@@ -469,8 +469,8 @@ curl -sS -X POST http://localhost:端口/api/ai-sheet/active \
 ```
 
 **章节来源**
-- [index.js:352-359](file://index.js#L352-L359)
-- [lib/store.js:486-494](file://lib/store.js#L486-L494)
+- [index.js:352-359](../../../../../index.js#L352-L359)
+- [lib/store.js:486-494](../../../../../lib/store.js#L486-L494)
 
 ### GET /ai-sheet/share/:token
 公开的只读分享读取接口。它不在 `/api/ai-sheet` 下，而是直接作为 `/ai-sheet/share/:token` 暴露。
@@ -496,8 +496,8 @@ curl -sS -X POST http://localhost:端口/api/ai-sheet/active \
 ```
 
 **章节来源**
-- [index.js:361-371](file://index.js#L361-L371)
-- [lib/store.js:496-505](file://lib/store.js#L496-L505)
+- [index.js:361-371](../../../../../index.js#L361-L371)
+- [lib/store.js:496-505](../../../../../lib/store.js#L496-L505)
 
 ### POST /ai-sheet/share/:token/save-copy
 将可分享的表格数据保存为新表格。
@@ -520,8 +520,8 @@ curl -sS -X POST http://localhost:端口/api/ai-sheet/active \
 ```
 
 **章节来源**
-- [index.js:373-380](file://index.js#L373-L380)
-- [lib/store.js:507-515](file://lib/store.js#L507-L515)
+- [index.js:373-380](../../../../../index.js#L373-L380)
+- [lib/store.js:507-515](../../../../../lib/store.js#L507-L515)
 
 ## 完整调用流程
 
@@ -558,8 +558,8 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [index.js:243-380](file://index.js#L243-L380)
-- [client.js:24-40](file://client.js#L24-L40)
+- [index.js:243-380](../../../../../index.js#L243-L380)
+- [client.js:24-40](../../../../../client.js#L24-L40)
 
 ### 前端集成建议步骤
 1. 从 `/api/ai-sheet/state` 获取当前地址。
@@ -616,10 +616,10 @@ flowchart TD
 ```
 
 **图表来源**
-- [index.js:134-234](file://index.js#L134-L234)
+- [index.js:134-234](../../../../../index.js#L134-L234)
 
 **章节来源**
-- [index.js:134-234](file://index.js#L134-L234)
+- [index.js:134-234](../../../../../index.js#L134-L234)
 
 ## 错误处理模式
 
@@ -647,7 +647,7 @@ flowchart TD
 ```
 
 **图表来源**
-- [index.js:382-413](file://index.js#L382-L413)
+- [index.js:382-413](../../../../../index.js#L382-L413)
 
 ### 常见错误状态码
 | 状态码 | 触发场景 |
@@ -662,11 +662,11 @@ flowchart TD
 | 503 | DSH webServer 尚未就绪；静态首页尚未构建 |
 
 **章节来源**
-- [index.js:45-48](file://index.js#L45-L48)
-- [index.js:57-76](file://index.js#L57-L76)
-- [index.js:136-145](file://index.js#L136-L145)
-- [index.js:382-413](file://index.js#L382-L413)
-- [lib/errors.js:6-23](file://lib/errors.js#L6-L23)
+- [index.js:45-48](../../../../../index.js#L45-L48)
+- [index.js:57-76](../../../../../index.js#L57-L76)
+- [index.js:136-145](../../../../../index.js#L136-L145)
+- [index.js:382-413](../../../../../index.js#L382-L413)
+- [lib/errors.js:6-23](../../../../../lib/errors.js#L6-L23)
 
 ## 内容协商与跨域配置建议
 
@@ -699,10 +699,10 @@ graph LR
 ```
 
 **图表来源**
-- [index.js:236-413](file://index.js#L236-L413)
-- [lib/app.js:1-34](file://lib/app.js#L1-L34)
-- [lib/store.js:1-25](file://lib/store.js#L1-L25)
-- [client.js:1-40](file://client.js#L1-L40)
+- [index.js:236-413](../../../../../index.js#L236-L413)
+- [lib/app.js:1-34](../../../../../lib/app.js#L1-L34)
+- [lib/store.js:1-25](../../../../../lib/store.js#L1-L25)
+- [client.js:1-40](../../../../../client.js#L1-L40)
 
 ### 组件耦合说明
 - `index.js` 是 HTTP 入口，负责路由注册、静态资源服务、JSON 读写、全局 500 兜底日志。
@@ -713,9 +713,9 @@ graph LR
 - `client.js` 是 DSH 控制台内的零构建 React 面板，负责调用上述 API 展示表格列表、打开地址和管理设置。
 
 **章节来源**
-- [index.js:13-25](file://index.js#L13-L25)
-- [client.js:1-40](file://client.js#L1-L40)
-- [lib/app.js:1-34](file://lib/app.js#L1-L34)
+- [index.js:13-25](../../../../../index.js#L13-L25)
+- [client.js:1-40](../../../../../client.js#L1-L40)
+- [lib/app.js:1-34](../../../../../lib/app.js#L1-L34)
 
 ## 性能与安全注意事项
 
@@ -736,11 +736,11 @@ graph LR
 | 分享功能 | 按 token 检索，不涉及额外鉴权，适合一次性只读链接 |
 
 **章节来源**
-- [index.js:45-48](file://index.js#L45-L48)
-- [index.js:147-208](file://index.js#L147-L208)
-- [lib/store.js:31-41](file://lib/store.js#L31-L41)
-- [lib/store.js:317-388](file://lib/store.js#L317-L388)
-- [lib/store.js:390-424](file://lib/store.js#L390-L424)
+- [index.js:45-48](../../../../../index.js#L45-L48)
+- [index.js:147-208](../../../../../index.js#L147-L208)
+- [lib/store.js:31-41](../../../../../lib/store.js#L31-L41)
+- [lib/store.js:317-388](../../../../../lib/store.js#L317-L388)
+- [lib/store.js:390-424](../../../../../lib/store.js#L390-L424)
 
 ## 故障排查指南
 
@@ -757,10 +757,10 @@ graph LR
 | 上传或保存时报 413 | 请求体超过 40MB | 精简编辑器 payload 或由上游代理调整限制 |
 
 **章节来源**
-- [index.js:57-76](file://index.js#L57-L76)
-- [index.js:134-208](file://index.js#L134-L208)
-- [index.js:263-301](file://index.js#L263-L301)
-- [index.js:382-413](file://index.js#L382-L413)
+- [index.js:57-76](../../../../../index.js#L57-L76)
+- [index.js:134-208](../../../../../index.js#L134-L208)
+- [index.js:263-301](../../../../../index.js#L263-L301)
+- [index.js:382-413](../../../../../index.js#L382-L413)
 
 ## 结论
 `/api/ai-sheet/*` 提供了从应用状态、设置、表格生命周期管理到活跃表和分享能力的完整 REST 边界。对于前端开发者而言，最关键的是：

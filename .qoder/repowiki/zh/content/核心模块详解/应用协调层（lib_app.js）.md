@@ -2,13 +2,13 @@
 
 <cite>
 **本文引用文件列表**
-- [lib/app.js](file://lib/app.js)
-- [lib/store.js](file://lib/store.js)
-- [lib/sheet.js](file://lib/sheet.js)
-- [lib/errors.js](file://lib/errors.js)
-- [lib/txn.js](file://lib/txn.js)
-- [lib/cells.js](file://lib/cells.js)
-- [tools.js](file://tools.js)
+- [lib/app.js](../../../../../lib/app.js)
+- [lib/store.js](../../../../../lib/store.js)
+- [lib/sheet.js](../../../../../lib/sheet.js)
+- [lib/errors.js](../../../../../lib/errors.js)
+- [lib/txn.js](../../../../../lib/txn.js)
+- [lib/cells.js](../../../../../lib/cells.js)
+- [tools.js](../../../../../tools.js)
 </cite>
 
 ## 目录
@@ -34,8 +34,8 @@
 该层向上为 AI 工具暴露一致的调用契约，向下委托 Sheet 层纯函数执行数据计算，并通过 Store 层保证磁盘持久化与乐观并发控制。
 
 **Section sources**
-- [lib/app.js:1-40](file://lib/app.js#L1-L40)
-- [tools.js:1-30](file://tools.js#L1-L30)
+- [lib/app.js:1-40](../../../../../lib/app.js#L1-L40)
+- [tools.js:1-30](../../../../../tools.js#L1-L30)
 
 ## 项目结构
 `lib/app.js` 本身比较精简，主要组织如下层次：
@@ -57,13 +57,13 @@ graph TB
 ```
 
 **图示来源**
-- [tools.js:1-30](file://tools.js#L1-L30)
-- [lib/app.js:1-60](file://lib/app.js#L1-L60)
-- [lib/store.js:1-25](file://lib/store.js#L1-L25)
+- [tools.js:1-30](../../../../../tools.js#L1-L30)
+- [lib/app.js:1-60](../../../../../lib/app.js#L1-L60)
+- [lib/store.js:1-25](../../../../../lib/store.js#L1-L25)
 
 **Section sources**
-- [lib/app.js:1-60](file://lib/app.js#L1-L60)
-- [tools.js:1-30](file://tools.js#L1-L30)
+- [lib/app.js:1-60](../../../../../lib/app.js#L1-L60)
+- [tools.js:1-30](../../../../../tools.js#L1-L30)
 
 ## 核心组件
 | 组件 | 职责 | 关键行为 |
@@ -77,7 +77,7 @@ graph TB
 | 导入入口 | 动态加载 Excel 与共享导入器 | 将解析后的工作表构建为新表格并返回元数据。 |
 
 **Section sources**
-- [lib/app.js:1-80](file://lib/app.js#L1-L80)
+- [lib/app.js:1-80](../../../../../lib/app.js#L1-L80)
 
 ## 架构总览
 从一次典型单元格写入看，调用链如下：
@@ -106,12 +106,12 @@ sequenceDiagram
 ```
 
 **图示来源**
-- [lib/app.js:80-140](file://lib/app.js#L80-L140)
-- [lib/store.js:120-175](file://lib/store.js#L120-L175)
+- [lib/app.js:80-140](../../../../../lib/app.js#L80-L140)
+- [lib/store.js:120-175](../../../../../lib/store.js#L120-L175)
 
 **Section sources**
-- [lib/app.js:80-140](file://lib/app.js#L80-L140)
-- [lib/store.js:100-175](file://lib/store.js#L100-L175)
+- [lib/app.js:80-140](../../../../../lib/app.js#L80-L140)
+- [lib/store.js:100-175](../../../../../lib/store.js#L100-L175)
 
 ## 详细组件分析
 
@@ -137,13 +137,13 @@ flowchart TD
 ```
 
 **图示来源**
-- [lib/app.js:10-20](file://lib/app.js#L10-L20)
-- [lib/store.js:60-95](file://lib/store.js#L60-L95)
+- [lib/app.js:10-20](../../../../../lib/app.js#L10-L20)
+- [lib/store.js:60-95](../../../../../lib/store.js#L60-L95)
 
 **Section sources**
-- [lib/app.js:5-20](file://lib/app.js#L5-L20)
-- [lib/store.js:1-40](file://lib/store.js#L1-L40)
-- [lib/store.js:60-95](file://lib/store.js#L60-L95)
+- [lib/app.js:5-20](../../../../../lib/app.js#L5-L20)
+- [lib/store.js:1-40](../../../../../lib/store.js#L1-L40)
+- [lib/store.js:60-95](../../../../../lib/store.js#L60-L95)
 
 ### 目标表格解析策略：`resolveSheet`
 策略顺序非常严格，目的是防止隐式写入落到错误的表格：
@@ -172,10 +172,10 @@ flowchart TD
 ```
 
 **图示来源**
-- [lib/app.js:23-49](file://lib/app.js#L23-L49)
+- [lib/app.js:23-49](../../../../../lib/app.js#L23-L49)
 
 **Section sources**
-- [lib/app.js:23-49](file://lib/app.js#L23-L49)
+- [lib/app.js:23-49](../../../../../lib/app.js#L23-L49)
 
 ### 有效工作表判定：`effectiveWorksheet`
 它与 `resolveSheet` 不同：目标是确定某个操作的“工作表名称”，而不要求一定在磁盘中找到它。
@@ -186,8 +186,8 @@ flowchart TD
 这个设计允许读取/写入优先使用浏览器报告的最新活动页，比持久化的 `active` 更贴近用户当前视图。
 
 **Section sources**
-- [lib/app.js:53-64](file://lib/app.js#L53-L64)
-- [lib/txn.js:59-69](file://lib/txn.js#L59-L69)
+- [lib/app.js:53-64](../../../../../lib/app.js#L53-L64)
+- [lib/txn.js:59-69](../../../../../lib/txn.js#L59-L69)
 
 ### 事务提交机制：`commit`
 `commit` 把所有 Sheet 层修改包装成一次 Store 写事务：
@@ -215,13 +215,13 @@ sequenceDiagram
 ```
 
 **图示来源**
-- [lib/app.js:68-82](file://lib/app.js#L68-L82)
-- [lib/store.js:120-175](file://lib/store.js#L120-L175)
-- [lib/errors.js:13-20](file://lib/errors.js#L13-L20)
+- [lib/app.js:68-82](../../../../../lib/app.js#L68-L82)
+- [lib/store.js:120-175](../../../../../lib/store.js#L120-L175)
+- [lib/errors.js:13-20](../../../../../lib/errors.js#L13-L20)
 
 **Section sources**
-- [lib/app.js:60-82](file://lib/app.js#L60-L82)
-- [lib/errors.js:1-20](file://lib/errors.js#L1-L20)
+- [lib/app.js:60-82](../../../../../lib/app.js#L60-L82)
+- [lib/errors.js:1-20](../../../../../lib/errors.js#L1-L20)
 
 ### `sheetMeta` 返回值结构
 每次写操作成功后都会返回类似 `sheetMeta` 的结构，用于上层渲染、模型决策和后续并发控制：
@@ -233,8 +233,8 @@ sequenceDiagram
 - 扩展字段由具体操作添加，例如 `written`、`cleared`、`range`、`workbook_info`、导入类的 `source_path`、`truncated` 等。
 
 **Section sources**
-- [lib/app.js:51-57](file://lib/app.js#L51-L57)
-- [tools.js:32-56](file://tools.js#L32-L56)
+- [lib/app.js:51-57](../../../../../lib/app.js#L51-L57)
+- [tools.js:32-56](../../../../../tools.js#L32-L56)
 
 ### `op_*` 操作函数统一模式
 所有 `op_*` 函数都遵循一致流程：
@@ -263,7 +263,7 @@ sequenceDiagram
 | `opImportSpreadsheet` | `path, name` | 动态 Excel 导入器 | `sheets, worksheets, source_path, source_kind, truncated` |
 
 **Section sources**
-- [lib/app.js:84-200](file://lib/app.js#L84-L200)
+- [lib/app.js:84-200](../../../../../lib/app.js#L84-L200)
 
 ### 导入操作：动态模块加载与响应结构
 `opImportSpreadsheet` 使用动态 `import` 延迟加载：
@@ -276,7 +276,7 @@ sequenceDiagram
 这种策略让导入功能在不使用时不会阻塞主线程或增加冷启动体积，也便于测试和按需扩展更多格式。
 
 **Section sources**
-- [lib/app.js:202-234](file://lib/app.js#L202-L234)
+- [lib/app.js:202-234](../../../../../lib/app.js#L202-L234)
 
 ## 依赖关系分析
 `lib/app.js` 并不直接操作 JSON 文件和单元格地址细节，而是把复杂实现下沉：
@@ -296,16 +296,16 @@ graph LR
 - `tools.js` 是更高一层的 AI 工具绑定与格式化层，不负责具体业务状态。
 
 **图示来源**
-- [lib/app.js:1-15](file://lib/app.js#L1-L15)
-- [lib/sheet.js:1-10](file://lib/sheet.js#L1-L10)
-- [lib/cells.js:1-10](file://lib/cells.js#L1-L10)
-- [tools.js:1-20](file://tools.js#L1-L20)
+- [lib/app.js:1-15](../../../../../lib/app.js#L1-L15)
+- [lib/sheet.js:1-10](../../../../../lib/sheet.js#L1-L10)
+- [lib/cells.js:1-10](../../../../../lib/cells.js#L1-L10)
+- [tools.js:1-20](../../../../../tools.js#L1-L20)
 
 **Section sources**
-- [lib/app.js:1-20](file://lib/app.js#L1-L20)
-- [lib/sheet.js:1-20](file://lib/sheet.js#L1-L20)
-- [lib/cells.js:1-20](file://lib/cells.js#L1-L20)
-- [tools.js:1-20](file://tools.js#L1-L20)
+- [lib/app.js:1-20](../../../../../lib/app.js#L1-L20)
+- [lib/sheet.js:1-20](../../../../../lib/sheet.js#L1-L20)
+- [lib/cells.js:1-20](../../../../../lib/cells.js#L1-L20)
+- [tools.js:1-20](../../../../../tools.js#L1-L20)
 
 ## 性能与批量写入
 - **Store 缓存策略**：`getStore()` 维护进程级单例；`configure` 在目录相同时复用现有实例。这意味着多次调用共享同一份内存快照，不需要重复读取 JSON。
@@ -329,9 +329,9 @@ flowchart TD
 [此图为概念流程图，不直接映射特定源码结构]
 
 **Section sources**
-- [lib/app.js:5-20](file://lib/app.js#L5-L20)
-- [lib/store.js:110-175](file://lib/store.js#L110-L175)
-- [lib/txn.js:1-30](file://lib/txn.js#L1-L30)
+- [lib/app.js:5-20](../../../../../lib/app.js#L5-L20)
+- [lib/store.js:110-175](../../../../../lib/store.js#L110-L175)
+- [lib/txn.js:1-30](../../../../../lib/txn.js#L1-L30)
 
 ## 错误处理与故障排查
 `lib/app.js` 主要使用 `codedError` 构造结构化错误，常见错误代码与触发场景如下：
@@ -354,10 +354,10 @@ flowchart TD
 - 看到 `PERSIST_FAILED`：检查磁盘权限、可用空间和 `DSH_HOME` 指向的数据目录。
 
 **Section sources**
-- [lib/app.js:23-49](file://lib/app.js#L23-L49)
-- [lib/app.js:120-180](file://lib/app.js#L120-L180)
-- [lib/errors.js:1-29](file://lib/errors.js#L1-L29)
-- [tools.js:200-260](file://tools.js#L200-L260)
+- [lib/app.js:23-49](../../../../../lib/app.js#L23-L49)
+- [lib/app.js:120-180](../../../../../lib/app.js#L120-L180)
+- [lib/errors.js:1-29](../../../../../lib/errors.js#L1-L29)
+- [tools.js:200-260](../../../../../tools.js#L200-L260)
 
 ## 常见调用场景示例
 以下内容仅描述调用结构和返回语义，不提供源码内容。可结合源码位置理解实现。
@@ -371,9 +371,9 @@ flowchart TD
   - `max_cells`：可选，限制返回单元格数量。
 - 返回字段包括 `sheet_id`、`sheet_name`、`worksheet`、`cells`、`total`、`return_rows`、`return_cols`、`returned`、`range`。
 - 代码参考：
-  - [opReadCells 实现](file://lib/app.js#L92-L100)
-  - [effectiveWorksheet](file://lib/app.js#L53-L64)
-  - [resolveSheet](file://lib/app.js#L23-L49)
+  - [opReadCells 实现](../../../../../lib/app.js#L92-L100)
+  - [effectiveWorksheet](../../../../../lib/app.js#L53-L64)
+  - [resolveSheet](../../../../../lib/app.js#L23-L49)
 
 ### 设置单元格范围
 - 调用方式：`op_set_cells`。
@@ -384,8 +384,8 @@ flowchart TD
   - `expect_rev`：可选，防止覆盖他人更新。
 - 返回字段包括 `sheet_id`、`sheet_name`、`updated_at`、`rev`、`worksheet`、`written`、`cleared`。
 - 代码参考：
-  - [opSetCells 实现](file://lib/app.js#L102-L110)
-  - [commit 提交](file://lib/app.js#L68-L82)
+  - [opSetCells 实现](../../../../../lib/app.js#L102-L110)
+  - [commit 提交](../../../../../lib/app.js#L68-L82)
 
 ### 清空区域
 - 调用方式：`op_clear_range`。
@@ -395,7 +395,7 @@ flowchart TD
   - `expect_rev`：可选。
 - 返回字段包括 `cleared`、`range` 以及标准 `sheetMeta`。
 - 代码参考：
-  - [opClearRange 实现](file://lib/app.js#L112-L118)
+  - [opClearRange 实现](../../../../../lib/app.js#L112-L118)
 
 ### 创建工作表
 - 调用方式：`op_create_worksheet`。
@@ -405,7 +405,7 @@ flowchart TD
   - `expect_rev`：可选。
 - 返回字段包括 `worksheet`、`worksheet_id` 以及 `sheetMeta`。
 - 代码参考：
-  - [opCreateWorksheet 实现](file://lib/app.js#L120-L126)
+  - [opCreateWorksheet 实现](../../../../../lib/app.js#L120-L126)
 
 ### 删除工作表
 - 调用方式：`op_delete_worksheet`。
@@ -415,7 +415,7 @@ flowchart TD
   - `expect_rev`：可选。
 - 返回字段包含 `worksheet` 及 `sheetMeta`。
 - 代码参考：
-  - [opDeleteWorksheet 实现](file://lib/app.js#L128-L134)
+  - [opDeleteWorksheet 实现](../../../../../lib/app.js#L128-L134)
 
 ### 插入行
 - 调用方式：`op_insert_rows`。
@@ -425,34 +425,34 @@ flowchart TD
   - `worksheet`、`expect_rev`。
 - 返回字段包含 `count`、`start`。
 - 代码参考：
-  - [opInsertRows 实现](file://lib/app.js#L136-L146)
+  - [opInsertRows 实现](../../../../../lib/app.js#L136-L146)
 
 ### 删除行
 - 调用方式：`op_delete_rows`。
 - 常用输入：`start_row`、`count`、`worksheet`、`expect_rev`。
 - 返回字段包含 `count`、`start`。
 - 代码参考：
-  - [opDeleteRows 实现](file://lib/app.js#L148-L158)
+  - [opDeleteRows 实现](../../../../../lib/app.js#L148-L158)
 
 ### 插入列
 - 调用方式：`op_insert_columns`。
 - 常用输入：`start_col`（如 A、B）、`count`、`worksheet`、`expect_rev`。
 - 列标识非法时抛出 `INVALID_ARGS`。
 - 代码参考：
-  - [opInsertColumns 实现](file://lib/app.js#L160-L172)
+  - [opInsertColumns 实现](../../../../../lib/app.js#L160-L172)
 
 ### 删除列
 - 调用方式：`op_delete_columns`。
 - 常用输入：`start_col`、`count`、`worksheet`、`expect_rev`。
 - 列标识非法时抛出 `INVALID_ARGS`。
 - 代码参考：
-  - [opDeleteColumns 实现](file://lib/app.js#L174-L186)
+  - [opDeleteColumns 实现](../../../../../lib/app.js#L174-L186)
 
 ### 创建表格
 - 调用方式：`op_create_sheet`。
 - 特点：不需要传入 `sheet_id`；返回新表格的 `sheet_id`、`name`、`rev`。
 - 代码参考：
-  - [opCreateSheet 实现](file://lib/app.js#L188-L192)
+  - [opCreateSheet 实现](../../../../../lib/app.js#L188-L192)
 
 ### 导入电子表格
 - 调用方式：`op_import_spreadsheet`。
@@ -462,10 +462,10 @@ flowchart TD
   - 通过 `createUniqueSheet` 生成唯一名称表格。
   - 返回 `source_path`、`source_kind`、`workshops` 明细、整体截断标志。
 - 代码参考：
-  - [opImportSpreadsheet 实现](file://lib/app.js#L196-L234)
+  - [opImportSpreadsheet 实现](../../../../../lib/app.js#L196-L234)
 
 **Section sources**
-- [lib/app.js:84-234](file://lib/app.js#L84-L234)
+- [lib/app.js:84-234](../../../../../lib/app.js#L84-L234)
 
 ## 结论
 `lib/app.js` 是整个 AI 表格能力的枢纽。它把三类重要逻辑清晰分层：
@@ -479,8 +479,8 @@ flowchart TD
 - 遇到 `SHEET_NOT_FOUND`、`SHEET_REQUIRED`、`INVALID_ARGS`、`REV_CONFLICT` 时按错误语义修正输入或重试。
 
 **Section sources**
-- [lib/app.js:1-234](file://lib/app.js#L1-L234)
-- [lib/store.js:1-175](file://lib/store.js#L1-L175)
-- [lib/sheet.js:1-120](file://lib/sheet.js#L1-L120)
-- [lib/errors.js:1-29](file://lib/errors.js#L1-L29)
-- [tools.js:1-60](file://tools.js#L1-L60)
+- [lib/app.js:1-234](../../../../../lib/app.js#L1-L234)
+- [lib/store.js:1-175](../../../../../lib/store.js#L1-L175)
+- [lib/sheet.js:1-120](../../../../../lib/sheet.js#L1-L120)
+- [lib/errors.js:1-29](../../../../../lib/errors.js#L1-L29)
+- [tools.js:1-60](../../../../../tools.js#L1-L60)

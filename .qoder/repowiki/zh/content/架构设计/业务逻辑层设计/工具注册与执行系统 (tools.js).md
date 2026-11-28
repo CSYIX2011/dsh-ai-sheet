@@ -2,12 +2,12 @@
 
 <cite>
 **本文引用的文件**   
-- [tools.js](file://tools.js)
-- [index.js](file://index.js)
-- [lib/app.js](file://lib/app.js)
-- [lib/txn.js](file://lib/txn.js)
-- [lib/errors.js](file://lib/errors.js)
-- [test/tools.test.mjs](file://test/tools.test.mjs)
+- [tools.js](../../../../../../tools.js)
+- [index.js](../../../../../../index.js)
+- [lib/app.js](../../../../../../lib/app.js)
+- [lib/txn.js](../../../../../../lib/txn.js)
+- [lib/errors.js](../../../../../../lib/errors.js)
+- [test/tools.test.mjs](../../../../../../test/tools.test.mjs)
 </cite>
 
 ## 目录
@@ -61,20 +61,20 @@ graph TB
 ```
 
 **图表来源**
-- [tools.js:1-30](file://tools.js#L1-L30)
-- [index.js:1-40](file://index.js#L1-L40)
-- [lib/app.js:1-20](file://lib/app.js#L1-L20)
-- [lib/txn.js:1-20](file://lib/txn.js#L1-L20)
-- [lib/errors.js:1-10](file://lib/errors.js#L1-L10)
-- [test/tools.test.mjs:1-20](file://test/tools.test.mjs#L1-L20)
+- [tools.js:1-30](../../../../../../tools.js#L1-L30)
+- [index.js:1-40](../../../../../../index.js#L1-L40)
+- [lib/app.js:1-20](../../../../../../lib/app.js#L1-L20)
+- [lib/txn.js:1-20](../../../../../../lib/txn.js#L1-L20)
+- [lib/errors.js:1-10](../../../../../../lib/errors.js#L1-L10)
+- [test/tools.test.mjs:1-20](../../../../../../test/tools.test.mjs#L1-L20)
 
 **章节来源**
-- [tools.js:1-60](file://tools.js#L1-L60)
-- [index.js:1-60](file://index.js#L1-L60)
-- [lib/app.js:1-60](file://lib/app.js#L1-L60)
-- [lib/txn.js:1-40](file://lib/txn.js#L1-L40)
-- [lib/errors.js:1-29](file://lib/errors.js#L1-L29)
-- [test/tools.test.mjs:1-60](file://test/tools.test.mjs#L1-L60)
+- [tools.js:1-60](../../../../../../tools.js#L1-L60)
+- [index.js:1-60](../../../../../../index.js#L1-L60)
+- [lib/app.js:1-60](../../../../../../lib/app.js#L1-L60)
+- [lib/txn.js:1-40](../../../../../../lib/txn.js#L1-L40)
+- [lib/errors.js:1-29](../../../../../../lib/errors.js#L1-L29)
+- [test/tools.test.mjs:1-60](../../../../../../test/tools.test.mjs#L1-L60)
 
 ## 核心组件总览
 
@@ -92,9 +92,9 @@ graph TB
 | `apply(ctx)` | `tools.js` | DSH 插件入口，完成工具注册、提示词章节注入、活跃上下文注入、清理函数返回。 |
 
 **章节来源**
-- [tools.js:1-60](file://tools.js#L1-L60)
-- [tools.js:200-220](file://tools.js#L200-L220)
-- [test/tools.test.mjs:40-85](file://test/tools.test.mjs#L40-L85)
+- [tools.js:1-60](../../../../../../tools.js#L1-L60)
+- [tools.js:200-220](../../../../../../tools.js#L200-L220)
+- [test/tools.test.mjs:40-85](../../../../../../test/tools.test.mjs#L40-L85)
 
 ## 架构总览
 
@@ -131,10 +131,10 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [tools.js:160-220](file://tools.js#L160-L220)
-- [tools.js:260-320](file://tools.js#L260-L320)
-- [lib/app.js:120-180](file://lib/app.js#L120-L180)
-- [lib/txn.js:1-40](file://lib/txn.js#L1-L40)
+- [tools.js:160-220](../../../../../../tools.js#L160-L220)
+- [tools.js:260-320](../../../../../../tools.js#L260-L320)
+- [lib/app.js:120-180](../../../../../../lib/app.js#L120-L180)
+- [lib/txn.js:1-40](../../../../../../lib/txn.js#L1-L40)
 
 ## DSH 集成：命名空间、注入与上下文
 
@@ -153,8 +153,8 @@ sequenceDiagram
 这种解耦方式使得 UI 与 Host 可以在 `index.js` 中管理静态文件和 API，而工具语义由 `tools.js` 统一管理。
 
 **章节来源**
-- [tools.js:1-12](file://tools.js#L1-L12)
-- [index.js:1-25](file://index.js#L1-L25)
+- [tools.js:1-12](../../../../../../tools.js#L1-L12)
+- [index.js:1-25](../../../../../../index.js#L1-L25)
 
 ### `apply` 注册的工具数量和上下文
 
@@ -168,7 +168,7 @@ sequenceDiagram
 这构成 DSH 对工具的生命周期契约：注册后可在后续工具调用中被调用，且能通过 system prompt 影响 LLM 的调度策略。
 
 **章节来源**
-- [test/tools.test.mjs:40-85](file://test/tools.test.mjs#L40-L85)
+- [test/tools.test.mjs:40-85](../../../../../../test/tools.test.mjs#L40-L85)
 
 ## 参数验证 Schema 设计模式
 
@@ -204,9 +204,9 @@ sequenceDiagram
 - AI 调用的输出稳定、可预测，便于下游逻辑解析。
 
 **章节来源**
-- [tools.js:12-70](file://tools.js#L12-L70)
-- [tools.js:260-340](file://tools.js#L260-L340)
-- [test/tools.test.mjs:40-90](file://test/tools.test.mjs#L40-L90)
+- [tools.js:12-70](../../../../../../tools.js#L12-L70)
+- [tools.js:260-340](../../../../../../tools.js#L260-L340)
+- [test/tools.test.mjs:40-90](../../../../../../test/tools.test.mjs#L40-L90)
 
 ## 工具函数分类与组织
 
@@ -264,8 +264,8 @@ sequenceDiagram
 - `rollback_sheet_transaction`：放弃事务，恢复起点状态。
 
 **章节来源**
-- [tools.js:250-700](file://tools.js#L250-L700)
-- [lib/app.js:100-200](file://lib/app.js#L100-L200)
+- [tools.js:250-700](../../../../../../tools.js#L250-L700)
+- [lib/app.js:100-200](../../../../../../lib/app.js#L100-L200)
 
 ## 渲染器与响应格式化
 
@@ -286,7 +286,7 @@ sequenceDiagram
 所有渲染函数遵循同一规则：优先说明数据主体，再补充 `pending`、`truncated` 等辅助标记，以便模型判断是否需要调整后续调用。
 
 **章节来源**
-- [tools.js:70-160](file://tools.js#L70-L160)
+- [tools.js:70-160](../../../../../../tools.js#L70-L160)
 
 ## 关键装饰器深入分析
 
@@ -309,8 +309,8 @@ flowchart TD
 ```
 
 **图表来源**
-- [tools.js:140-160](file://tools.js#L140-L160)
-- [lib/errors.js:1-20](file://lib/errors.js#L1-L20)
+- [tools.js:140-160](../../../../../../tools.js#L140-L160)
+- [lib/errors.js:1-20](../../../../../../lib/errors.js#L1-L20)
 
 关键语义：
 
@@ -336,8 +336,8 @@ flowchart TD
 ```
 
 **图表来源**
-- [tools.js:150-190](file://tools.js#L150-L190)
-- [lib/txn.js:1-60](file://lib/txn.js#L1-L60)
+- [tools.js:150-190](../../../../../../tools.js#L150-L190)
+- [lib/txn.js:1-60](../../../../../../lib/txn.js#L1-L60)
 
 重要特性：
 
@@ -362,8 +362,8 @@ flowchart TD
 ```
 
 **图表来源**
-- [tools.js:201-210](file://tools.js#L201-L210)
-- [lib/txn.js:80-140](file://lib/txn.js#L80-L140)
+- [tools.js:201-210](../../../../../../tools.js#L201-L210)
+- [lib/txn.js:80-140](../../../../../../lib/txn.js#L80-L140)
 
 关键点：
 
@@ -381,8 +381,8 @@ flowchart TD
 这非常重要，因为同一进程中可能有多个 AI 调用源共享同一个 Node.js 进程内存，事务不能相互覆盖或误读。
 
 **章节来源**
-- [tools.js:140-210](file://tools.js#L140-L210)
-- [lib/txn.js:1-30](file://lib/txn.js#L1-L30)
+- [tools.js:140-210](../../../../../../tools.js#L140-L210)
+- [lib/txn.js:1-30](../../../../../../lib/txn.js#L1-L30)
 
 ## toolGuard 的统一错误处理模式
 
@@ -411,8 +411,8 @@ flowchart TD
 - `TXN_ABORTED` 让模型知道事务链断裂，需要重新开始。
 
 **章节来源**
-- [tools.js:140-170](file://tools.js#L140-L170)
-- [lib/errors.js:1-29](file://lib/errors.js#L1-L29)
+- [tools.js:140-170](../../../../../../tools.js#L140-L170)
+- [lib/errors.js:1-29](../../../../../../lib/errors.js#L1-L29)
 
 ## 工具注册流程图与执行决策树
 
@@ -429,15 +429,15 @@ flowchart TD
 ```
 
 **图表来源**
-- [index.js:240-310](file://index.js#L240-L310)
-- [tools.js:1-20](file://tools.js#L1-L20)
-- [tools.js:250-270](file://tools.js#L250-L270)
-- [test/tools.test.mjs:60-95](file://test/tools.test.mjs#L60-L95)
+- [index.js:240-310](../../../../../../index.js#L240-L310)
+- [tools.js:1-20](../../../../../../tools.js#L1-L20)
+- [tools.js:250-270](../../../../../../tools.js#L250-L270)
+- [test/tools.test.mjs:60-95](../../../../../../test/tools.test.mjs#L60-L95)
 
 **章节来源**
-- [tools.js:240-280](file://tools.js#L240-L280)
-- [index.js:240-320](file://index.js#L240-L320)
-- [test/tools.test.mjs:60-100](file://test/tools.test.mjs#L60-L100)
+- [tools.js:240-280](../../../../../../tools.js#L240-L280)
+- [index.js:240-320](../../../../../../index.js#L240-L320)
+- [test/tools.test.mjs:60-100](../../../../../../test/tools.test.mjs#L60-L100)
 
 ### 执行决策树
 
@@ -457,8 +457,8 @@ flowchart TD
 ```
 
 **图表来源**
-- [tools.js:150-210](file://tools.js#L150-L210)
-- [lib/txn.js:1-80](file://lib/txn.js#L1-L80)
+- [tools.js:150-210](../../../../../../tools.js#L150-L210)
+- [lib/txn.js:1-80](../../../../../../lib/txn.js#L1-L80)
 
 ## 依赖关系分析
 
@@ -486,14 +486,14 @@ graph LR
 ```
 
 **图表来源**
-- [tools.js:1-30](file://tools.js#L1-L30)
-- [tools.js:200-220](file://tools.js#L200-L220)
-- [tools.js:250-780](file://tools.js#L250-L780)
+- [tools.js:1-30](../../../../../../tools.js#L1-L30)
+- [tools.js:200-220](../../../../../../tools.js#L200-L220)
+- [tools.js:250-780](../../../../../../tools.js#L250-L780)
 
 **章节来源**
-- [tools.js:1-30](file://tools.js#L1-L30)
-- [tools.js:200-220](file://tools.js#L200-L220)
-- [tools.js:700-880](file://tools.js#L700-L880)
+- [tools.js:1-30](../../../../../../tools.js#L1-L30)
+- [tools.js:200-220](../../../../../../tools.js#L200-L220)
+- [tools.js:700-880](../../../../../../tools.js#L700-L880)
 
 ## 扩展指南：添加新工具的实现规范
 
@@ -520,7 +520,7 @@ graph LR
 - `opReadCells`
 
 **章节来源**
-- [lib/app.js:90-200](file://lib/app.js#L90-L200)
+- [lib/app.js:90-200](../../../../../../lib/app.js#L90-L200)
 
 ### 步骤二：在 `tools.js` 中添加工具定义
 
@@ -559,8 +559,8 @@ graph LR
 - 错误路径能够产生带 `code` 的异常。
 
 **章节来源**
-- [tools.js:250-780](file://tools.js#L250-L780)
-- [test/tools.test.mjs:60-150](file://test/tools.test.mjs#L60-L150)
+- [tools.js:250-780](../../../../../../tools.js#L250-L780)
+- [test/tools.test.mjs:60-150](../../../../../../test/tools.test.mjs#L60-L150)
 
 ## 性能与一致性特征
 
@@ -575,9 +575,9 @@ graph LR
 | 单次写入原子性 | 每个 `op*` 都通过 `commit` 一次替换 sheet 数据 | 避免中间状态被观察。 |
 
 **章节来源**
-- [lib/txn.js:1-60](file://lib/txn.js#L1-L60)
-- [lib/app.js:40-100](file://lib/app.js#L40-L100)
-- [tools.js:520-700](file://tools.js#L520-L700)
+- [lib/txn.js:1-60](../../../../../../lib/txn.js#L1-L60)
+- [lib/app.js:40-100](../../../../../../lib/app.js#L40-L100)
+- [tools.js:520-700](../../../../../../tools.js#L520-L700)
 
 ## 故障排查要点
 
@@ -602,9 +602,9 @@ graph LR
 5. 检查所有错误是否包含 `code`，并优先使用 `lib/errors.js` 的错误构造函数。
 
 **章节来源**
-- [test/tools.test.mjs:60-150](file://test/tools.test.mjs#L60-L150)
-- [lib/errors.js:1-29](file://lib/errors.js#L1-L29)
-- [tools.js:140-220](file://tools.js#L140-L220)
+- [test/tools.test.mjs:60-150](../../../../../../test/tools.test.mjs#L60-L150)
+- [lib/errors.js:1-29](../../../../../../lib/errors.js#L1-L29)
+- [tools.js:140-220](../../../../../../tools.js#L140-L220)
 
 ## 结论
 

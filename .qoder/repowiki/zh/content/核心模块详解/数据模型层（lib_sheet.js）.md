@@ -2,11 +2,11 @@
 
 <cite>
 **本文引用的文件**   
-- [lib/sheet.js](file://lib/sheet.js)
-- [lib/cells.js](file://lib/cells.js)
-- [test/sheet.test.mjs](file://test/sheet.test.mjs)
-- [index.js](file://index.js)
-- [client.js](file://client.js)
+- [lib/sheet.js](../../../../../lib/sheet.js)
+- [lib/cells.js](../../../../../lib/cells.js)
+- [test/sheet.test.mjs](../../../../../test/sheet.test.mjs)
+- [index.js](../../../../../index.js)
+- [client.js](../../../../../client.js)
 </cite>
 
 ## 目录
@@ -41,14 +41,14 @@ flowchart TD
 ```
 
 **图表来源**   
-- [index.js:1-80](file://index.js#L1-L80)
-- [lib/sheet.js:1-20](file://lib/sheet.js#L1-L20)
-- [lib/cells.js:1-20](file://lib/cells.js#L1-L20)
+- [index.js:1-80](../../../../../index.js#L1-L80)
+- [lib/sheet.js:1-20](../../../../../lib/sheet.js#L1-L20)
+- [lib/cells.js:1-20](../../../../../lib/cells.js#L1-L20)
 
 **分节来源**   
-- [index.js:1-60](file://index.js#L1-L60)
-- [client.js:1-40](file://client.js#L1-L40)
-- [lib/sheet.js:1-20](file://lib/sheet.js#L1-L20)
+- [index.js:1-60](../../../../../index.js#L1-L60)
+- [client.js:1-40](../../../../../client.js#L1-L40)
+- [lib/sheet.js:1-20](../../../../../lib/sheet.js#L1-L20)
 
 ## v3 存储格式与双轨制架构
 v3 存储采用双轨制：
@@ -81,10 +81,10 @@ v3 存储采用双轨制：
 这种设计避免了每次读取都把二维 cellData 展开成 A1 记法的扁平键，也避免了每次写把扁平结构重新打包成二维结构，形成稳定的读优与写简组合。
 
 **分节来源**   
-- [lib/sheet.js:1-12](file://lib/sheet.js#L1-L12)
-- [lib/sheet.js:116-170](file://lib/sheet.js#L116-L170)
-- [lib/sheet.js:325-390](file://lib/sheet.js#L325-L390)
-- [test/sheet.test.mjs:20-30](file://test/sheet.test.mjs#L20-L30)
+- [lib/sheet.js:1-12](../../../../../lib/sheet.js#L1-L12)
+- [lib/sheet.js:116-170](../../../../../lib/sheet.js#L116-L170)
+- [lib/sheet.js:325-390](../../../../../lib/sheet.js#L325-L390)
+- [test/sheet.test.mjs:20-30](../../../../../test/sheet.test.mjs#L20-L30)
 
 ## 常量配置：行列上限与预留空间策略
 v3 模型通过常量集中管理 Excel 对齐策略和成长预留：
@@ -103,8 +103,8 @@ v3 模型通过常量集中管理 Excel 对齐策略和成长预留：
 这些常量的意义在于：导入外部电子表格时不会立刻创建接近上限的巨大二维结构；写入后会按实际使用区域加上固定余量再增长；最终仍被截断到 Excel 可表示范围。
 
 **分节来源**   
-- [lib/sheet.js:9-16](file://lib/sheet.js#L9-L16)
-- [lib/cells.js:4-7](file://lib/cells.js#L4-L7)
+- [lib/sheet.js:9-16](../../../../../lib/sheet.js#L9-L16)
+- [lib/cells.js:4-7](../../../../../lib/cells.js#L4-L7)
 
 ## 向后兼容的 normalize 版本升级流程
 normalize 负责把原始数据归一化为内部结构，支持两条主要分支：
@@ -127,13 +127,13 @@ flowchart TD
 ```
 
 **图表来源**   
-- [lib/sheet.js:172-200](file://lib/sheet.js#L172-L200)
-- [lib/sheet.js:202-226](file://lib/sheet.js#L202-L226)
+- [lib/sheet.js:172-200](../../../../../lib/sheet.js#L172-L200)
+- [lib/sheet.js:202-226](../../../../../lib/sheet.js#L202-L226)
 
 **分节来源**   
-- [lib/sheet.js:172-200](file://lib/sheet.js#L172-L200)
-- [lib/sheet.js:202-226](file://lib/sheet.js#L202-L226)
-- [test/sheet.test.mjs:102-121](file://test/sheet.test.mjs#L102-L121)
+- [lib/sheet.js:172-200](../../../../../lib/sheet.js#L172-L200)
+- [lib/sheet.js:202-226](../../../../../lib/sheet.js#L202-L226)
+- [test/sheet.test.mjs:102-121](../../../../../test/sheet.test.mjs#L102-L121)
 
 ## buildSnapshot 与 toStoredV3 的数据转换
 ### buildSnapshot：扁平镜像 → Univer snapshot
@@ -176,13 +176,13 @@ sequenceDiagram
 ```
 
 **图表来源**   
-- [lib/sheet.js:202-226](file://lib/sheet.js#L202-L226)
-- [lib/sheet.js:116-148](file://lib/sheet.js#L116-L148)
-- [lib/sheet.js:172-200](file://lib/sheet.js#L172-L200)
+- [lib/sheet.js:202-226](../../../../../lib/sheet.js#L202-L226)
+- [lib/sheet.js:116-148](../../../../../lib/sheet.js#L116-L148)
+- [lib/sheet.js:172-200](../../../../../lib/sheet.js#L172-L200)
 
 **分节来源**   
-- [lib/sheet.js:116-148](file://lib/sheet.js#L116-L148)
-- [lib/sheet.js:202-226](file://lib/sheet.js#L202-L226)
+- [lib/sheet.js:116-148](../../../../../lib/sheet.js#L116-L148)
+- [lib/sheet.js:202-226](../../../../../lib/sheet.js#L202-L226)
 
 ## 尺寸优化：usedRange 与 fitSize
 ### usedRange 已用区域算法
@@ -209,12 +209,12 @@ flowchart TD
 ```
 
 **图表来源**   
-- [lib/sheet.js:41-57](file://lib/sheet.js#L41-L57)
+- [lib/sheet.js:41-57](../../../../../lib/sheet.js#L41-L57)
 
 **分节来源**   
-- [lib/sheet.js:32-57](file://lib/sheet.js#L32-L57)
-- [lib/sheet.js:138-147](file://lib/sheet.js#L138-L147)
-- [lib/sheet.js:228-270](file://lib/sheet.js#L228-L270)
+- [lib/sheet.js:32-57](../../../../../lib/sheet.js#L32-L57)
+- [lib/sheet.js:138-147](../../../../../lib/sheet.js#L138-L147)
+- [lib/sheet.js:228-270](../../../../../lib/sheet.js#L228-L270)
 
 ## 纯函数式工作表操作规范
 所有公开工作表操作均遵循“输入一个 sheet 数据对象，返回新的数据对象”的原则，核心副作用（持久化）由上层 store 完成。下面是各函数的输入输出契约。
@@ -285,16 +285,16 @@ flowchart TD
 ```
 
 **图表来源**   
-- [lib/sheet.js:390-450](file://lib/sheet.js#L390-L450)
-- [lib/sheet.js:452-520](file://lib/sheet.js#L452-L520)
-- [lib/sheet.js:522-567](file://lib/sheet.js#L522-L567)
+- [lib/sheet.js:390-450](../../../../../lib/sheet.js#L390-L450)
+- [lib/sheet.js:452-520](../../../../../lib/sheet.js#L452-L520)
+- [lib/sheet.js:522-567](../../../../../lib/sheet.js#L522-L567)
 
 **分节来源**   
-- [lib/sheet.js:390-450](file://lib/sheet.js#L390-L450)
-- [lib/sheet.js:452-520](file://lib/sheet.js#L452-L520)
-- [lib/sheet.js:522-567](file://lib/sheet.js#L522-L567)
-- [lib/sheet.js:569-580](file://lib/sheet.js#L569-L580)
-- [test/sheet.test.mjs:31-101](file://test/sheet.test.mjs#L31-L101)
+- [lib/sheet.js:390-450](../../../../../lib/sheet.js#L390-L450)
+- [lib/sheet.js:452-520](../../../../../lib/sheet.js#L452-L520)
+- [lib/sheet.js:522-567](../../../../../lib/sheet.js#L522-L567)
+- [lib/sheet.js:569-580](../../../../../lib/sheet.js#L569-L580)
+- [test/sheet.test.mjs:31-101](../../../../../test/sheet.test.mjs#L31-L101)
 
 ## cellText 统一序列化规则与公式前缀约定
 cellText 用于把不同运行时值转换为统一文本，其规则如下：
@@ -318,11 +318,11 @@ cellText 用于把不同运行时值转换为统一文本，其规则如下：
 因此，公式不应依赖 `v` 字段来识别；判断时应检查 `f` 是否存在、或扁平值是否以 `=` 开头。
 
 **分节来源**   
-- [lib/sheet.js:17-26](file://lib/sheet.js#L17-L26)
-- [lib/sheet.js:60-74](file://lib/sheet.js#L60-L74)
-- [lib/sheet.js:116-148](file://lib/sheet.js#L116-L148)
-- [lib/sheet.js:407-419](file://lib/sheet.js#L407-L419)
-- [test/sheet.test.mjs:36-51](file://test/sheet.test.mjs#L36-L51)
+- [lib/sheet.js:17-26](../../../../../lib/sheet.js#L17-L26)
+- [lib/sheet.js:60-74](../../../../../lib/sheet.js#L60-L74)
+- [lib/sheet.js:116-148](../../../../../lib/sheet.js#L116-L148)
+- [lib/sheet.js:407-419](../../../../../lib/sheet.js#L407-L419)
+- [test/sheet.test.mjs:36-51](../../../../../test/sheet.test.mjs#L36-L51)
 
 ## 与 cells.js 地址解析器的协作关系
 `lib/cells.js` 提供纯地址工具，不与业务状态耦合；`lib/sheet.js` 通过导入复用这些能力：
@@ -350,13 +350,13 @@ graph LR
 ```
 
 **图表来源**   
-- [lib/cells.js:4-59](file://lib/cells.js#L4-L59)
-- [lib/sheet.js:10-11](file://lib/sheet.js#L10-L11)
+- [lib/cells.js:4-59](../../../../../lib/cells.js#L4-L59)
+- [lib/sheet.js:10-11](../../../../../lib/sheet.js#L10-L11)
 
 **分节来源**   
-- [lib/cells.js:4-59](file://lib/cells.js#L4-L59)
-- [lib/sheet.js:10-11](file://lib/sheet.js#L10-L11)
-- [lib/sheet.js:390-450](file://lib/sheet.js#L390-L450)
+- [lib/cells.js:4-59](../../../../../lib/cells.js#L4-L59)
+- [lib/sheet.js:10-11](../../../../../lib/sheet.js#L10-L11)
+- [lib/sheet.js:390-450](../../../../../lib/sheet.js#L390-L450)
 
 ## 依赖关系与架构图
 整体数据流围绕 `sheet.js` 构建：
@@ -381,18 +381,18 @@ graph TB
 ```
 
 **图表来源**   
-- [index.js:1-80](file://index.js#L1-L80)
-- [client.js:1-40](file://client.js#L1-L40)
-- [lib/sheet.js:1-17](file://lib/sheet.js#L1-L17)
-- [lib/cells.js:1-12](file://lib/cells.js#L1-L12)
-- [test/sheet.test.mjs:1-15](file://test/sheet.test.mjs#L1-L15)
+- [index.js:1-80](../../../../../index.js#L1-L80)
+- [client.js:1-40](../../../../../client.js#L1-L40)
+- [lib/sheet.js:1-17](../../../../../lib/sheet.js#L1-L17)
+- [lib/cells.js:1-12](../../../../../lib/cells.js#L1-L12)
+- [test/sheet.test.mjs:1-15](../../../../../test/sheet.test.mjs#L1-L15)
 
 **分节来源**   
-- [index.js:1-80](file://index.js#L1-L80)
-- [client.js:1-60](file://client.js#L1-L60)
-- [lib/sheet.js:1-200](file://lib/sheet.js#L1-L200)
-- [lib/cells.js:1-59](file://lib/cells.js#L1-L59)
-- [test/sheet.test.mjs:1-121](file://test/sheet.test.mjs#L1-L121)
+- [index.js:1-80](../../../../../index.js#L1-L80)
+- [client.js:1-60](../../../../../client.js#L1-L60)
+- [lib/sheet.js:1-200](../../../../../lib/sheet.js#L1-L200)
+- [lib/cells.js:1-59](../../../../../lib/cells.js#L1-L59)
+- [test/sheet.test.mjs:1-121](../../../../../test/sheet.test.mjs#L1-L121)
 
 ## 性能考量与最佳实践
 ### 避免深拷贝宿主机型
@@ -417,10 +417,10 @@ sheet.js 中大多数操作并不直接修改传入的 sheet 数据对象，而�
 - 空的快照行对象在删除后被剪枝，减少 JSON 体积。
 
 **分节来源**   
-- [lib/sheet.js:66-74](file://lib/sheet.js#L66-L74)
-- [lib/sheet.js:400-449](file://lib/sheet.js#L400-L449)
-- [lib/sheet.js:452-519](file://lib/sheet.js#L452-L519)
-- [lib/sheet.js:423-449](file://lib/sheet.js#L423-L449)
+- [lib/sheet.js:66-74](../../../../../lib/sheet.js#L66-L74)
+- [lib/sheet.js:400-449](../../../../../lib/sheet.js#L400-L449)
+- [lib/sheet.js:452-519](../../../../../lib/sheet.js#L452-L519)
+- [lib/sheet.js:423-449](../../../../../lib/sheet.js#L423-L449)
 
 ## 故障排查指南
 | 症状 | 可能原因 | 排查建议 |
@@ -438,11 +438,11 @@ sheet.js 中大多数操作并不直接修改传入的 sheet 数据对象，而�
 | 单测失败但肉眼正常 | normalize 读取到的活动表不等于预期 | 检查 `raw.active` 是否在 worksheets 的 id 集合中 |
 
 **分节来源**   
-- [lib/sheet.js:172-226](file://lib/sheet.js#L172-L226)
-- [lib/sheet.js:272-287](file://lib/sheet.js#L272-L287)
-- [lib/sheet.js:390-450](file://lib/sheet.js#L390-L450)
-- [lib/sheet.js:452-519](file://lib/sheet.js#L452-L519)
-- [lib/sheet.js:522-580](file://lib/sheet.js#L522-L580)
+- [lib/sheet.js:172-226](../../../../../lib/sheet.js#L172-L226)
+- [lib/sheet.js:272-287](../../../../../lib/sheet.js#L272-L287)
+- [lib/sheet.js:390-450](../../../../../lib/sheet.js#L390-L450)
+- [lib/sheet.js:452-519](../../../../../lib/sheet.js#L452-L519)
+- [lib/sheet.js:522-580](../../../../../lib/sheet.js#L522-L580)
 
 ## 结论
 v3 数据模型的核心价值在于把两个容易相互污染的职责解耦：渲染事实来源由 `snapshot` 维护，读写便捷性由扁平 `worksheets[].cells` 保障；同时通过 normalize 和 toStoredV3 实现 v2 → v3 的一次性升级。常量配置使系统始终对齐 Excel 的上限，并在写入后留下固定缓冲。整套工作表操作保持纯函数式输入输出，配合 address parsing 工具、增量更新、浅克隆和范围限制，兼顾了正确性、可测试性和可扩展性。

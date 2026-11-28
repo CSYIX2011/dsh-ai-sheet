@@ -2,11 +2,11 @@
 
 <cite>
 **本文引用的文件**
-- [lib/import/pdf.js](file://lib/import/pdf.js)
-- [lib/import/document.js](file://lib/import/document.js)
-- [lib/import/shared.js](file://lib/import/shared.js)
-- [lib/cells.js](file://lib/cells.js)
-- [package.json](file://package.json)
+- [lib/import/pdf.js](../../../../../lib/import/pdf.js)
+- [lib/import/document.js](../../../../../lib/import/document.js)
+- [lib/import/shared.js](../../../../../lib/import/shared.js)
+- [lib/cells.js](../../../../../lib/cells.js)
+- [package.json](../../../../../package.json)
 </cite>
 
 ## 目录
@@ -32,8 +32,8 @@
 - 当前未实现跨页表格合并或头部重复检测逻辑。
 
 **章节来源**
-- [lib/import/pdf.js:1-110](file://lib/import/pdf.js#L1-L110)
-- [lib/import/document.js:1-53](file://lib/import/document.js#L1-L53)
+- [lib/import/pdf.js:1-110](../../../../../lib/import/pdf.js#L1-L110)
+- [lib/import/document.js:1-53](../../../../../lib/import/document.js#L1-L53)
 
 ## 项目结构
 PDF 相关代码集中在 `lib/import` 下，并与通用导入能力、单元格地址工具共享。
@@ -49,16 +49,16 @@ graph TB
 ```
 
 图表来源
-- [lib/import/document.js:1-53](file://lib/import/document.js#L1-L53)
-- [lib/import/pdf.js:1-110](file://lib/import/pdf.js#L1-L110)
-- [lib/import/shared.js:1-131](file://lib/import/shared.js#L1-L131)
-- [lib/cells.js:1-59](file://lib/cells.js#L1-L59)
-- [package.json:35-55](file://package.json#L35-L55)
+- [lib/import/document.js:1-53](../../../../../lib/import/document.js#L1-L53)
+- [lib/import/pdf.js:1-110](../../../../../lib/import/pdf.js#L1-L110)
+- [lib/import/shared.js:1-131](../../../../../lib/import/shared.js#L1-L131)
+- [lib/cells.js:1-59](../../../../../lib/cells.js#L1-L59)
+- [package.json:35-55](../../../../../package.json#L35-L55)
 
 **章节来源**
-- [lib/import/document.js:1-53](file://lib/import/document.js#L1-L53)
-- [lib/import/shared.js:1-131](file://lib/import/shared.js#L1-L131)
-- [package.json:1-67](file://package.json#L1-L67)
+- [lib/import/document.js:1-53](../../../../../lib/import/document.js#L1-L53)
+- [lib/import/shared.js:1-131](../../../../../lib/import/shared.js#L1-L131)
+- [package.json:1-67](../../../../../package.json#L1-L67)
 
 ## 核心组件
 - PDF 解析器：负责加载 PDF、读取页面文本、聚类行与列、拼接表格数据结构。
@@ -67,10 +67,10 @@ graph TB
 - 单元格地址工具：在行/列索引与“A1”记法之间转换，供生成单元格键值。
 
 **章节来源**
-- [lib/import/pdf.js:1-110](file://lib/import/pdf.js#L1-L110)
-- [lib/import/document.js:1-53](file://lib/import/document.js#L1-L53)
-- [lib/import/shared.js:1-131](file://lib/import/shared.js#L1-L131)
-- [lib/cells.js:1-59](file://lib/cells.js#L1-L59)
+- [lib/import/pdf.js:1-110](../../../../../lib/import/pdf.js#L1-L110)
+- [lib/import/document.js:1-53](../../../../../lib/import/document.js#L1-L53)
+- [lib/import/shared.js:1-131](../../../../../lib/import/shared.js#L1-L131)
+- [lib/cells.js:1-59](../../../../../lib/cells.js#L1-L59)
 
 ## 架构总览
 PDF 表格解析的整体调用顺序如下。
@@ -101,9 +101,9 @@ sequenceDiagram
 ```
 
 图表来源
-- [lib/import/document.js:1-53](file://lib/import/document.js#L1-L53)
-- [lib/import/pdf.js:66-110](file://lib/import/pdf.js#L66-L110)
-- [package.json:35-55](file://package.json#L35-L55)
+- [lib/import/document.js:1-53](../../../../../lib/import/document.js#L1-L53)
+- [lib/import/pdf.js:66-110](../../../../../lib/import/pdf.js#L66-L110)
+- [package.json:35-55](../../../../../package.json#L35-L55)
 
 ## 详细组件分析
 
@@ -129,7 +129,7 @@ flowchart TD
 ```
 
 图表来源
-- [lib/import/pdf.js:66-110](file://lib/import/pdf.js#L66-L110)
+- [lib/import/pdf.js:66-110](../../../../../lib/import/pdf.js#L66-L110)
 
 关键点：
 - 页面文本项来源于 PDF.js，因此 PDF 的坐标系、字符宽度等由底层库决定。
@@ -137,7 +137,7 @@ flowchart TD
 - 文档生命周期通过 `finally` 释放资源，降低大文档解析后的内存残留风险。
 
 **章节来源**
-- [lib/import/pdf.js:66-110](file://lib/import/pdf.js#L66-L110)
+- [lib/import/pdf.js:66-110](../../../../../lib/import/pdf.js#L66-L110)
 
 ### 页面扫描算法：行聚类与列切分
 - **行聚类**：将同一页的所有文本项按 `y` 坐标归并；若与已有行距离不超过容差，则加入该行。
@@ -163,7 +163,7 @@ flowchart TD
 ```
 
 图表来源
-- [lib/import/pdf.js:8-35](file://lib/import/pdf.js#L8-L35)
+- [lib/import/pdf.js:8-35](../../../../../lib/import/pdf.js#L8-L35)
 
 复杂度说明（单页，n 个文本项）：
 - 行聚类：线性扫描 + 查找第一个匹配行的数组操作，近似 O(n·k)，其中 k 为行数，通常远小于 n。
@@ -172,7 +172,7 @@ flowchart TD
 - 整体约 O(n log n) 受排序主导，空间 O(n) 暂存行与单元格。
 
 **章节来源**
-- [lib/import/pdf.js:8-35](file://lib/import/pdf.js#L8-L35)
+- [lib/import/pdf.js:8-35](../../../../../lib/import/pdf.js#L8-L35)
 
 ### 表格识别：行列边界检测与区域划分
 - **行判定**：只要一行切出至少两个非空单元格，即被视为潜在表格行。
@@ -200,7 +200,7 @@ flowchart TD
 ```
 
 图表来源
-- [lib/import/pdf.js:37-63](file://lib/import/pdf.js#L37-L63)
+- [lib/import/pdf.js:37-63](../../../../../lib/import/pdf.js#L37-L63)
 
 要点：
 - 表格检测不依赖边框线，而依赖“密集的多行网格行为”。
@@ -208,7 +208,7 @@ flowchart TD
 - 该算法对“规整表格+稳定行高、列距”效果最好；复杂排版需先转换为可编辑表格以提高成功率。
 
 **章节来源**
-- [lib/import/pdf.js:37-63](file://lib/import/pdf.js#L37-L63)
+- [lib/import/pdf.js:37-63](../../../../../lib/import/pdf.js#L37-L63)
 
 ### 坐标系统与单位
 - PDF.js `textItems` 提供 `transform` 数组，其第 4、5 个分量分别对应 x、y 坐标；width 字段表示字符宽度。
@@ -222,7 +222,7 @@ flowchart TD
 注意：这两个参数目前硬编码在解析器内部，不是运行时可配置接口。
 
 **章节来源**
-- [lib/import/pdf.js:6-10](file://lib/import/pdf.js#L6-L10)
+- [lib/import/pdf.js:6-10](../../../../../lib/import/pdf.js#L6-L10)
 
 ### 跨页表格合并与头部重复检测
 - **跨页合并**：当前实现是对每页独立执行 `pageToRows → rowsToTables`，然后将各页结果串联。这意味着同一张表格若被多页分割，会被当作多个候选表格，而不是自动合并。
@@ -235,7 +235,7 @@ flowchart TD
 - 合并优先级规则：当相邻候选表格具有相同列数与相似头部时触发合并。
 
 **章节来源**
-- [lib/import/pdf.js:86-105](file://lib/import/pdf.js#L86-L105)
+- [lib/import/pdf.js:86-105](../../../../../lib/import/pdf.js#L86-L105)
 
 ### 非表格内容过滤与噪音清理
 - **空项清理**：直接跳过 `str` 为空或仅含空格的文本项，减少噪声行。
@@ -244,8 +244,8 @@ flowchart TD
 - **不可见/无意义片段**：由于直接消费 PDF.js 输出的 `textItems`，无法单独剔除水印、批注、隐藏层等；这类内容应优先通过源 PDF 质量或预处理解决。
 
 **章节来源**
-- [lib/import/pdf.js:8-63](file://lib/import/pdf.js#L8-L63)
-- [lib/import/shared.js:90-121](file://lib/import/shared.js#L90-L121)
+- [lib/import/pdf.js:8-63](../../../../../lib/import/pdf.js#L8-L63)
+- [lib/import/shared.js:90-121](../../../../../lib/import/shared.js#L90-L121)
 
 ## 依赖关系分析
 - `pdfjs-dist`：提供 PDF 文档加载、页面与文本内容解析。
@@ -262,13 +262,13 @@ graph LR
 ```
 
 图表来源
-- [lib/import/shared.js:1-131](file://lib/import/shared.js#L1-L131)
-- [lib/cells.js:1-59](file://lib/cells.js#L1-L59)
-- [lib/import/pdf.js:1-110](file://lib/import/pdf.js#L1-L110)
+- [lib/import/shared.js:1-131](../../../../../lib/import/shared.js#L1-L131)
+- [lib/cells.js:1-59](../../../../../lib/cells.js#L1-L59)
+- [lib/import/pdf.js:1-110](../../../../../lib/import/pdf.js#L1-L110)
 
 **章节来源**
-- [lib/import/document.js:1-53](file://lib/import/document.js#L1-L53)
-- [package.json:35-55](file://package.json#L35-L55)
+- [lib/import/document.js:1-53](../../../../../lib/import/document.js#L1-L53)
+- [package.json:35-55](../../../../../package.json#L35-L55)
 
 ## 性能与内存特性
 - 文件读取：采用同步方式一次性载入整个 PDF 字节到内存；适用于中大小可编辑 PDF。
@@ -287,9 +287,9 @@ graph LR
 这些值在通用导入层生效，PDF 解析结果也会经历相同裁剪流程。
 
 **章节来源**
-- [lib/import/shared.js:13-31](file://lib/import/shared.js#L13-L31)
-- [lib/import/shared.js:90-121](file://lib/import/shared.js#L90-L121)
-- [lib/import/pdf.js:86-110](file://lib/import/pdf.js#L86-L110)
+- [lib/import/shared.js:13-31](../../../../../lib/import/shared.js#L13-L31)
+- [lib/import/shared.js:90-121](../../../../../lib/import/shared.js#L90-L121)
+- [lib/import/pdf.js:86-110](../../../../../lib/import/pdf.js#L86-L110)
 
 ## 配置参数说明
 
@@ -320,8 +320,8 @@ graph LR
 - 在外部封装层增加重试与提示机制，当结果为空时引导用户更换来源格式。
 
 **章节来源**
-- [lib/import/pdf.js:6-10](file://lib/import/pdf.js#L6-L10)
-- [lib/import/shared.js:13-31](file://lib/import/shared.js#L13-L31)
+- [lib/import/pdf.js:6-10](../../../../../lib/import/pdf.js#L6-L10)
+- [lib/import/shared.js:13-31](../../../../../lib/import/shared.js#L13-L31)
 
 ## 故障排查指南
 
@@ -340,7 +340,7 @@ graph LR
 - 将来可在解析器中开放 ROW_TOL 与 COL_GAP 参数并进行灰度测试。
 
 **章节来源**
-- [lib/import/document.js:36-50](file://lib/import/document.js#L36-L50)
+- [lib/import/document.js:36-50](../../../../../lib/import/document.js#L36-L50)
 
 ### 读取 PDF 失败
 **现象**：抛出类似“读取 PDF 失败：……”的错误。
@@ -356,7 +356,7 @@ graph LR
 - 捕获 error.message 并展示给用户。
 
 **章节来源**
-- [lib/import/pdf.js:86-95](file://lib/import/pdf.js#L86-L95)
+- [lib/import/pdf.js:86-95](../../../../../lib/import/pdf.js#L86-L95)
 
 ### 结果被截断
 **现象**：返回表格带有“truncated=true”，并且预览较少。
@@ -371,7 +371,7 @@ graph LR
 - 在上层应用对用户显示截断提醒。
 
 **章节来源**
-- [lib/import/shared.js:90-121](file://lib/import/shared.js#L90-L121)
+- [lib/import/shared.js:90-121](../../../../../lib/import/shared.js#L90-L121)
 
 ### 多语言支持
 - 当前实现只提取并拼接 `textItems.str`，不依赖特定语言模型，因此理论上支持任意能由 PDF.js 正确渲染的语言。
@@ -379,7 +379,7 @@ graph LR
 - 建议在 PDF.js 配置开启系统字体，帮助更好地还原复杂字体下的文本结构。
 
 **章节来源**
-- [lib/import/pdf.js:86-95](file://lib/import/pdf.js#L86-L95)
+- [lib/import/pdf.js:86-95](../../../../../lib/import/pdf.js#L86-L95)
 
 ## 结论
 本 PDF 表格解析模块以轻量、稳定的思路实现：利用 PDF.js 提供的结构化文本数据，结合简单的坐标聚类与常见列数估计完成表格发现。它在可编辑 PDF 上表现稳健，但在扫描图、跨页长表和复杂排版场景下需要额外优化。
@@ -391,6 +391,6 @@ graph LR
 4. 为非表格段落与干扰文本提供更细粒度的分类标签，便于上层 AI 决策是否丢弃或保留。
 
 **章节来源**
-- [lib/import/pdf.js:1-110](file://lib/import/pdf.js#L1-L110)
-- [lib/import/document.js:1-53](file://lib/import/document.js#L1-L53)
-- [lib/import/shared.js:1-131](file://lib/import/shared.js#L1-L131)
+- [lib/import/pdf.js:1-110](../../../../../lib/import/pdf.js#L1-L110)
+- [lib/import/document.js:1-53](../../../../../lib/import/document.js#L1-L53)
+- [lib/import/shared.js:1-131](../../../../../lib/import/shared.js#L1-L131)

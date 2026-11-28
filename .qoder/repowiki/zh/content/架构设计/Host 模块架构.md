@@ -2,12 +2,12 @@
 
 <cite>
 **本文引用的文件**   
-- [index.js](file://index.js)
-- [client.js](file://client.js)
-- [lib/app.js](file://lib/app.js)
-- [tools.js](file://tools.js)
-- [web/index.html](file://web/index.html)
-- [package.json](file://package.json)
+- [index.js](../../../../../index.js)
+- [client.js](../../../../../client.js)
+- [lib/app.js](../../../../../lib/app.js)
+- [tools.js](../../../../../tools.js)
+- [web/index.html](../../../../../web/index.html)
+- [package.json](../../../../../package.json)
 </cite>
 
 ## 目录
@@ -59,16 +59,16 @@ graph TB
 ```
 
 **图表来源**
-- [index.js:1-200](file://index.js#L1-L200)
-- [index.js:201-413](file://index.js#L201-L413)
-- [lib/app.js:1-200](file://lib/app.js#L1-L200)
-- [web/index.html:1-13](file://web/index.html#L1-L13)
-- [package.json:1-67](file://package.json#L1-L67)
+- [index.js:1-200](../../../../../index.js#L1-L200)
+- [index.js:201-413](../../../../../index.js#L201-L413)
+- [lib/app.js:1-200](../../../../../lib/app.js#L1-L200)
+- [web/index.html:1-13](../../../../../web/index.html#L1-L13)
+- [package.json:1-67](../../../../../package.json#L1-L67)
 
 **章节来源**
-- [index.js:1-120](file://index.js#L1-L120)
-- [lib/app.js:1-20](file://lib/app.js#L1-L20)
-- [package.json:1-67](file://package.json#L1-L67)
+- [index.js:1-120](../../../../../index.js#L1-L120)
+- [lib/app.js:1-20](../../../../../lib/app.js#L1-L20)
+- [package.json:1-67](../../../../../package.json#L1-L67)
 
 ## 核心组件
 ### 索引插件 Host：`index.js`
@@ -96,10 +96,10 @@ graph TB
   API 路由将内部抛出的错误转换为带 `error`、可选 `code`、`currentRev` 的 JSON；400+ 类正常日志警告，500+ 类记录 warning，未发送响应头时使用 destroy 保护连接。
 
 **章节来源**
-- [index.js:12-120](file://index.js#L12-L120)
-- [index.js:121-200](file://index.js#L121-L200)
-- [index.js:201-358](file://index.js#L201-L358)
-- [index.js:359-413](file://index.js#L359-L413)
+- [index.js:12-120](../../../../../index.js#L12-L120)
+- [index.js:121-200](../../../../../index.js#L121-L200)
+- [index.js:201-358](../../../../../index.js#L201-L358)
+- [index.js:359-413](../../../../../index.js#L359-L413)
 
 ### 表格业务层：`lib/app.js`
 - **数据目录**  
@@ -126,14 +126,14 @@ flowchart TD
 ```
 
 **图表来源**
-- [lib/app.js:24-90](file://lib/app.js#L24-L90)
-- [lib/app.js:91-200](file://lib/app.js#L91-L200)
+- [lib/app.js:24-90](../../../../../lib/app.js#L24-L90)
+- [lib/app.js:91-200](../../../../../lib/app.js#L91-L200)
 
 **章节来源**
-- [lib/app.js:1-20](file://lib/app.js#L1-L20)
-- [lib/app.js:24-90](file://lib/app.js#L24-L90)
-- [lib/app.js:91-200](file://lib/app.js#L91-L200)
-- [lib/app.js:201-234](file://lib/app.js#L201-L234)
+- [lib/app.js:1-20](../../../../../lib/app.js#L1-L20)
+- [lib/app.js:24-90](../../../../../lib/app.js#L24-L90)
+- [lib/app.js:91-200](../../../../../lib/app.js#L91-L200)
+- [lib/app.js:201-234](../../../../../lib/app.js#L201-L234)
 
 ### 侧边栏 UI：`client.js`
 - **模块包装**  
@@ -178,20 +178,20 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [client.js:10-30](file://client.js#L10-L30)
-- [client.js:150-220](file://client.js#L150-L220)
-- [client.js:201-240](file://client.js#L201-L240)
-- [index.js:220-280](file://index.js#L220-L280)
+- [client.js:10-30](../../../../../client.js#L10-L30)
+- [client.js:150-220](../../../../../client.js#L150-L220)
+- [client.js:201-240](../../../../../client.js#L201-L240)
+- [index.js:220-280](../../../../../index.js#L220-L280)
 
 **章节来源**
-- [client.js:1-200](file://client.js#L1-L200)
-- [client.js:201-523](file://client.js#L201-L523)
+- [client.js:1-200](../../../../../client.js#L1-L200)
+- [client.js:201-523](../../../../../client.js#L201-L523)
 
 ### 网页应用入口：`web/index.html`
 这是一个简单的 HTML 壳，载入 Vite 构建产物脚本与样式，并将 DOM 根节点挂载到 `#root`。真正的 SPA 逻辑在 `web/assets` 下，由 Host 静态服务返回。
 
 **章节来源**
-- [web/index.html:1-13](file://web/index.html#L1-L13)
+- [web/index.html:1-13](../../../../../web/index.html#L1-L13)
 
 ## 架构总览
 下图展示从外部浏览器和 DSH 前端到 Host 内部的核心交互：
@@ -213,10 +213,10 @@ graph TB
 ```
 
 **图表来源**
-- [index.js:201-358](file://index.js#L201-L358)
-- [client.js:10-30](file://client.js#L10-L30)
-- [client.js:201-350](file://client.js#L201-L350)
-- [web/index.html:1-13](file://web/index.html#L1-L13)
+- [index.js:201-358](../../../../../index.js#L201-L358)
+- [client.js:10-30](../../../../../client.js#L10-L30)
+- [client.js:201-350](../../../../../client.js#L201-L350)
+- [web/index.html:1-13](../../../../../web/index.html#L1-L13)
 
 ## 详细组件分析
 
@@ -261,13 +261,13 @@ flowchart TD
 ```
 
 **图表来源**
-- [index.js:60-120](file://index.js#L60-L120)
-- [index.js:300-413](file://index.js#L300-L413)
+- [index.js:60-120](../../../../../index.js#L60-L120)
+- [index.js:300-413](../../../../../index.js#L300-L413)
 
 **章节来源**
-- [index.js:12-120](file://index.js#L12-L120)
-- [index.js:201-358](file://index.js#L201-L358)
-- [index.js:359-413](file://index.js#L359-L413)
+- [index.js:12-120](../../../../../index.js#L12-L120)
+- [index.js:201-358](../../../../../index.js#L201-L358)
+- [index.js:359-413](../../../../../index.js#L359-L413)
 
 #### 错误处理策略
 1. **静态资源路径攻击防护**  
@@ -286,9 +286,9 @@ flowchart TD
    如果 `headersSent` 为假则写错误响应；否则销毁流避免状态不一致。
 
 **章节来源**
-- [index.js:80-120](file://index.js#L80-L120)
-- [index.js:150-200](file://index.js#L150-L200)
-- [index.js:300-413](file://index.js#L300-L413)
+- [index.js:80-120](../../../../../index.js#L80-L120)
+- [index.js:150-200](../../../../../index.js#L150-L200)
+- [index.js:300-413](../../../../../index.js#L300-L413)
 
 #### 安全验证机制
 - **身份验证**：未发现 JWT、Cookie、Token 或其他登录态检查。
@@ -334,10 +334,10 @@ classDiagram
 ```
 
 **图表来源**
-- [index.js:12-120](file://index.js#L12-L120)
-- [index.js:201-413](file://index.js#L201-L413)
-- [lib/app.js:1-20](file://lib/app.js#L1-L20)
-- [client.js:1-30](file://client.js#L1-L30)
+- [index.js:12-120](../../../../../index.js#L12-L120)
+- [index.js:201-413](../../../../../index.js#L201-L413)
+- [lib/app.js:1-20](../../../../../lib/app.js#L1-L20)
+- [client.js:1-30](../../../../../client.js#L1-L30)
 
 ### 客户端侧边栏 UI：`client.js`
 #### 组件结构
@@ -381,12 +381,12 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [client.js:1-30](file://client.js#L1-L30)
-- [client.js:400-523](file://client.js#L400-L523)
+- [client.js:1-30](../../../../../client.js#L1-L30)
+- [client.js:400-523](../../../../../client.js#L400-L523)
 
 **章节来源**
-- [client.js:1-200](file://client.js#L1-L200)
-- [client.js:201-523](file://client.js#L201-L523)
+- [client.js:1-200](../../../../../client.js#L1-L200)
+- [client.js:201-523](../../../../../client.js#L201-L523)
 
 ### Host 层桥接策略
 Host 层在“HTTP 入口 → 内部业务”之间扮演三层角色：
@@ -400,8 +400,8 @@ Host 层在“HTTP 入口 → 内部业务”之间扮演三层角色：
 该设计将网络细节与表格数据操作解耦，使 `tools.js` 和 web 前端都可以复用同样的业务封装。
 
 **章节来源**
-- [index.js:300-413](file://index.js#L300-L413)
-- [lib/app.js:24-200](file://lib/app.js#L24-L200)
+- [index.js:300-413](../../../../../index.js#L300-L413)
+- [lib/app.js:24-200](../../../../../lib/app.js#L24-L200)
 
 ### 客户端与服务端交互协议
 - **协议形态**：纯 HTTP + JSON。
@@ -432,9 +432,9 @@ Host 层在“HTTP 入口 → 内部业务”之间扮演三层角色：
 但上述仅为概念建议，当前代码并未实现。
 
 **章节来源**
-- [client.js:150-240](file://client.js#L150-L240)
-- [index.js:220-358](file://index.js#L220-L358)
-- [package.json:40-67](file://package.json#L40-L67)
+- [client.js:150-240](../../../../../client.js#L150-L240)
+- [index.js:220-358](../../../../../index.js#L220-L358)
+- [package.json:40-67](../../../../../package.json#L40-L67)
 
 ## 依赖关系分析
 - `index.js` 依赖：
@@ -469,16 +469,16 @@ graph LR
 ```
 
 **图表来源**
-- [index.js:12-18](file://index.js#L12-L18)
-- [lib/app.js:1-20](file://lib/app.js#L1-L20)
-- [tools.js:10-30](file://tools.js#L10-L30)
-- [web/index.html:1-13](file://web/index.html#L1-L13)
-- [package.json:1-67](file://package.json#L1-L67)
+- [index.js:12-18](../../../../../index.js#L12-L18)
+- [lib/app.js:1-20](../../../../../lib/app.js#L1-L20)
+- [tools.js:10-30](../../../../../tools.js#L10-L30)
+- [web/index.html:1-13](../../../../../web/index.html#L1-L13)
+- [package.json:1-67](../../../../../package.json#L1-L67)
 
 **章节来源**
-- [index.js:12-18](file://index.js#L12-L18)
-- [lib/app.js:1-20](file://lib/app.js#L1-L20)
-- [tools.js:1-30](file://tools.js#L1-L30)
+- [index.js:12-18](../../../../../index.js#L12-L18)
+- [lib/app.js:1-20](../../../../../lib/app.js#L1-L20)
+- [tools.js:1-30](../../../../../tools.js#L1-L30)
 
 ## 性能与容量特性
 - **请求体上限**：默认 40 MiB，防止大附件或恶意请求耗尽内存。
@@ -497,23 +497,23 @@ graph LR
 ## 故障排查指南
 | 现象 | 可能原因 | 定位位置与建议 |
 |---|---|---|
-| 打开 `/ai-sheet/` 返回 503 | `web` 未构建，或构建产物缺失。 | [index.js:150-200](file://index.js#L150-L200)，按提示运行构建命令。 |
-| 打开表格返回“还未可用访问地址” | DSH `webServer.getOrigin()` 未就绪或返回空。 | [index.js:240-270](file://index.js#L240-L270)。检查 DSH 端口与前置代理。 |
-| 打开表格返回 403 | 配置中 `openInBrowser=false`。 | [index.js:240-270](file://index.js#L240-L270)，调整插件配置。 |
-| 打开某个表格返回 404 | 请求 `sheet_id` 对应的表格不存在。 | [index.js:240-270](file://index.js#L240-L270)。确认先创建或传入正确 id。 |
-| 复制地址失败 | 浏览器不允许剪贴板写入，或页面不在可信环境。 | [client.js:201-240](file://client.js#L201-L240)。手动复制地址。 |
-| 设置自定义地址保存失败 | `/api/ai-sheet/settings` 请求异常。 | [client.js:201-350](file://client.js#L201-L350) 与 [index.js:201-240](file://index.js#L201-L240)。检查 network 日志。 |
-| 接口报 404 | 路径或方法未被路由匹配。 | [index.js:330-413](file://index.js#L330-L413)。确认请求前缀、路径与 HTTP 方法。 |
-| 修改表格返回版本冲突 | 更新时 `baseRev` 与其他客户端不同。 | [index.js:280-320](file://index.js#L280-L320)，重新加载 state 后再写入。 |
-| 编辑器刷新后数据丢失 | 编辑过程中存在并发写未重试乐观并发。 | [index.js:280-320](file://index.js#L280-L320)，结合 `currentRev` 重试或重建状态。 |
-| 系统无法打开浏览器 | 平台命令不可用，或安全软件拦截。 | [index.js:40-60](file://index.js#L40-L60)；Windows/macOS/Linux 命令不同。 |
+| 打开 `/ai-sheet/` 返回 503 | `web` 未构建，或构建产物缺失。 | [index.js:150-200](../../../../../index.js#L150-L200)，按提示运行构建命令。 |
+| 打开表格返回“还未可用访问地址” | DSH `webServer.getOrigin()` 未就绪或返回空。 | [index.js:240-270](../../../../../index.js#L240-L270)。检查 DSH 端口与前置代理。 |
+| 打开表格返回 403 | 配置中 `openInBrowser=false`。 | [index.js:240-270](../../../../../index.js#L240-L270)，调整插件配置。 |
+| 打开某个表格返回 404 | 请求 `sheet_id` 对应的表格不存在。 | [index.js:240-270](../../../../../index.js#L240-L270)。确认先创建或传入正确 id。 |
+| 复制地址失败 | 浏览器不允许剪贴板写入，或页面不在可信环境。 | [client.js:201-240](../../../../../client.js#L201-L240)。手动复制地址。 |
+| 设置自定义地址保存失败 | `/api/ai-sheet/settings` 请求异常。 | [client.js:201-350](../../../../../client.js#L201-L350) 与 [index.js:201-240](../../../../../index.js#L201-L240)。检查 network 日志。 |
+| 接口报 404 | 路径或方法未被路由匹配。 | [index.js:330-413](../../../../../index.js#L330-L413)。确认请求前缀、路径与 HTTP 方法。 |
+| 修改表格返回版本冲突 | 更新时 `baseRev` 与其他客户端不同。 | [index.js:280-320](../../../../../index.js#L280-L320)，重新加载 state 后再写入。 |
+| 编辑器刷新后数据丢失 | 编辑过程中存在并发写未重试乐观并发。 | [index.js:280-320](../../../../../index.js#L280-L320)，结合 `currentRev` 重试或重建状态。 |
+| 系统无法打开浏览器 | 平台命令不可用，或安全软件拦截。 | [index.js:40-60](../../../../../index.js#L40-L60)；Windows/macOS/Linux 命令不同。 |
 
 **章节来源**
-- [index.js:40-60](file://index.js#L40-L60)
-- [index.js:150-200](file://index.js#L150-L200)
-- [index.js:240-320](file://index.js#L240-L320)
-- [index.js:330-413](file://index.js#L330-L413)
-- [client.js:201-350](file://client.js#L201-L350)
+- [index.js:40-60](../../../../../index.js#L40-L60)
+- [index.js:150-200](../../../../../index.js#L150-L200)
+- [index.js:240-320](../../../../../index.js#L240-L320)
+- [index.js:330-413](../../../../../index.js#L330-L413)
+- [client.js:201-350](../../../../../client.js#L201-L350)
 
 ## 结论
 Host 模块是一个典型的“宿主适配层”：
@@ -561,7 +561,7 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [index.js:201-280](file://index.js#L201-L280)
-- [index.js:281-413](file://index.js#L281-L413)
-- [lib/app.js:8-20](file://lib/app.js#L8-L20)
-- [client.js:201-260](file://client.js#L201-L260)
+- [index.js:201-280](../../../../../index.js#L201-L280)
+- [index.js:281-413](../../../../../index.js#L281-L413)
+- [lib/app.js:8-20](../../../../../lib/app.js#L8-L20)
+- [client.js:201-260](../../../../../client.js#L201-L260)

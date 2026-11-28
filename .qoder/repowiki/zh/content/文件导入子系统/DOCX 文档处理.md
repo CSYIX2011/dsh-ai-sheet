@@ -2,15 +2,15 @@
 
 <cite>
 **本文引用的文件**   
-- [lib/import/document.js](file://lib/import/document.js)
-- [lib/import/html-table.js](file://lib/import/html-table.js)
-- [lib/import/shared.js](file://lib/import/shared.js)
-- [lib/import/pdf.js](file://lib/import/pdf.js)
-- [lib/cells.js](file://lib/cells.js)
-- [lib/sheet.js](file://lib/sheet.js)
-- [lib/app.js](file://lib/app.js)
-- [package.json](file://package.json)
-- [test/import.test.mjs](file://test/import.test.mjs)
+- [lib/import/document.js](../../../../../lib/import/document.js)
+- [lib/import/html-table.js](../../../../../lib/import/html-table.js)
+- [lib/import/shared.js](../../../../../lib/import/shared.js)
+- [lib/import/pdf.js](../../../../../lib/import/pdf.js)
+- [lib/cells.js](../../../../../lib/cells.js)
+- [lib/sheet.js](../../../../../lib/sheet.js)
+- [lib/app.js](../../../../../lib/app.js)
+- [package.json](../../../../../package.json)
+- [test/import.test.mjs](../../../../../test/import.test.mjs)
 </cite>
 
 ## 目录
@@ -49,14 +49,14 @@ graph TB
 ```
 
 **图表来源**
-- [lib/import/document.js:1-53](file://lib/import/document.js#L1-L53)
-- [lib/import/html-table.js:1-48](file://lib/import/html-table.js#L1-L48)
-- [lib/import/shared.js:1-131](file://lib/import/shared.js#L1-L131)
-- [package.json:1-67](file://package.json#L1-L67)
+- [lib/import/document.js:1-53](../../../../../lib/import/document.js#L1-L53)
+- [lib/import/html-table.js:1-48](../../../../../lib/import/html-table.js#L1-L48)
+- [lib/import/shared.js:1-131](../../../../../lib/import/shared.js#L1-L131)
+- [package.json:1-67](../../../../../package.json#L1-L67)
 
 **章节来源**
-- [lib/import/document.js:1-53](file://lib/import/document.js#L1-L53)
-- [package.json:1-67](file://package.json#L1-L67)
+- [lib/import/document.js:1-53](../../../../../lib/import/document.js#L1-L53)
+- [package.json:1-67](../../../../../package.json#L1-L67)
 
 ## 核心处理管线
 `.docx` 文档的处理由以下阶段组成：
@@ -101,16 +101,16 @@ sequenceDiagram
 ```
 
 **图表来源**
-- [lib/app.js:202-234](file://lib/app.js#L202-L234)
-- [lib/import/document.js:10-53](file://lib/import/document.js#L10-L53)
-- [lib/import/html-table.js:1-48](file://lib/import/html-table.js#L1-L48)
-- [lib/import/shared.js:27-131](file://lib/import/shared.js#L27-L131)
+- [lib/app.js:202-234](../../../../../lib/app.js#L202-L234)
+- [lib/import/document.js:10-53](../../../../../lib/import/document.js#L10-L53)
+- [lib/import/html-table.js:1-48](../../../../../lib/import/html-table.js#L1-L48)
+- [lib/import/shared.js:27-131](../../../../../lib/import/shared.js#L27-L131)
 
 **章节来源**
-- [lib/app.js:202-234](file://lib/app.js#L202-L234)
-- [lib/import/document.js:1-53](file://lib/import/document.js#L1-L53)
-- [lib/import/html-table.js:1-48](file://lib/import/html-table.js#L1-L48)
-- [lib/import/shared.js:1-131](file://lib/import/shared.js#L1-L131)
+- [lib/app.js:202-234](../../../../../lib/app.js#L202-L234)
+- [lib/import/document.js:1-53](../../../../../lib/import/document.js#L1-L53)
+- [lib/import/html-table.js:1-48](../../../../../lib/import/html-table.js#L1-L48)
+- [lib/import/shared.js:1-131](../../../../../lib/import/shared.js#L1-L131)
 
 ## 基于 mammoth 的 Word 表格解析
 ### 动态依赖加载
@@ -132,11 +132,11 @@ flowchart TD
 ```
 
 **图表来源**
-- [lib/import/document.js:10-28](file://lib/import/document.js#L10-L28)
+- [lib/import/document.js:10-28](../../../../../lib/import/document.js#L10-L28)
 
 **章节来源**
-- [lib/import/document.js:10-28](file://lib/import/document.js#L10-L28)
-- [package.json:33-41](file://package.json#L33-L41)
+- [lib/import/document.js:10-28](../../../../../lib/import/document.js#L10-L28)
+- [package.json:33-41](../../../../../package.json#L33-L41)
 
 ### 与 Word 内部 XML 的关系
 DOCX 本质上是 ZIP 包，其中 `word/document.xml` 描述了段落、表格、单元格等内容。项目的文件识别逻辑会在 ZIP 尾部寻找该条目名来判断一个未知扩展名文件是否可能为 DOCX。但实际的 DOCX 解析并不直接使用 `xml-js`、`cheerio` 或其他 XML 解析器；XML 树被 `mammoth` 隐式消费。因此，当前实现无法直接从 `word/document.xml` 的自定义属性、样式引用符、表格边框元素或图片关系中提取结构化样式数据。
@@ -150,8 +150,8 @@ DOCX 本质上是 ZIP 包，其中 `word/document.xml` 描述了段落、表格�
 目前没有证据表明项目已经实现了该层 XML 级解析。
 
 **章节来源**
-- [lib/import/shared.js:47-71](file://lib/import/shared.js#L47-L71)
-- [lib/import/document.js:15-25](file://lib/import/document.js#L15-L25)
+- [lib/import/shared.js:47-71](../../../../../lib/import/shared.js#L47-L71)
+- [lib/import/document.js:15-25](../../../../../lib/import/document.js#L15-L25)
 
 ## HTML 到电子表格的单元格重建
 HTML 解析阶段依赖 `node-html-parser` 解析 HTML DOM，然后对每个 `<table>` 独立处理。其核心是 `tableToCells`：
@@ -184,7 +184,7 @@ flowchart TD
 ```
 
 **图表来源**
-- [lib/import/html-table.js:10-37](file://lib/import/html-table.js#L10-L37)
+- [lib/import/html-table.js:10-37](../../../../../lib/import/html-table.js#L10-L37)
 
 ### 单元格地址与坐标转换
 `addr` 来自 `lib/cells.js`，它将 `(行, 列)` 坐标转换为 A1 风格的单元格地址。相反方向由 `parseAddr` 提供，用于 `clampTable` 判断某个地址对应的行列值，决定它是否超过导入上限。
@@ -201,7 +201,7 @@ flowchart TD
 当 HTML 表格包含复杂布局时，mamnmoth 输出的结构可能变化；如果 HTML 中没有明确 `colspan`/`rowspan`，则合并区域不会被重建，而只是逐格填值。当前逻辑不会“推断” Word 的视觉合并关系，只会忠实还原 HTML 属性。
 
 **章节来源**
-- [lib/import/html-table.js:1-48](file://lib/import/html-table.js#L1-L48)
+- [lib/import/html-table.js:1-48](../../../../../lib/import/html-table.js#L1-L48)
 - [lib/cells.js:未展开]
 
 ## 安全边界、裁剪与资源上限
@@ -237,13 +237,13 @@ flowchart TD
 ```
 
 **图表来源**
-- [lib/import/shared.js:89-114](file://lib/import/shared.js#L89-L114)
+- [lib/import/shared.js:89-114](../../../../../lib/import/shared.js#L89-L114)
 
 **章节来源**
-- [lib/import/shared.js:8-14](file://lib/import/shared.js#L8-L14)
-- [lib/import/shared.js:27-36](file://lib/import/shared.js#L27-L36)
-- [lib/import/shared.js:89-114](file://lib/import/shared.js#L89-L114)
-- [lib/import/shared.js:118-120](file://lib/import/shared.js#L118-L120)
+- [lib/import/shared.js:8-14](../../../../../lib/import/shared.js#L8-L14)
+- [lib/import/shared.js:27-36](../../../../../lib/import/shared.js#L27-L36)
+- [lib/import/shared.js:89-114](../../../../../lib/import/shared.js#L89-L114)
+- [lib/import/shared.js:118-120](../../../../../lib/import/shared.js#L118-L120)
 
 ## 工作表组织与导入结果
 `readDocumentTables` 返回的是一个抽象的表格描述，而不是直接把每个 DOCX 表格写进工作簿。真正的写入由 `lib/app.js` 中的 `opImportDocumentTables` 完成：
@@ -282,8 +282,8 @@ classDiagram
 ```
 
 **图表来源**
-- [lib/app.js:202-234](file://lib/app.js#L202-L234)
-- [lib/import/shared.js:123-131](file://lib/import/shared.js#L123-L131)
+- [lib/app.js:202-234](../../../../../lib/app.js#L202-L234)
+- [lib/import/shared.js:123-131](../../../../../lib/import/shared.js#L123-L131)
 
 测试用例确认了一些行为约定：
 
@@ -293,8 +293,8 @@ classDiagram
 - 缺失文件、不支持格式、空文件等场景应抛出异常。
 
 **章节来源**
-- [lib/app.js:202-234](file://lib/app.js#L202-L234)
-- [test/import.test.mjs:66-108](file://test/import.test.mjs#L66-L108)
+- [lib/app.js:202-234](../../../../../lib/app.js#L202-L234)
+- [test/import.test.mjs:66-108](../../../../../test/import.test.mjs#L66-L108)
 
 ## 架构总览与数据流图
 下面把 DOCX 处理放在整个导入子系统视角中：
@@ -321,14 +321,14 @@ graph LR
 ```
 
 **图表来源**
-- [lib/import/document.js:10-53](file://lib/import/document.js#L10-L53)
-- [lib/import/shared.js:37-131](file://lib/import/shared.js#L37-L131)
-- [lib/app.js:202-234](file://lib/app.js#L202-L234)
+- [lib/import/document.js:10-53](../../../../../lib/import/document.js#L10-L53)
+- [lib/import/shared.js:37-131](../../../../../lib/import/shared.js#L37-L131)
+- [lib/app.js:202-234](../../../../../lib/app.js#L202-L234)
 
 **章节来源**
-- [lib/import/document.js:1-53](file://lib/import/document.js#L1-L53)
-- [lib/import/shared.js:1-131](file://lib/import/shared.js#L1-L131)
-- [lib/app.js:202-234](file://lib/app.js#L202-L234)
+- [lib/import/document.js:1-53](../../../../../lib/import/document.js#L1-L53)
+- [lib/import/shared.js:1-131](../../../../../lib/import/shared.js#L1-L131)
+- [lib/app.js:202-234](../../../../../lib/app.js#L202-L234)
 
 ## 配置选项与扩展点
 在当前源代码范围内，DOCX 处理没有显式面向用户的配置接口，例如“保留样式级别”“图片附件策略”“样式映射表”等选项。相关常量集中位于 `lib/import/shared.js`，可以视为内部可扩展的阈值：
@@ -350,10 +350,10 @@ graph LR
 如果未来要支持这些需求，应首先扩展 `readDocumentTables` 或新增专用解析器，然后在 `opImportDocumentTables` 中添加参数校验、默认值和回退策略。
 
 **章节来源**
-- [lib/import/shared.js:8-14](file://lib/import/shared.js#L8-L14)
-- [lib/import/document.js:15-25](file://lib/import/document.js#L15-L25)
-- [lib/import/html-table.js:1-7](file://lib/import/html-table.js#L1-L7)
-- [package.json:33-41](file://package.json#L33-L41)
+- [lib/import/shared.js:8-14](../../../../../lib/import/shared.js#L8-L14)
+- [lib/import/document.js:15-25](../../../../../lib/import/document.js#L15-L25)
+- [lib/import/html-table.js:1-7](../../../../../lib/import/html-table.js#L1-L7)
+- [package.json:33-41](../../../../../package.json#L33-L41)
 
 ## 大文档处理策略与优化建议
 ### 当前实现的行为
@@ -424,9 +424,9 @@ flowchart LR
 这些测试为理解行为契约提供了强证据，但不证明 mammoth 所有边缘文档都能被完美解析。
 
 **章节来源**
-- [lib/import/shared.js:27-36](file://lib/import/shared.js#L27-L36)
-- [lib/import/document.js:29-53](file://lib/import/document.js#L29-L53)
-- [test/import.test.mjs:56-133](file://test/import.test.mjs#L56-L133)
+- [lib/import/shared.js:27-36](../../../../../lib/import/shared.js#L27-L36)
+- [lib/import/document.js:29-53](../../../../../lib/import/document.js#L29-L53)
+- [test/import.test.mjs:56-133](../../../../../test/import.test.mjs#L56-L133)
 
 ## 结论
 该项目的 DOCX 处理模块采用“低侵入、高容错”的设计：它依赖成熟的外部库 `mammoth`，把 Word 转换为 HTML，再通过轻量级的 HTML `<table>` 解析得到二维表格。其优势是结构清晰、易于集成到现有的多格式导入管线中；劣势是对 Word 的高级特征保持沉默——段落层级、字体样式、颜色信息、图片附件、边框与精确布局没有被提取为结构化数据。
