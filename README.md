@@ -25,13 +25,7 @@
 | 模型用时 | 42 秒 | 2 分 4 秒 |
 | 工具调用用时 | 4.8 秒 | 28.3 秒 |
 
-![AI 表格模式：1 轮 12 步 · 244 tok/s · 371K tok](docs/images/compare-ai-sheet-mode.png)
-
-![标准模式直接编辑：1 轮 51 步 · 226 tok/s · 累计 2.5M tok](docs/images/compare-standard-mode.png)
-
-![AI 表格模式用时：模型 42 秒 · 工具调用 4.8 秒](docs/images/compare-ai-sheet-time.png)
-
-![标准模式直接编辑用时：模型 2 分 4 秒 · 工具调用 28.3 秒](docs/images/compare-standard-time.png)
+![AI 表格模式 vs 标准模式直接编辑：会话用量与会话用时对比](docs/images/compare-overview.png)
 
 > 数字来自同一台机器、同一份真实培养方案数据的一次对照，token 为会话累计值；具体步数与用量会随需求复杂度变化。
 
