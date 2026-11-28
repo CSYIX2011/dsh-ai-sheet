@@ -3,6 +3,8 @@
 // 1. 侧边栏「全局面板」注册「AI 表格」图标（sidebar.panellist）。
 // 2. 中央面板注册同 id 的启动页（main key = ai-sheet）：显示实际地址、
 //    在浏览器中打开、复制地址、地址覆盖设置、表格列表与「开启 AI 表格会话」。
+// 3. 安装了 dsh-better-sidebar 时，通过 ctx.betterSidebar 再注册一个
+//    「AI 表格」页签：打开就是当前 /ai-sheet/ 应用页面（内嵌 iframe）。
 window.__ModuleLoader__.load({
   id: 'dsh-ai-sheet', // 必须与 package.json 的 name 一致
   factory: (require) => {
@@ -13,6 +15,7 @@ window.__ModuleLoader__.load({
 
     const NS = 'ai-sheet';
     const PANEL_ID = 'ai-sheet';
+    const APP_PATH = '/ai-sheet/';
     const STATE_PATH = '/api/ai-sheet/state';
     const SETTINGS_PATH = '/api/ai-sheet/settings';
     const OPEN_PATH = '/api/ai-sheet/open';
@@ -50,7 +53,10 @@ window.__ModuleLoader__.load({
       openFailed: '打开失败：{msg}',
       loadFailed: '读取状态失败：{msg}',
       refresh: '刷新',
-      settingsFailed: '保存失败：{msg}'
+      settingsFailed: '保存失败：{msg}',
+      tabDesc: '当前 AI 表格应用页面（内嵌）。可刷新，或在系统浏览器中打开。',
+      tabRefresh: '刷新页面',
+      tabOpenExternal: '在浏览器打开'
     };
     const en = {
       panel: 'AI Sheet',
@@ -85,7 +91,10 @@ window.__ModuleLoader__.load({
       openFailed: 'Open failed: {msg}',
       loadFailed: 'Failed to load state: {msg}',
       refresh: 'Refresh',
-      settingsFailed: 'Save failed: {msg}'
+      settingsFailed: 'Save failed: {msg}',
+      tabDesc: 'The current AI Sheet app page, embedded. Refresh it or open it in your browser.',
+      tabRefresh: 'Reload page',
+      tabOpenExternal: 'Open in browser'
     };
 
     function fmt(template, values) {
@@ -397,6 +406,66 @@ window.__ModuleLoader__.load({
       );
     }
 
+    // ---- Better Sidebar 页签：内嵌当前 AI 表格页面 ----
+
+    function SheetTab({ t }) {
+      const [frameKey, setFrameKey] = React.useState(0);
+      return h(
+        'div',
+        { style: { display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0, background: 'var(--dsw-alias-bg-base, #fff)' } },
+        h(
+          'div',
+          {
+            style: {
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              flex: '0 0 auto',
+              padding: '6px 8px',
+              borderBottom: '1px solid var(--dsw-alias-border-l1, rgba(128,128,128,.2))'
+            }
+          },
+          h(
+            'span',
+            {
+              style: {
+                flex: 1,
+                minWidth: 0,
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap',
+                fontSize: '12px',
+                ...secondary
+              }
+            },
+            t('panel')
+          ),
+          h('button', { type: 'button', style: smallButton, onClick: () => setFrameKey((value) => value + 1) }, t('tabRefresh')),
+          h(
+            'button',
+            {
+              type: 'button',
+              style: smallButton,
+              onClick: () => {
+                try {
+                  window.open(APP_PATH, '_blank', 'noopener');
+                } catch {
+                  /* 弹窗被拦截时保持页签内页面可用 */
+                }
+              }
+            },
+            t('tabOpenExternal')
+          )
+        ),
+        h('iframe', {
+          key: frameKey,
+          src: APP_PATH,
+          title: t('panel'),
+          style: { flex: 1, width: '100%', minHeight: 0, border: 0, display: 'block' }
+        })
+      );
+    }
+
     // ---- 注册 ----
 
     function apply(ctx) {
@@ -427,6 +496,24 @@ window.__ModuleLoader__.load({
           PanelIcon
         )
       );
+
+      // dsh-better-sidebar 是可选依赖：只有宿主提供了 ctx.betterSidebar 时才注册页签。
+      // 页签内容直接内嵌 /ai-sheet/，打开即当前表格应用页面。
+      ctx.inject(['betterSidebar'], (sidebarCtx) => {
+        sidebarCtx.effect(
+          () =>
+            sidebarCtx.betterSidebar.registerTab({
+              id: 'ai-sheet:app',
+              title: () => t('panel'),
+              description: () => t('tabDesc'),
+              icon: (size) => h(PanelIcon, { size }),
+              order: 20,
+              single: true,
+              component: () => h(SheetTab, { t })
+            }),
+          'ai-sheet: better sidebar tab'
+        );
+      });
     }
 
     exports.apply = apply;

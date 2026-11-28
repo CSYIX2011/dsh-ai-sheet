@@ -7,9 +7,27 @@
 - 表格读写、行列/工作表操作、xlsx/xls、docx/pdf 表格导入全部注册为 DSH 工具；
 - 修改类工具单次调用原子生效；有依赖的多步修改可合并为一次原子批量，或用 begin/commit/rollback 事务包裹；
 - 新增「AI表格模式」预设：标准模式全部能力 + 表格工具；
-- 每个模型步骤自动注入「浏览器最近打开的表格 / 活动工作表 / 尺寸」上下文。
+- 每个模型步骤自动注入「浏览器最近打开的表格 / 活动工作表 / 尺寸」上下文；
+- 安装 [dsh-better-sidebar](https://www.npmjs.com/package/dsh-better-sidebar) 时，右侧侧边栏会多一个「AI 表格」页签，直接内嵌当前 `/ai-sheet/` 页面（可刷新、可在浏览器打开）；没装时自动跳过。
 
 > 本仓库随包提供预构建的 `web/`（表格网页），克隆后**只需 `npm install`**，不需要构建前端。
+
+## AI 表格模式 vs 标准模式直接编辑
+
+测试任务：用一份**真实高校人才培养方案**（含课程、学分、学时）统计各类课程（通识 / 学科基础 / 专业核心 / 实践环节）的学时比例。两种模式跑同一个任务，结果如下：
+
+| | AI 表格模式 | 标准模式直接编辑 |
+| --- | --- | --- |
+| 操作方式 | 19 个结构化表格工具：按范围读、按单元格写、插删行列、批量/事务提交、xlsx/docx/pdf 表格导入 | 模型自己用 shell / 文件读写去解析和改写表格文件，或整表重写 |
+| 每步上下文 | 只注入当前表格、活动工作表、尺寸、工作表数与页面最后同步时间；读取按区域裁剪 | 每一步都可能把整份文件或整张表重新读进上下文，历史越滚越大 |
+| 失败与并发 | 单次调用原子、`apply_sheet_changes` 整批回滚、跨调用事务、`expect_rev` 版本校验 | 改到一半失败通常只能重来，容易写坏文件或覆盖别人的修改 |
+| 实测（同一任务） | 1 轮 12 步 · 244 tok/s · 累计 371K tok | 1 轮 51 步 · 226 tok/s · 累计 2.5M tok |
+
+![AI 表格模式：1 轮 12 步 · 244 tok/s · 371K tok](docs/images/compare-ai-sheet-mode.png)
+
+![标准模式直接编辑：1 轮 51 步 · 226 tok/s · 累计 2.5M tok](docs/images/compare-standard-mode.png)
+
+> 数字来自同一台机器、同一份表格数据的一次对照，token 为会话累计值；具体步数与用量会随需求复杂度变化。
 
 ## 环境
 
@@ -110,3 +128,5 @@ CI 会在 push / PR 时运行同样的测试。
 ## License
 
 MIT。第三方依赖与 `web/` 内开源项目的许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
