@@ -1,0 +1,25 @@
+schema_version: 1
+module_path: web_client
+title: Web 客户端静态资源
+scope:
+    - web/
+source_files: []
+depends_on: []
+related_to:
+    - path: core_lib/core_state
+      reason: web_client/index.html 在浏览器侧通过 fetch() POST /api/ai-sheet/state、/api/ai-sheet/open、/api/ai-sheet/settings，请求由 core_lib 的 index.js 路由处理并调用 core_state 持久化的表格数据。
+kk_module_id: 021de475-b78f-476c-942a-692abba3d93e
+kk_ordinal: 1
+kk_cards:
+    architecture_design:
+        id: b00e402c-89c7-4bf6-83a5-c9076b8b68f1
+        title: Web 客户端静态资源
+    coding_conventions:
+        id: de60bcc9-b8ef-47bc-8c22-0c585a96f531
+        title: Web 客户端静态资源
+    overview:
+        id: 857cee56-3674-4219-b21e-81829ceb9204
+        title: Web 客户端静态资源
+    tech_stack:
+        id: 5d6f53c9-6c4c-4f43-b21a-9c0a22659278
+        title: Web 客户端静态资源

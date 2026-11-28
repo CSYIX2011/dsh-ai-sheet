@@ -1,0 +1,46 @@
+schema_version: 1
+module_path: root
+title: DSH AI 表格插件 (dsh-ai-sheet)
+scope:
+    - client.js
+    - index.js
+    - tools.js
+    - package.json
+    - package-lock.json
+    - cordis.patch.yml
+source_files: []
+depends_on: []
+related_to: []
+kk_module_id: f9fcaaee-ef3e-4766-b86c-6fd8633c7a22
+kk_cards:
+    architecture_design:
+        id: e4be6270-d26f-492b-bab2-782bb5332052
+        title: DSH AI 表格插件 (dsh-ai-sheet)
+    overview:
+        id: 10f4d72b-2219-444e-988e-fa11377deb16
+        title: DSH AI 表格插件 (dsh-ai-sheet)
+    build_system:
+        id: a30cf9a3-4288-4690-ac07-15118e8d1c8e
+        title: 构建与发布体系：基于 package.json 的 DSH AI Sheet 插件
+    configuration_system:
+        id: f0985960-f0a8-4862-83f8-a2b6c2d6e0e0
+        title: DSH AI Sheet 运行配置与本地持久化存储系统
+    dependency_management:
+        id: 845b6516-e706-4b10-8080-cf693ac2addd
+        title: Node.js npm 依赖管理（package.json + lockfile + cordis.patch.yml bundle）
+    error_handling:
+        id: 41f5b1b5-b8c9-48c8-8688-a17b72794391
+        title: 结构化错误码 + HTTP 状态映射的错误处理体系
+    frontend_style:
+        id: 0accc5d6-204b-4527-9cc0-b9f56eb5af24
+        title: Web 前端样式：基于 DSH Design System 的 JS-in-HTML + CSS 变量方案
+    logging_system:
+        id: 1c9fc100-df1e-4b4d-b3f9-b7f693e5f7e7
+        title: 轻量级日志：依赖宿主 ctx.logger 的简单包装
+kk_repo_cards:
+    - build_system
+    - configuration_system
+    - dependency_management
+    - error_handling
+    - frontend_style
+    - logging_system

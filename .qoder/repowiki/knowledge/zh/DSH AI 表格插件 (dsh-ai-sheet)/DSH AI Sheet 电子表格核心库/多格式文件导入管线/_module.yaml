@@ -1,0 +1,23 @@
+schema_version: 1
+module_path: core_lib/import_pipeline
+title: 多格式文件导入管线
+scope:
+    - lib/import/
+source_files: []
+depends_on: []
+related_to: []
+kk_module_id: 5d7a35e5-5684-4340-a24e-c26fe29528d0
+kk_ordinal: 1
+kk_cards:
+    architecture_design:
+        id: 25876258-949c-4e3d-8321-f30ee43ac25c
+        title: 多格式文件导入管线
+    coding_conventions:
+        id: 94bb20bc-00f1-4252-b029-53f51967fca0
+        title: 多格式文件导入管线
+    overview:
+        id: 5dc4911f-04ba-47c6-992f-293c7a59779c
+        title: 多格式文件导入管线
+    tech_stack:
+        id: ef0cca00-e806-4499-a983-878157631e08
+        title: 多格式文件导入管线

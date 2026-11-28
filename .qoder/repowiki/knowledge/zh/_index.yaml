@@ -1,0 +1,70 @@
+# 知识卡导出索引文件
+schema_version: 1
+locale: zh-CN
+commit: 38f6b14e6d3318aad1a2f1ed8fbbb930deb9731f
+branch: main
+exported_at: "2026-11-28T11:15:12Z"
+modules:
+    core_lib:
+        dir_name: DSH AI Sheet 电子表格核心库
+        title: DSH AI Sheet 电子表格核心库
+        scope:
+            - lib/
+            - locale/
+        source_files: []
+        children:
+            - core_lib/core_state
+            - core_lib/import_pipeline
+        depends_on: []
+        related_to: []
+    core_lib/core_state:
+        dir_name: 电子表格核心数据状态与事务子系统
+        title: 电子表格核心数据状态与事务子系统
+        scope:
+            - lib/sheet.js
+            - lib/store.js
+            - lib/cells.js
+            - lib/txn.js
+            - lib/errors.js
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: core_lib/import_pipeline
+              reason: import_pipeline 解析 xlsx/xls/docx/pdf 文件产出统一工作表/单元格数据，供 core_state 加载为 v3 表格的数据模型；二者构成「导入管线 → 运行时状态」的业务流水线。
+    core_lib/import_pipeline:
+        dir_name: 多格式文件导入管线
+        title: 多格式文件导入管线
+        scope:
+            - lib/import/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to: []
+    root:
+        dir_name: DSH AI 表格插件 (dsh-ai-sheet)
+        title: DSH AI 表格插件 (dsh-ai-sheet)
+        scope:
+            - client.js
+            - index.js
+            - tools.js
+            - package.json
+            - package-lock.json
+            - cordis.patch.yml
+        source_files: []
+        children:
+            - core_lib
+            - web_client
+        depends_on: []
+        related_to: []
+    web_client:
+        dir_name: Web 客户端静态资源
+        title: Web 客户端静态资源
+        scope:
+            - web/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: core_lib/core_state
+              reason: web_client/index.html 在浏览器侧通过 fetch() POST /api/ai-sheet/state、/api/ai-sheet/open、/api/ai-sheet/settings，请求由 core_lib 的 index.js 路由处理并调用 core_state 持久化的表格数据。

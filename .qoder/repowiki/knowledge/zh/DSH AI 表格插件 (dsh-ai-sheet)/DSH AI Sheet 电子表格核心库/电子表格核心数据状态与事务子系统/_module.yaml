@@ -1,0 +1,31 @@
+schema_version: 1
+module_path: core_lib/core_state
+title: 电子表格核心数据状态与事务子系统
+scope:
+    - lib/sheet.js
+    - lib/store.js
+    - lib/cells.js
+    - lib/txn.js
+    - lib/errors.js
+source_files: []
+depends_on: []
+related_to:
+    - path: core_lib/import_pipeline
+      reason: import_pipeline 解析 xlsx/xls/docx/pdf 文件产出统一工作表/单元格数据，供 core_state 加载为 v3 表格的数据模型；二者构成「导入管线 → 运行时状态」的业务流水线。
+kk_module_id: 377a596d-0c70-4fe3-a83f-d2b2af6a4b79
+kk_cards:
+    architecture_design:
+        id: 1e514622-e065-4c37-88c5-2d83b88d44a2
+        title: 电子表格核心数据状态与事务子系统
+    coding_conventions:
+        id: 2af04143-28da-4294-b292-42c22d2f3143
+        title: 电子表格核心数据状态与事务子系统
+    overview:
+        id: 49b2bec0-9fd0-479c-8679-1b1bac9fffbe
+        title: 电子表格核心数据状态与事务子系统
+    tech_stack:
+        id: 42e1fdf8-7657-4a34-90b1-cea6500cb5b1
+        title: 电子表格核心数据状态与事务子系统
+    unique_setup_and_commands:
+        id: 8c396842-6513-4fc1-8353-e9748de45cd6
+        title: 电子表格核心数据状态与事务子系统

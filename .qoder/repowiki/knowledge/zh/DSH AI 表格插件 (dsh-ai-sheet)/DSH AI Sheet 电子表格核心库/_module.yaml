@@ -1,0 +1,23 @@
+schema_version: 1
+module_path: core_lib
+title: DSH AI Sheet 电子表格核心库
+scope:
+    - lib/
+    - locale/
+source_files: []
+depends_on: []
+related_to: []
+kk_module_id: e03dade7-77e4-4ce9-9033-a36d0fe41f7a
+kk_cards:
+    architecture_design:
+        id: 3fb0533c-103a-45e3-99bb-cea2f36b61d3
+        title: DSH AI Sheet 电子表格核心库
+    coding_conventions:
+        id: bf6dca97-4745-41b0-ba73-297c58de2a0a
+        title: DSH AI Sheet 电子表格核心库
+    overview:
+        id: 289c18fe-6d31-4ee6-a636-323c435532bc
+        title: DSH AI Sheet 电子表格核心库
+    tech_stack:
+        id: 60bb66a5-d2a1-4810-8b42-3a4db9ea09ef
+        title: DSH AI Sheet 电子表格核心库
